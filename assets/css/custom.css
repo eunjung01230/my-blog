@@ -1583,31 +1583,6 @@ h1, h2, h3, h4 {
   color: var(--muted);
 }
 
-/* 카테고리 제목 옆의 작은 그림 (_layouts/category.html). 그림이 제목·안내 두 줄 높이에 걸쳐 목록이 많이 밀리지 않는다. */
-.page-head-with-banner {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  grid-template-rows: 1fr auto;
-  column-gap: 24px;
-}
-
-.page-head-with-banner .page-title {
-  align-self: end;
-}
-
-.page-head-with-banner .project-filter {
-  grid-column: 1 / -1;
-}
-
-.page-banner {
-  grid-column: 2;
-  grid-row: 1 / 3;
-  width: 144px;
-  aspect-ratio: 3 / 2;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-}
-
 /* 제목 오른쪽 관리 버튼 (Posts·Projects·About).
    버튼은 제목과 같은 줄(1행 오른쪽)에만 두고, 보조 문구는 2행 전체 폭을 쓴다.
    → 좁은 화면에서도 문구가 버튼 때문에 줄바꿈되거나 버튼이 아래로 밀리지 않아 구분선 위치가 그대로다. */
@@ -3646,20 +3621,6 @@ a.post-pager-item:focus-visible {
 
   .hero-media.is-placeholder {
     display: none;
-  }
-
-  /* 그림은 제목 옆에만 두고, 글 개수와 정렬은 전체 폭을 쓴다. */
-  .page-banner {
-    grid-row: 1;
-    width: 84px;
-  }
-
-  .page-head-with-banner .page-title {
-    align-self: center;
-  }
-
-  .page-head-with-banner .page-meta-row {
-    grid-column: 1 / -1;
   }
 
   .post-grid {
