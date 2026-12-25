@@ -1,7 +1,7 @@
 {%- comment -%}
   홈 Hero 오른쪽의 학습 지도.
     {% include learning-map.html image=home.hero.image alt=home.hero.image_alt %}
-  - 배경 그림과 SVG 는 같은 .learning-map-stage 안에 있고, SVG viewBox 가 그림 원본 크기(1536×1024)와 같다.
+  - 배경 그림과 SVG 는 같은 .learning-map-stage 안에 있고, SVG viewBox(1536×1024)와 그림의 비율(3:2)이 같다.
     그래서 화면 크기가 바뀌어도 선의 시작(노트의 낙서)과 끝(종이비행기 꼬리)이 그림과 어긋나지 않는다.
   - 배경은 _data/home.yml 의 learning_map.backgrounds 에서 고르고, learning-map-scene.js 가 그림만 바꾼다.
     종이비행기 위치가 그림마다 조금 달라 마지막 짧은 선(data-map-tail)의 끝점만 배경을 따라간다. 점은 그 앞까지만 놓는다.

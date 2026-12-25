@@ -13,7 +13,9 @@ hero:
 # enabled 를 false 로 바꾸면 이미지만 보인다. (연결선은 아래 배경 그림들의 노트·종이비행기 위치에 맞춰져 있다)
 # backgrounds : 방문자가 고르는 배경. (assets/js/learning-map-scene.js)
 #               자동일 때 key 는 06시 day · 17시 sunset · 20시 night. 선과 점의 색은 custom.css 의 [data-scene] 에 있다.
-#               그림을 바꿀 때는 1536×1024 로 만들고, plane 에 종이비행기 꼬리 끝의 픽셀 좌표를 적는다.
+#               나머지(line · riso · paper · sketch)는 직접 고를 때만 보인다.
+#               그림은 3:2 로 만들고(고해상도 화면까지 선명하려면 2304×1536), plane 에는 종이비행기 꼬리 끝의 좌표를
+#               그림 폭을 1536 으로 보았을 때의 값으로 적는다.
 #               JS 가 꺼져 있으면 위의 hero.image 가 보인다.
 # labels : 태그를 화면에 보일 이름. 여기 없는 태그는 하이픈을 띄어 쓰고 첫 글자를 대문자로 바꾼다. (http-cache → Http Cache)
 learning_map:
@@ -31,6 +33,22 @@ learning_map:
       label: 밤
       image: /assets/images/learning-map/home-night.webp
       plane: 1037 340
+    - key: line
+      label: 라인
+      image: /assets/images/learning-map/style-line.webp
+      plane: 1045 317
+    - key: riso
+      label: 리소
+      image: /assets/images/learning-map/style-riso.webp
+      plane: 1036 326
+    - key: paper
+      label: 종이
+      image: /assets/images/learning-map/style-paper.webp
+      plane: 1054 311
+    - key: sketch
+      label: 스케치
+      image: /assets/images/learning-map/style-sketch.webp
+      plane: 1039 313
   labels:
     ai: AI
     aop: AOP

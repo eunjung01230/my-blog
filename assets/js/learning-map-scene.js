@@ -1,7 +1,7 @@
 /*
-  홈 학습 지도의 배경(낮·노을·밤)과 배경 선택기. (_includes/learning-map.html)
+  홈 학습 지도의 배경(낮·노을·밤과 그림 스타일)과 배경 선택기. (_includes/learning-map.html)
   - 배경 목록은 _data/home.yml 의 learning_map.backgrounds. 라디오의 data-image · data-plane 으로 받는다.
-  - 자동: 방문자 기기의 시각으로 고르고, 다음 경계 시각에 한 번만 다시 확인한다. 직접 고르면 시간과 무관하게 고정한다.
+  - 자동: 방문자 기기의 시각으로 낮·노을·밤 중에서 고르고, 다음 경계 시각에 한 번만 다시 확인한다. 직접 고르면 시간과 무관하게 고정한다.
   - 그림만 바꾸고 SVG·점·상세 정보(learning-map.js)는 건드리지 않는다. 선과 점의 색은 CSS 가 data-scene 으로 바꾼다.
   - 처음부터 맞는 그림 한 장만 받도록 지도 바로 뒤에서 defer 없이 실행한다.
 */

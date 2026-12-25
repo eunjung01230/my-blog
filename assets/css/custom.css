@@ -1011,6 +1011,7 @@ h1, h2, h3, h4 {
   --map-dot-line: var(--map-line);
   --map-topic: var(--map-line);
   --map-recent: #2f6fbe;
+  --map-ink: #525866; /* 노트 위에 걸친 선 */
 }
 
 .learning-map[data-scene="sunset"] {
@@ -1026,6 +1027,38 @@ h1, h2, h3, h4 {
   --map-dot-line: #1b2b52;
   --map-topic: #fff6dc;
   --map-recent: #4f9cf5;
+}
+
+.learning-map[data-scene="line"] {
+  --map-sky: #fdfdfd;
+  --map-line: #1f2328;
+  --map-line-strong: #000000;
+  --map-dot: #ffffff;
+  --map-recent: #0a4cf0;
+  --map-ink: var(--map-line);
+}
+
+.learning-map[data-scene="riso"] {
+  --map-sky: #fde6ca;
+  --map-line: #1238a8;
+  --map-line-strong: #0a2270;
+  --map-dot: #fff3e0;
+  --map-recent: #e2492a;
+  --map-ink: var(--map-line);
+}
+
+.learning-map[data-scene="paper"] {
+  --map-sky: #4488e4;
+  --map-line: #12306f;
+  --map-line-strong: #081a44;
+  --map-dot: #fdf3e4;
+  --map-recent: #e8702a;
+  --map-ink: var(--map-line);
+}
+
+.learning-map[data-scene="sketch"] {
+  --map-sky: #fdfdfd;
+  --map-dot: #ffffff;
 }
 
 .learning-map-canvas {
@@ -1080,7 +1113,7 @@ h1, h2, h3, h4 {
 }
 
 .learning-map-lines .learning-map-ink {
-  stroke: #525866;
+  stroke: var(--map-ink);
   stroke-linecap: butt;
 }
 
@@ -1229,7 +1262,10 @@ h1, h2, h3, h4 {
   position: absolute;
   top: 38px;
   left: 0;
-  width: 156px;
+  display: grid;
+  grid-template-rows: repeat(4, auto); /* 왼쪽 줄은 자동·시간대, 오른쪽 줄은 그림 스타일 */
+  grid-auto-flow: column;
+  width: 264px;
   margin: 0;
   padding: 4px;
 
