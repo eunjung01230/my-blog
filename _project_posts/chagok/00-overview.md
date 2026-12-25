@@ -48,16 +48,29 @@ flowchart LR
 
 발표 시점 기준으로 백엔드 API 84개, 화면 13개였고 핵심 MVP는 12월 2일 검증을 통과했다.
 
-## Q3. 5명 중 나는 무엇을 했을까?
+## Q3. 나는 무엇을 했을까?
+
+처음 받은 역할은 도메인 관리와 프론트엔드 개발이었고, 11월 30일부터는 형상관리도 대행했다. 실제로 한 일은 그보다 넓다. 기획 문서를 정리하는 것부터 화면, 서버, DB, 보안, 마지막 통합 검증까지 이어졌다.
 
 ```mermaid
-flowchart TD
-    ME[내가 맡은 일]
-    ME --> D["도메인 관리<br/>정비 주기 규칙 검증"]
-    ME --> F["프론트엔드 개발<br/>공통 client·예약·정비 기록·운영 분석"]
-    ME --> B["백엔드 개발<br/>공통 기반·운영 분석·예약 소요 칸"]
-    ME --> G["대행 형상관리 (11/30~)<br/>세 저장소 PR·릴리스·문서 정합성"]
+flowchart LR
+    A["기획·정책"] --> B["설계<br/>ERD·API·화면"]
+    B --> C["개발<br/>프론트·백엔드·DB"]
+    C --> D["보안"]
+    D --> E["검증·릴리스"]
+    E -->|찾은 문제| C
 ```
+
+| 분야 | 직접 한 일 | 대표 PR |
+|---|---|---|
+| 기획·정책 | 기획안과 유사 서비스 조사 문서 등록, 계정·약관 정책 반영, API 계약 문서 정리 | [docs#75](https://github.com/OneMonthproJect/chagok-docs/pull/75), [docs#67](https://github.com/OneMonthproJect/chagok-docs/pull/67) |
+| 도메인 | 정비 주기 규칙과 경계값 검증, 월평균 주행거리 규칙 | [docs#266](https://github.com/OneMonthproJect/chagok-docs/pull/266) |
+| 디자인·UX | 디자인 산출물 등록, 공통 UI, 색 체계와 화면 흐름 개선 | [frontend#42](https://github.com/OneMonthproJect/chagok-frontend/pull/42), [frontend#117](https://github.com/OneMonthproJect/chagok-frontend/pull/117) |
+| 프론트엔드 | 공통 client, 고객·차량, 정비 기록, 캘린더, 운영 분석, 재고 화면 | [frontend#13](https://github.com/OneMonthproJect/chagok-frontend/pull/13), [frontend#54](https://github.com/OneMonthproJect/chagok-frontend/pull/54), [frontend#201](https://github.com/OneMonthproJect/chagok-frontend/pull/201) |
+| 백엔드 | 공통 기반, 운영 브리핑·분석, 재고, 사업장 정보, 예약 소요 칸 | [backend#16](https://github.com/OneMonthproJect/chagok-backend/pull/16), [backend#205](https://github.com/OneMonthproJect/chagok-backend/pull/205), [backend#247](https://github.com/OneMonthproJect/chagok-backend/pull/247) |
+| DB | 첫 스키마(V1)와 시연 데이터, 확장 스키마(V8), 조회 인덱스와 중복 방지(V10~V12) | [backend#5](https://github.com/OneMonthproJect/chagok-backend/pull/5), [backend#254](https://github.com/OneMonthproJect/chagok-backend/pull/254), [backend#306](https://github.com/OneMonthproJect/chagok-backend/pull/306) |
+| 보안 | JWT 인증, 로그인 시도 제한, 보안 헤더, CI 보안 검사 | [backend#201](https://github.com/OneMonthproJect/chagok-backend/pull/201), [backend#203](https://github.com/OneMonthproJect/chagok-backend/pull/203) |
+| 검증·릴리스 | 최종 통합 검증 기록, 성능 측정, 세 저장소 릴리스 | [docs#416](https://github.com/OneMonthproJect/chagok-docs/pull/416), [frontend#318](https://github.com/OneMonthproJect/chagok-frontend/pull/318) |
 
 | 저장소 | 내가 올린 PR | 머지 |
 |---|---|---|
@@ -66,7 +79,7 @@ flowchart TD
 | [chagok-backend](https://github.com/OneMonthproJect/chagok-backend) | 80 | 79 |
 | 합계 | **396** | **392** |
 
-릴리스 PR과 문서 PR까지 모두 센 숫자다. 많다고 좋은 것만은 아니었다는 이야기는 [회고]({{ site.baseurl }}{% link _project_posts/chagok/09-retrospective.md %})에 적었다.
+세 저장소에서 머지된 PR 656개 가운데 392개, **약 60%**를 내가 올렸다. 릴리스 PR과 문서 PR까지 모두 센 숫자다. 이만큼을 진행하면서 배운 것은 [회고]({{ site.baseurl }}{% link _project_posts/chagok/09-retrospective.md %})에 적었다.
 
 ## Q4. AI는 어떻게 썼을까?
 
@@ -106,12 +119,22 @@ AI가 "완료했다"고 말하는 것과 실제로 동작하는 것은 다르다
 
 | 주제 | 글 |
 |---|---|
+| DB 설계 | [정비소끼리 데이터가 섞이면?]({{ site.baseurl }}{% link _project_posts/chagok/10-first-schema.md %}) |
 | 도메인 | [정비할 때가 됐다는 건 누가 정할까?]({{ site.baseurl }}{% link _project_posts/chagok/01-cycle-rule.md %}) |
+| 정책 결정 | [두 요구가 부딪치면 무엇을 따를까?]({{ site.baseurl }}{% link _project_posts/chagok/19-conflicting-requirements.md %}) |
 | 프론트 공통 | [서버 응답을 해석하는 곳은 왜 하나여야 할까?]({{ site.baseurl }}{% link _project_posts/chagok/02-api-client-401.md %}) |
 | 계약 검증 | [Mock에서는 되는데 실서버에서도 될까?]({{ site.baseurl }}{% link _project_posts/chagok/03-preview-and-mock.md %}) |
+| 디자인·UX | [디자인대로 만들었는데 왜 다시 고쳤을까?]({{ site.baseurl }}{% link _project_posts/chagok/14-ux-redesign.md %}) |
 | Git·CI | [내용이 같은데 왜 22개 파일이 충돌했을까?]({{ site.baseurl }}{% link _project_posts/chagok/04-squash-and-pr-check.md %}) |
+| AI 활용 | [AI에게 규칙을 많이 주면 더 안전할까?]({{ site.baseurl }}{% link _project_posts/chagok/16-ai-work-rules.md %}) |
+| 보안 | [다섯 번 틀리면 잠그면 끝일까?]({{ site.baseurl }}{% link _project_posts/chagok/12-login-attempt-limit.md %}) |
 | 데이터 | [취소율 0%와 "모름"은 같을까?]({{ site.baseurl }}{% link _project_posts/chagok/05-report-metrics.md %}) |
+| 외부 API | [공공기관 서버라면 믿어도 될까?]({{ site.baseurl }}{% link _project_posts/chagok/13-public-data-api.md %}) |
 | DB | [마이그레이션 버전, 왜 계속 늘릴까?]({{ site.baseurl }}{% link _project_posts/chagok/06-flyway-v8.md %}) |
+| 범위 | [재고가 5개면 5로 고치면 될까?]({{ site.baseurl }}{% link _project_posts/chagok/15-inventory-scope.md %}) |
 | 동시성·도메인 | [예약 하나가 세 칸을 차지하면?]({{ site.baseurl }}{% link _project_posts/chagok/07-reservation-slots.md %}) |
+| 동시성 | [담당자만 바꿨는데 왜 운영시간 저장이 실패할까?]({{ site.baseurl }}{% link _project_posts/chagok/11-lock-order-deadlock.md %}) |
 | 성능 | [점수는 올랐는데 왜 한 지표는 나빠졌을까?]({{ site.baseurl }}{% link _project_posts/chagok/08-frontend-performance.md %}) |
-| 회고 | [PR 396개, 많이 한 게 맞을까?]({{ site.baseurl }}{% link _project_posts/chagok/09-retrospective.md %}) |
+| 우선순위 | [사장님의 하루에서 무엇이 먼저일까?]({{ site.baseurl }}{% link _project_posts/chagok/18-user-flow-priority.md %}) |
+| 최종 검증 | [기능을 멈춘 뒤에는 무엇을 확인할까?]({{ site.baseurl }}{% link _project_posts/chagok/17-final-verification.md %}) |
+| 회고 | [PR 396개를 올리며 무엇을 배웠을까?]({{ site.baseurl }}{% link _project_posts/chagok/09-retrospective.md %}) |
