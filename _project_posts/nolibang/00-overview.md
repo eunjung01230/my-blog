@@ -75,5 +75,7 @@ flowchart LR
 |---|---|
 | 동시성 | [마지막 한 자리에 두 명이 신청하면?]({{ site.baseurl }}{% link _project_posts/nolibang/01-enrollment-lock.md %}) |
 | 영상 | [영상을 중간부터 보려면 무엇이 필요할까?]({{ site.baseurl }}{% link _project_posts/nolibang/02-video-range-progress.md %}) |
+| 화면 | [입력 화면에서 브라우저는 어디까지 맡아야 할까?]({{ site.baseurl }}{% link _project_posts/nolibang/06-form-screens.md %}) |
 | 성능 | [쿼리가 적은데 왜 3초나 걸릴까?]({{ site.baseurl }}{% link _project_posts/nolibang/03-db-round-trip.md %}) |
 | 검증 | [다 만들었다는 건 어떻게 확인할까?]({{ site.baseurl }}{% link _project_posts/nolibang/04-checklist-bugs.md %}) |
+| 시연 | [할 수 있다가 아니라 막는 것을 보여 주기]({{ site.baseurl }}{% link _project_posts/nolibang/05-live-demo.md %}) |

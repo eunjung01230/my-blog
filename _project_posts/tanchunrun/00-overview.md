@@ -22,7 +22,7 @@ tags:
 | 기간 | 2026.09.08 ~ 2026.09.21 (4인 팀 프로젝트) |
 | 기획 | [기획과 디자인]({{ site.baseurl }}{% link _project_posts/tanchunrun/01-planning-design.md %}) |
 | 디자인 | [Figma에서 Claude Design으로 디자인 전달하기]({{ site.baseurl }}{% link _project_posts/tanchunrun/02-figma-claude-design.md %}) |
-| 구현 | [지도 API와 소셜 로그인 API 연동]({{ site.baseurl }}{% link _project_posts/tanchunrun/07-map-social-api.md %}), [Claude Code / Claude Design을 활용하며 겪은 시행착오]({{ site.baseurl }}{% link _project_posts/tanchunrun/08-claude-workflow.md %}) |
+| 구현 | [지도 API와 소셜 로그인 API 연동]({{ site.baseurl }}{% link _project_posts/tanchunrun/07-map-social-api.md %}), [키보드로는 왜 러닝을 끝낼 수 없었을까?]({{ site.baseurl }}{% link _project_posts/tanchunrun/10-keyboard-finish.md %}), [Claude Code / Claude Design을 활용하며 겪은 시행착오]({{ site.baseurl }}{% link _project_posts/tanchunrun/08-claude-workflow.md %}) |
 | 협업 | [4인 팀 협업 과정]({{ site.baseurl }}{% link _project_posts/tanchunrun/03-team-collaboration.md %}), [Git / GitHub 협업 과정]({{ site.baseurl }}{% link _project_posts/tanchunrun/04-git-github-workflow.md %}) |
 | DB/배포 | [데이터베이스와 데이터 연동]({{ site.baseurl }}{% link _project_posts/tanchunrun/05-database-data-integration.md %}), [Vercel 배포 환경]({{ site.baseurl }}{% link _project_posts/tanchunrun/06-vercel-deployment.md %}) |
 | 최종 결과 | [프로젝트 최종 회고]({{ site.baseurl }}{% link _project_posts/tanchunrun/09-final-retrospective.md %}) |
