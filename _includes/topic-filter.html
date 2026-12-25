@@ -1,0 +1,20 @@
+{%- comment -%}
+  태그로 골라 보는 버튼 줄. Posts 페이지용. 주제와 묶을 태그는 _data/topics.yml, 동작은 assets/js/post-filter.js.
+    {% include topic-filter.html entries=all_entries %}
+  JS 가 없으면 고를 수 없으므로 숨긴다. (custom.css .no-js .topic-filter)
+{%- endcomment %}
+<nav class="project-filter topic-filter" aria-label="태그로 골라 보기" data-topic-filter>
+  <a href="{{ page.url | relative_url }}" data-topic="" aria-current="true">전체 <span>{{ include.entries | size }}</span></a>
+  {%- for topic in site.data.topics -%}
+  {%- assign topic_count = 0 -%}
+  {%- for entry in include.entries -%}
+    {%- for tag in entry.tags -%}
+      {%- if topic.tags contains tag -%}{%- assign topic_count = topic_count | plus: 1 -%}{%- break -%}{%- endif -%}
+    {%- endfor -%}
+  {%- endfor -%}
+  {%- if topic_count > 0 %}
+  <a href="{{ page.url | relative_url }}?topic={{ topic.slug }}" data-topic="{{ topic.slug }}" data-tags="{{ topic.tags | join: '|' }}">{{ topic.label }} <span>{{ topic_count }}</span></a>
+  {%- endif -%}
+  {%- endfor %}
+</nav>
+<script src="{{ '/assets/js/post-filter.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>

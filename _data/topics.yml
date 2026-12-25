@@ -1,0 +1,46 @@
+# Posts 페이지의 태그 선택 버튼. 적은 순서대로 보이고, 글이 없는 주제는 숨긴다. (_includes/topic-filter.html)
+# slug  : 주소에 남는 값 (/posts/?topic=java)
+# label : 버튼 이름
+# tags  : 이 버튼에 묶을 글 태그. 하나라도 붙은 글이 나온다. 한 글이 여러 주제에 나올 수 있다.
+- slug: java
+  label: Java
+  tags: [java]
+- slug: spring
+  label: Spring
+  tags: [spring, spring-boot, spring-mvc, spring-security]
+- slug: jpa
+  label: JPA
+  tags: [jpa]
+- slug: db
+  label: DB
+  tags: [mysql, postgresql, sql, database, jdbc, migration, flyway, foreign-key, index, orm, drizzle]
+- slug: javascript
+  label: JavaScript
+  tags: [javascript, typescript]
+- slug: react
+  label: React
+  tags: [react]
+- slug: nextjs
+  label: Next.js
+  tags: [nextjs]
+- slug: git
+  label: Git
+  tags: [git, github, branch, merge-conflict]
+- slug: deploy
+  label: 배포·CI
+  tags: [deployment, github-actions, vercel, docker, ci]
+- slug: security
+  label: 인증·보안
+  tags: [security, spring-security, authentication, authorization, session]
+- slug: performance
+  label: 성능
+  tags: [performance]
+- slug: test
+  label: 테스트
+  tags: [testing, playwright]
+- slug: design
+  label: 디자인·UX
+  tags: [design, ui-design, ux, figma, claude-design, design-system]
+- slug: ai
+  label: AI 도구
+  tags: [ai, claude, claude-code, claude-design, chatgpt, gemini, prompt, vibe-coding, ai-coding, ai-design]
