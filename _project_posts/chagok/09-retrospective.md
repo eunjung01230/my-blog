@@ -23,7 +23,7 @@ flowchart LR
     D --> E["12/9<br/>제출"]
 ```
 
-11월 26일에 이미 프론트와 백엔드를 한 번 합쳤다. 마지막에 합치지 않고 일찍 합친 것은 잘한 일이었다. [탄천런]({{ site.baseurl }}{% link _project_posts/tanchunrun/09-final-retrospective.md %})을 시작할 때 "마지막에 합치면 되는 줄 알았던" 것과 비교하면 가장 크게 달라진 점이다.
+11월 26일에 이미 프론트와 백엔드를 한 번 합쳤다. 마지막에 합치지 않고 일찍 합친 것은 잘한 일이었다. [탄천런]({{ site.baseurl }}{% link _project_posts/tanchunrun/00-overview.md %})을 시작할 때 "마지막에 합치면 되는 줄 알았던" 것과 비교하면 가장 크게 달라진 점이다.
 
 ## Q2. 범위는 기간에 맞았을까?
 
