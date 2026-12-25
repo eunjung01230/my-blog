@@ -11,7 +11,7 @@ tags:
   - jpa
 ---
 
-> **개발 기간** 2026.11.09 ~ 2026.11.12 · 4인 팀 프로젝트
+> **개발 기간** 2026.11.09 ~ 2026.11.12 · 4인 팀 프로젝트 · 수강·과제·영상 기능과 성능·검증 담당
 
 놀이방은 취미를 배우는 사람을 위한 학습 관리 서비스(LMS)다. 강의를 찾고, 영상을 보고, 과제를 평가받고, 작품을 공유하는 과정을 하나로 이었다.
 
@@ -42,6 +42,20 @@ flowchart LR
 | 11/10 | 영상 구간 재생·업로드, 이메일 인증 설정, 반복 조회 제거 |
 | 11/11 | 원격 DB 속도 개선, 기능 체크리스트 검증과 버그 수정 |
 | 11/12 | 시연 데이터·README·실행 화면 정리 |
+
+기능으로 다시 묶으면 이렇다. 화면과 서버를 나누지 않고, 맡은 기능의 화면부터 DB 조회까지 함께 만들었다.
+
+| 분야 | 직접 한 일 | 대표 PR |
+|---|---|---|
+| 수강 | 수강 신청, 분반 자동 배정, 대기열과 자동 확정, 취소 | [#28](https://github.com/Bug-girllim/Nolibang/pull/28) |
+| 과제·작품 | 최종 과제 제출·수정·재제출, 작품 등록과 성장 기록 | [#35](https://github.com/Bug-girllim/Nolibang/pull/35), [#40](https://github.com/Bug-girllim/Nolibang/pull/40) |
+| 계정 | 강사 계정 발급과 첫 로그인 비밀번호 변경 | [#25](https://github.com/Bug-girllim/Nolibang/pull/25) |
+| 영상 | 구간 재생, 강사·관리자 영상 업로드, 이어보기 | [#81](https://github.com/Bug-girllim/Nolibang/pull/81), [#135](https://github.com/Bug-girllim/Nolibang/pull/135) |
+| 성능 | 반복 조회 묶기, 원격 DB 왕복 줄이기 | [#106](https://github.com/Bug-girllim/Nolibang/pull/106), [#116](https://github.com/Bug-girllim/Nolibang/pull/116) |
+| 검증 | 기능 체크리스트를 실제 요청으로 확인하고 버그 수정 | [#126](https://github.com/Bug-girllim/Nolibang/pull/126), [#142](https://github.com/Bug-girllim/Nolibang/pull/142), [#150](https://github.com/Bug-girllim/Nolibang/pull/150) |
+| 제출 준비 | 시연 계정·데이터, 실행 가이드, README | [#178](https://github.com/Bug-girllim/Nolibang/pull/178), [#179](https://github.com/Bug-girllim/Nolibang/pull/179) |
+
+강사의 과제 평가와 수료 처리, 작품 게시판, 알림과 문의, 캐릭터 성장 요소는 다른 팀원이 만들었다. 차시 영상 화면과 진도 계산의 첫 버전도 팀원이 만들었고, 나는 그 위에 구간 재생과 이어보기를 더했다.
 
 앞의 이틀은 주로 만들고, 11일은 **만든 것이 정말 되는지 확인하고 고치는 데** 썼다. 구현과 검증에는 Claude Code를 함께 사용했다.
 

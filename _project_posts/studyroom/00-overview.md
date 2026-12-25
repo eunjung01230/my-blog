@@ -79,7 +79,29 @@ UNIQUE (room_id, reservation_date, slot_id)
 
 코드에서 먼저 조회해 확인하더라도, 두 사람이 동시에 확인하면 둘 다 "비어 있다"는 답을 받을 수 있다. 이 제약이 있으면 그때도 DB가 한 건만 저장한다.
 
-## Q5. 하루가 끝났을 때 어디까지 됐을까?
+## Q5. 네 명 중 나는 무엇을 맡았을까?
+
+기능은 회원, 방, 예약, 타임슬롯으로 나눴고 나는 타임슬롯을 맡았다. 그 전에 네 명이 같은 구조 위에서 시작할 수 있도록 **공통 부분을 먼저 만들었다.**
+
+```mermaid
+flowchart LR
+    A["패키지 구조<br/>ERD · 스키마<br/>DB 연결"] --> B[회원]
+    A --> C[방]
+    A --> D["타임슬롯<br/>(내 담당)"]
+    A --> E[예약]
+```
+
+| 분야 | 직접 한 일 | 기록 |
+|---|---|---|
+| 구조 | 회원·방·예약·타임슬롯의 클래스 자리를 미리 만들기 | [구조 커밋](https://github.com/Bug-girllim/StudyRoom/commit/b05c137) |
+| DB | 논리·물리 ERD, 테이블 생성 SQL, 샘플 데이터 | [schema.sql](https://github.com/Bug-girllim/StudyRoom/blob/main/sql/schema.sql) |
+| 공통 코드 | DB 연결, SQL을 XML에서 읽는 코드 | [DB 연결 글]({{ site.baseurl }}{% link _project_posts/studyroom/02-jdbc-config.md %}) |
+| 타임슬롯 | 조회·등록·수정·삭제, 시간 겹침 검사 | [#1](https://github.com/Bug-girllim/StudyRoom/pull/1), [시간 겹침 글]({{ site.baseurl }}{% link _project_posts/studyroom/01-time-overlap.md %}) |
+| 병합·문서 | 회원 기능과 타임슬롯 기능 병합, 기획안과 README 정리 | [#1](https://github.com/Bug-girllim/StudyRoom/pull/1), [#2](https://github.com/Bug-girllim/StudyRoom/pull/2) |
+
+회원가입과 로그인, 방 관리는 다른 팀원이 맡았다. DB 연결 코드는 회원 기능을 만든 팀원도 따로 고쳐서, 합칠 때 하나로 정리해야 했다.
+
+## Q6. 하루가 끝났을 때 어디까지 됐을까?
 
 ```mermaid
 flowchart LR
