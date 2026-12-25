@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "수업은 따라갔는데 왜 혼자서는 못 하겠지?"
-description: "따라 만든 앱을 설명할 수 없던 날부터 혼자 컵픽을 시작하기까지, 막힌 곳마다 남긴 질문과 그 답을 모았다."
+description: "수업을 따라가던 8월 말부터 혼자 컵픽을 시작하기까지, 막힌 곳마다 남긴 질문과 그 답을 모았다."
 date: 2026-09-17 21:00:00 +0900
 categories: ai-tools
 learningOrder: 5
@@ -16,7 +16,7 @@ tags:
 
 > 이제 내가 혼자서 해보고 싶은데 수업을 따라간 거라서 사실 이해 하나도 못하고 모르겠음
 
-결과물은 있는데 설명할 수가 없었다. 이 글은 그날부터 혼자 [컵픽]({{ site.baseurl }}{% link _project_posts/cuppick/00-overview.md %})을 시작할 때까지 한 질문을 모은 것이다.
+결과물은 있는데 설명할 수가 없었다. 이 글은 8월 말부터 혼자 [컵픽]({{ site.baseurl }}{% link _project_posts/cuppick/00-overview.md %})을 막 시작했을 때까지 한 질문을 모은 것이다.
 
 ## Q1. 무엇을 모르는지도 모를 때는?
 

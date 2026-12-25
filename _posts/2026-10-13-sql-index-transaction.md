@@ -68,4 +68,4 @@ tags:
 | Index | 조회를 빠르게 하는 대신 무엇을 느리게 하는가? |
 | Transaction | 둘 다 성공하거나 둘 다 없던 일이 되는가? |
 
-"0행이면 rollback"은 며칠 뒤 Java 코드로 직접 쓰게 된다. [JDBC 글]({{ site.baseurl }}{% post_url 2026-10-15-jdbc-connection-statement-resultset %})로 이어진다.
+"0행이면 rollback"은 며칠 뒤 Java 코드로 직접 쓰게 된다. [PreparedStatement 글]({{ site.baseurl }}{% post_url 2026-10-19-jdbc-preparedstatement-service-transaction %})로 이어진다.

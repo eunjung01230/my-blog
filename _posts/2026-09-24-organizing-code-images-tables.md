@@ -67,6 +67,7 @@ git pull origin main
 git status
 git add .
 git commit -m "message"
+git push
 ```
 
 이렇게 하면 나중에 다시 봤을 때 명령어를 외우기보다 왜 그 순서였는지를 이해하기 쉬웠다.

@@ -27,8 +27,10 @@ FROM eclipse-temurin:21-jdk-alpine AS build
 # … 빌드하고 앱을 층으로 푼다
 
 FROM eclipse-temurin:21-jre-alpine
-COPY --from=build /layers/dependencies/ ./    # 거의 안 바뀐다
-COPY --from=build /layers/application/ ./     # 자주 바뀐다
+# 거의 안 바뀐다
+COPY --from=build /layers/dependencies/ ./
+# 자주 바뀐다
+COPY --from=build /layers/application/ ./
 USER chagok
 ```
 

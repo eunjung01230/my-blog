@@ -65,7 +65,7 @@ flowchart LR
 
 | 분야 | 한 일 | PR |
 |---|---|---|
-| 화면 | 러닝 진행, 홈 달리기 탭, 설정, 위치정보, 개인정보 동의, 공용 지도 컴포넌트 | [#73](https://github.com/NextComm1T/tanchunrun/pull/73), [#76](https://github.com/NextComm1T/tanchunrun/pull/76), [#55](https://github.com/NextComm1T/tanchunrun/pull/55), [#64](https://github.com/NextComm1T/tanchunrun/pull/64) |
+| 화면 | 러닝 진행, 홈 달리기 탭, 설정, 위치정보, 개인정보 동의, 공용 지도 컴포넌트 | [#73](https://github.com/NextComm1T/tanchunrun/pull/73), [#76](https://github.com/NextComm1T/tanchunrun/pull/76), [#55](https://github.com/NextComm1T/tanchunrun/pull/55), [#64](https://github.com/NextComm1T/tanchunrun/pull/64), [#58](https://github.com/NextComm1T/tanchunrun/pull/58), [#59](https://github.com/NextComm1T/tanchunrun/pull/59) |
 | 로그인·세션 | 사용자와 소셜 계정 테이블, Google·Kakao 로그인, 30일 세션, 가입 동의와 닉네임 저장 | [#92](https://github.com/NextComm1T/tanchunrun/pull/92), [#94](https://github.com/NextComm1T/tanchunrun/pull/94) |
 | 러닝 세션 | 러닝 시작과 이어 하기, 러닝 중 로그아웃 막기 | [#95](https://github.com/NextComm1T/tanchunrun/pull/95) |
 | 데이터 연결 | 설정과 회원 탈퇴, 누적 랭킹과 홈 요약 | [#104](https://github.com/NextComm1T/tanchunrun/pull/104), [#105](https://github.com/NextComm1T/tanchunrun/pull/105) |
