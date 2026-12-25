@@ -47,7 +47,7 @@ DB에서 컬럼으로 `WHERE`를 거는 것과 같다. 실습 코드 주석에�
 
 ![label로 쓰면 app이 default이고 level 라벨이 없으며, labels로 고치면 lms와 ERROR, INFO가 나온다]({{ site.baseurl }}/assets/images/lecture/observability/run-label.png)
 
-`s` 하나가 빠져 있었다. 앱은 멀쩡히 켜지고, 시작할 때 경고 한 줄만 지나갔다. 라벨이 기본값인 `default`로 붙어서 로그가 사라진 것이 아니라 **다른 이름표를 달고 쌓이고** 있었다. 고치고 나니 `{app="lms", level="ERROR"}`로 거절된 결제가 바로 나왔다.
+`s` 하나가 빠져 있었다. 앱은 멀쩡히 켜지고, 시작할 때 경고 한 줄만 지나갔다. 라벨이 기본값인 `default`로 붙어서 로그가 사라진 것이 아니라 **다른 이름표를 달고 쌓이고** 있었다. 고치고 나니 `{app="lms", level="ERROR"}`로 서버 오류 로그가 바로 나왔다.
 
 ## Q4. 그럼 전부 라벨로 만들면 편하지 않을까?
 
