@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 620" preserveAspectRatio="xMidYMid slice">
+  <!-- 이 블로그를 위해 직접 만든 그림. 외부 이미지나 기존 캐릭터를 사용하지 않았다. -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a9cdec"/>
+      <stop offset="1" stop-color="#e9f4fc"/>
+    </linearGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6fa6d2"/>
+      <stop offset="1" stop-color="#3b6ea5"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1080" height="620" fill="url(#sky)"/>
+
+  <!-- 해와 구름 -->
+  <circle cx="190" cy="140" r="46" fill="#fff6d8"/>
+  <g fill="#ffffff" opacity=".85">
+    <path d="M300 178a26 26 0 0 1 6-51 40 40 0 0 1 75-8 31 31 0 0 1 43 59z"/>
+    <path d="M905 150a19 19 0 0 1 4-37 29 29 0 0 1 55-6 23 23 0 0 1 31 43z"/>
+  </g>
+
+  <!-- 먼 빙산 -->
+  <path d="M0 440 92 300l58 46 62-92 96 118 44-30 88 98z" fill="#ffffff"/>
+  <path d="M212 254l-22 90 40 40-14 56h224l-88-98-44 30z" fill="#cfe2f2"/>
+  <path d="M860 440l70-104 46 34 50-66 54 60v76z" fill="#ffffff"/>
+  <path d="M1026 304l-18 62 26 74h46v-76z" fill="#cfe2f2"/>
+
+  <!-- 바다 -->
+  <rect y="436" width="1080" height="184" fill="url(#sea)"/>
+  <g stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity=".45">
+    <path d="M70 482h76M196 526h54M330 474h44M118 578h92M968 482h62"/>
+  </g>
+
+  <!-- 얼음판 -->
+  <path d="M372 540l48-44h520l66 46-40 48H424z" fill="#b9d5ea"/>
+  <path d="M372 540l48-44h520l66 46-58 20-150-8-128 14-160-12z" fill="#ffffff"/>
+
+  <!-- 펭귄 -->
+  <g>
+    <ellipse cx="668" cy="528" rx="150" ry="13" fill="#d5e6f3"/>
+    <!-- 발 -->
+    <path d="M586 526c-8-24 20-36 42-28 16 6 18 28 4 30zM704 528c-14-2-12-24 4-30 22-8 50 4 42 28z" fill="#f2a65a"/>
+    <!-- 몸 -->
+    <path d="M668 118c74 0 118 52 122 124 3 50 28 92 28 160 0 82-62 116-150 116s-150-34-150-116c0-68 25-110 28-160 4-72 48-124 122-124z" fill="#3f5f86"/>
+    <!-- 배 -->
+    <path d="M668 300c66 0 108 42 108 108 0 62-44 94-108 94s-108-32-108-94c0-66 42-108 108-108z" fill="#ffffff"/>
+    <!-- 얼굴 -->
+    <path d="M668 186c18-22 88-24 88 40 0 44-40 66-88 66s-88-22-88-66c0-64 70-62 88-40z" fill="#ffffff"/>
+    <!-- 머리털 -->
+    <path d="M664 122c-6-20-22-26-34-24M670 120c0-22 12-32 26-32" fill="none" stroke="#3f5f86" stroke-width="9" stroke-linecap="round"/>
+    <!-- 눈, 볼, 부리 -->
+    <g fill="#26364d"><circle cx="628" cy="226" r="9"/><circle cx="708" cy="226" r="9"/></g>
+    <g fill="#ffffff"><circle cx="631" cy="223" r="3"/><circle cx="711" cy="223" r="3"/></g>
+    <g fill="#f7c9c3"><ellipse cx="606" cy="250" rx="13" ry="8"/><ellipse cx="730" cy="250" rx="13" ry="8"/></g>
+    <path d="M650 238q18-10 36 0-6 20-18 20t-18-20z" fill="#f2a65a"/>
+    <!-- 목도리 -->
+    <path d="M556 290c60 36 164 36 224 0l8 34c-66 40-174 40-240 0z" fill="#e8b64c"/>
+    <path d="M744 326l40-16 22 82-36 10z" fill="#d9a23a"/>
+    <path d="M770 402l36-10 3 12-36 10z" fill="#e8b64c"/>
+  </g>
+
+  <!-- 노트북 -->
+  <path d="M574 398h188a10 10 0 0 1 10 10v98H564v-98a10 10 0 0 1 10-10z" fill="#e4e9f0"/>
+  <path d="M574 398h188a10 10 0 0 1 10 10v98H564v-98a10 10 0 0 1 10-10z" fill="none" stroke="#c4ceda" stroke-width="3"/>
+  <path d="M654 438l-16 15 16 15M682 438l16 15-16 15" fill="none" stroke="#3b6ea5" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M540 506h256l-8 14H548z" fill="#c4ceda"/>
+
+  <!-- 노트북을 잡은 날개 -->
+  <path d="M540 326c-34 34-42 92-14 132 12 16 40 22 50 12 8-9-2-18-10-28-22-28-8-66 2-94z" fill="#35527a"/>
+  <path d="M800 340c30 36 34 82 8 118-12 16-40 22-50 12-8-9 2-18 10-28 18-24 12-50 4-76z" fill="#35527a"/>
+
+  <!-- 노트와 연필 -->
+  <g transform="rotate(-7 890 512)">
+    <rect x="842" y="494" width="98" height="15" rx="3" fill="#3b6ea5"/>
+    <rect x="848" y="497" width="92" height="9" fill="#ffffff"/>
+    <rect x="850" y="479" width="86" height="15" rx="3" fill="#e08a72"/>
+    <rect x="856" y="482" width="80" height="9" fill="#ffffff"/>
+  </g>
+</svg>

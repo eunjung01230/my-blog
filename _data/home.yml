@@ -5,8 +5,8 @@
 # 이미지를 넣을 때는 assets/images/ 에 파일을 두고 사이트 루트 기준 경로를 적는다.
 #   예) image: /assets/images/home-hero.png
 hero:
-  image: /assets/images/pingu.jpg
-  image_alt: "빙산 앞에서 왼쪽을 바라보는 펭귄 캐릭터 핑구"
+  image: /assets/images/home-penguin.svg
+  image_alt: "얼음판 위에서 목도리를 두르고 노트북으로 기록하는 펭귄 그림"
 
 # 사이드바를 접었을 때 Hero 아래에 보이는 카테고리 바로가기. 여기에는 보여 줄 카테고리와 설명만 적고,
 # 표시 순서는 _data/categories.yml 순서(사이드바와 같음)를 따른다.
