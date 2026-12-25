@@ -1,0 +1,64 @@
+---
+title: "놀이방 — 취미 LMS 소개와 내가 맡은 일"
+date: 2026-11-12 21:00:00 +0900
+project: nolibang
+learningOrder: 10
+mermaid: true
+tags:
+  - project
+  - lms
+  - spring-boot
+  - jpa
+---
+
+> **개발 기간** 2026.11.09 ~ 2026.11.12 · 4인 팀 프로젝트
+
+놀이방은 취미를 배우는 사람을 위한 학습 관리 서비스(LMS)다. 강의를 찾고, 영상을 보고, 과제를 평가받고, 작품을 공유하는 과정을 하나로 이었다.
+
+## Q1. 어떤 흐름의 서비스일까?
+
+```mermaid
+flowchart LR
+    A[취미·강의 탐색] --> B{정원이 남았나?}
+    B -->|예| C[수강 확정]
+    B -->|아니오| D[대기열]
+    D -->|자리 발생| C
+    C --> E[영상 학습]
+    E --> F[최종 과제]
+    F --> G{강사 평가}
+    G -->|반려| F
+    G -->|승인| H[수료·작품 공유]
+```
+
+영상만 끝까지 본다고 수료가 되지 않는다. 강사가 과제를 승인해야 한다. 역할은 학습자, 강사, 관리자 셋이다.
+
+## Q2. 나는 무엇을 했을까?
+
+나흘 동안 PR 31개를 올렸고 29개가 머지됐다.
+
+| 날짜 | 맡은 일 |
+|---|---|
+| 11/9 | 수강 신청·분반 배정·대기열, 최종 과제 제출·재제출, 작품 등록, 강사 계정 |
+| 11/10 | 영상 구간 재생·업로드, 이메일 인증 설정, 반복 조회 제거 |
+| 11/11 | 원격 DB 속도 개선, 기능 체크리스트 검증과 버그 수정 |
+| 11/12 | 시연 데이터·README·실행 화면 정리 |
+
+앞의 이틀은 주로 만들고, 11일은 **만든 것이 정말 되는지 확인하고 고치는 데** 썼다. 구현과 검증에는 Claude Code를 함께 사용했다.
+
+## 기술 스택
+
+| 구분 | 사용한 것 |
+|---|---|
+| 언어·프레임워크 | Java 21, Spring Boot 4.1.2, Spring Data JPA |
+| 인증 | Spring Security (세션) |
+| 화면 | Thymeleaf, JavaScript |
+| 데이터베이스 | MySQL 8 |
+
+## 이 시리즈에서 다루는 것
+
+| 주제 | 글 |
+|---|---|
+| 동시성 | [마지막 한 자리에 두 명이 신청하면?]({{ site.baseurl }}{% link _project_posts/nolibang/01-enrollment-lock.md %}) |
+| 영상 | [영상을 중간부터 보려면 무엇이 필요할까?]({{ site.baseurl }}{% link _project_posts/nolibang/02-video-range-progress.md %}) |
+| 성능 | [쿼리가 적은데 왜 3초나 걸릴까?]({{ site.baseurl }}{% link _project_posts/nolibang/03-db-round-trip.md %}) |
+| 검증 | [다 만들었다는 건 어떻게 확인할까?]({{ site.baseurl }}{% link _project_posts/nolibang/04-checklist-bugs.md %}) |
