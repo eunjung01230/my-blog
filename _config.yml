@@ -21,6 +21,8 @@ giscus:
   term: "Guestbook"
 remote_theme: daattali/beautiful-jekyll@6.0.1
 baseurl: "/my-blog"
+# 글 주소와 날짜를 한국 시간으로 계산한다. 없으면 GitHub 배포 서버(UTC)에서 새벽 0~9시에 쓴 글이 전날로 나온다.
+timezone: Asia/Seoul
 site-css:
   - "/assets/css/custom.css"
 
