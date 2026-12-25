@@ -189,7 +189,7 @@ Redirect URI가 대표적인 예다. 로컬에서는 `http://localhost:3000/...`
 
 ## 참고 자료
 
-- [MDN - What is a domain name?](https://developer.mozilla.org/ko/docs/Learn/Common_questions/Web_mechanics/What_is_a_domain_name)
+- [MDN - What is a domain name?](https://developer.mozilla.org/ko/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_domain_name)
 - [MDN - What is a web server?](https://developer.mozilla.org/ko/docs/Learn/Common_questions/Web_mechanics/What_is_a_web_server)
 - [Twelve-Factor App - Config](https://12factor.net/ko/config)
 - [Vercel 공식 문서 - Environments](https://vercel.com/docs/deployments/environments)
