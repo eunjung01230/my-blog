@@ -917,6 +917,15 @@ h1, h2, h3, h4 {
   overflow: visible;
 }
 
+/* 그림 아래가 잘리지 않게 칸을 그림과 같은 3:2 로 맞춘다. PC 배너 높이(약 331px)의 1.5배이고, 남는 폭은 소개 문구 쪽이 쓴다. */
+@media (min-width: 1100px) {
+
+  .hero-media.learning-map {
+    flex: 0 1 498px;
+  }
+
+}
+
 /* 배경별 색. data-scene 은 assets/js/learning-map-scene.js 가 바꾼다. */
 .learning-map {
   --map-fade: 0.5s;
@@ -1098,7 +1107,7 @@ h1, h2, h3, h4 {
 /* 배경 선택기 (assets/js/learning-map-scene.js). 누르는 영역은 44px, 보이는 알약은 그보다 작다. */
 .map-picker {
   position: absolute;
-  top: 2px;
+  top: -2px;
   left: 10px;
   z-index: 6;
   font-size: 13px;
@@ -1108,6 +1117,7 @@ h1, h2, h3, h4 {
 .map-picker-button {
   display: flex;
   align-items: center;
+  min-width: 44px;
   min-height: 44px;
   padding: 0;
 
@@ -1119,11 +1129,12 @@ h1, h2, h3, h4 {
 }
 
 .map-picker-button > span {
-  padding: 3px 10px;
+  padding: 1px 8px;
 
   background: rgba(255, 255, 255, 0.88);
   border: 1px solid var(--border);
   border-radius: 999px;
+  font-size: 11.5px;
 }
 
 .map-picker-button:hover > span {
@@ -1141,7 +1152,7 @@ h1, h2, h3, h4 {
 
 .map-picker-panel {
   position: absolute;
-  top: 42px;
+  top: 38px;
   left: 0;
   width: 156px;
   margin: 0;
@@ -3622,6 +3633,11 @@ a.post-pager-item:focus-visible {
     flex: 0 0 160px;
     border-left: 0;
     border-top: 1px solid var(--border);
+  }
+
+  .hero-media.learning-map {
+    flex: 0 0 auto;
+    aspect-ratio: 3 / 2;
   }
 
   .learning-map-canvas {
