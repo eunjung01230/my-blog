@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Git 기초와 Branch"
+title: "브랜치는 언제 나누고 언제 합칠까? — Git 브랜치 전략 비교"
 date: 2026-08-31
 categories: git
 learningOrder: 40

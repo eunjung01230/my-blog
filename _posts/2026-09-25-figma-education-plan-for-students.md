@@ -3,6 +3,7 @@ layout: post
 title: "Figma 교육 계정 활용 — 학생이라면 그냥 무료 계정만 쓰면 될까?"
 date: 2026-09-25 09:59:00 +0900
 categories: design
+published: false
 learningOrder: 30
 mermaid: true
 tags:

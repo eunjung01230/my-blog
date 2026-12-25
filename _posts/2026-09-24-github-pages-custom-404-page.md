@@ -2,8 +2,8 @@
 layout: post
 title: "404 페이지도 직접 만들 수 있을까? GitHub Pages의 404 페이지 꾸미기"
 date: 2026-09-24 22:10:00 +0900
-categories: deployment
-learningOrder: 20
+categories: my-blog
+seriesOrder: 35.5
 mermaid: true
 tags:
   - github-pages

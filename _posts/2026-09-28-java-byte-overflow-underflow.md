@@ -2,8 +2,8 @@
 layout: post
 title: "byte 127에 1을 더하면 왜 128이 아닐까? — byte, bit, overflow, underflow, type casting"
 date: 2026-09-28 16:20:00 +0900
-categories: problem-solving
-learningOrder: 10
+categories: backend
+learningOrder: 25
 mermaid: true
 tags:
   - java

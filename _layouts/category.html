@@ -28,6 +28,8 @@ layout: default
     {% include post-sort.html count=category_posts.size %}
   </div>
 
+  {% if cat_slug == "project" %}{% include project-filter.html %}{% endif %}
+
 </section>
 
 

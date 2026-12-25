@@ -2,8 +2,8 @@
 layout: post
 title: "ChatGPT / Claude / Gemini를 나눠 쓰는 이유 — 하나의 AI만 쓰면 안 될까?"
 date: 2026-09-25 10:20:00 +0900
-categories: design
-learningOrder: 100
+categories: ai-tools
+learningOrder: 15
 mermaid: true
 tags:
   - chatgpt
