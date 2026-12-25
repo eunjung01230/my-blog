@@ -89,4 +89,4 @@ echo $env:JAVA_HOME
 
 이번 글에서는 Eclipse Temurin JDK 21을 설치하고, 설치 옵션(`Add to PATH`, `Set or override JAVA_HOME variable`)으로 PATH와 JAVA_HOME을 설정한 뒤 새 PowerShell에서 설치를 확인했다.
 
-JDK/JRE/JVM과 PATH, JAVA_HOME의 원리는 [다음 글]({% post_url 2026-09-28-jdk-jre-jvm-path-java-home %})에서 따로 정리했다.
+JDK/JRE/JVM과 PATH, JAVA_HOME의 원리는 [다음 글]({{ site.baseurl }}{% post_url 2026-09-28-jdk-jre-jvm-path-java-home %})에서 따로 정리했다.

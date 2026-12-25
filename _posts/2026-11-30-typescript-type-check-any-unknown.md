@@ -41,7 +41,7 @@ Java처럼 매개변수와 반환값의 타입을 적는다. 다르게 쓰면 �
 | 숫자 자리에 문자열 | `ts(10, '20')` |
 | `readonly` 값 수정 | `menu.id = 2` |
 | 정하지 않은 속성 추가 | `menu.price = 2000` |
-| 확인하지 않은 `null` | `user: User \| null`에서 바로 `user.name` |
+| 확인하지 않은 `null` | `user: User | null`에서 바로 `user.name` |
 
 마지막 줄이 특히 반가웠다. Servlet 실습 때 `null.toString()`으로 만났던 오류를 여기서는 **실행 전에** 알 수 있다.
 
@@ -71,7 +71,7 @@ if (typeof test2 === 'string') {
 | 문법 | 뜻 | 예 |
 |---|---|---|
 | `type User = {...}` | 모양에 이름 붙이기 | Java의 DTO와 비슷한 역할 |
-| `A \| B` | A이거나 B | `User \| null` — 로그인 전일 수도 있다 |
+| `A | B` | A이거나 B | `User | null` — 로그인 전일 수도 있다 |
 | `A & B` | A이면서 B | 두 타입의 속성을 모두 가진다 |
 | `<T>` | 쓸 때 정하는 타입 | `getFirst<Member>(list)` |
 

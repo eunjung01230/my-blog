@@ -13,7 +13,7 @@ tags:
   - ide
 ---
 
-앞선 글에서는 Eclipse Temurin JDK 21을 설치했다. 설치 옵션(`Add to PATH`, `Set or override JAVA_HOME variable`)으로 PATH와 JAVA_HOME을 설정하고, 새 PowerShell에서 `java -version`, `javac -version`, `echo $env:JAVA_HOME`으로 확인했다. `Hello.java`를 `javac`로 컴파일하면 `Hello.class`가 만들어지고, `java`를 실행하면 JVM이 그것을 실행한다는 것도 정리했다.
+앞선 글에서는 Eclipse Temurin JDK 21을 설치했다. 설치 옵션(`Add to PATH`, `Set or override JAVA_HOME variable`)으로 PATH와 JAVA_HOME을 설정하고, 새 PowerShell에서 `java -version`, `javac -version`, `echo $env:JAVA_HOME`으로 확인했다. `Hello.java`를 `javac`로 컴파일하면 `Hello.class`가 만들어지고, `java`를 실행하면 JVM이 그것을 실행한다.
 
 이제 Java를 개발할 수 있는 기본 환경은 만들어졌다. 그런데 실제로 프로젝트를 개발할 때마다 터미널에서 계속 `javac Hello.java`, `java Hello`를 직접 입력해야 한다면 상당히 불편하다. 프로젝트가 커지면 Java 파일도 수십 개, 수백 개가 될 수 있고, 외부 라이브러리와 테스트 코드, 설정 파일까지 추가된다. 명령어만으로 관리하는 것도 가능하지만 처음 배우는 입장에서는 상당히 복잡하다.
 

@@ -62,7 +62,7 @@ git merge -s ours origin/main
 
 ## Q4. "Prefix #12"는 왜 이슈를 닫으려 했을까?
 
-같은 날 PR 자동 검사에서도 구멍을 찾았다. PR 본문에 `Closes #12`처럼 이슈가 연결됐는지 정규식으로 확인하는데, `Prefix #12`도 통과했다. `Prefix` 안에 `fix`가 들어 있기 때문이다.
+11월 27일에는 PR 자동 검사에서도 구멍을 찾았다. PR 본문에 `Closes #12`처럼 이슈가 연결됐는지 정규식으로 확인하는데, `Prefix #12`도 통과했다. `Prefix` 안에 `fix`가 들어 있기 때문이다.
 
 ```text
 수정 전:                fix #12   →  Pre[fix #12]  통과해 버림
