@@ -71,9 +71,9 @@ flowchart LR
 | 기획 | 문제 정의부터 데이터까지 문서 여섯 개와 제외 목록 | [문서 정리 커밋](https://github.com/eunjung01230/CupPick/commit/2c10340) |
 | 디자인 | 화면 흐름과 v2 디자인 | [홈 화면 커밋](https://github.com/eunjung01230/CupPick/commit/f16b2a0)에 반영 |
 | DB | 테이블 13개, 브랜드·프로그램 기준 데이터 | [브랜드 규칙 글]({{ site.baseurl }}{% link _project_posts/cuppick/01-brand-rules.md %}) |
-| 인증 | 구글·카카오·네이버 로그인과 내부 사용자 연결 | [계정 글]({{ site.baseurl }}{% link _project_posts/cuppick/02-account-identity.md %}) |
+| 인증 | 구글·카카오·네이버 로그인 코드와 내부 사용자 연결 | 실제 계정 로그인은 구글·네이버만 확인, [계정 글]({{ site.baseurl }}{% link _project_posts/cuppick/02-account-identity.md %}) |
 | 화면 | 스플래시, 시작 화면, 둘러보기 홈 | 표본 데이터로 동작 |
-| 남은 것 | 실제 지도와 매장 조회, 혜택 저장, 만료 알림 | 아직 만들지 않음 |
+| 남은 것 | 카카오 로그인 확인, 실제 지도와 매장 조회, 혜택 저장, 만료 알림 | 아직 끝내지 못함 |
 
 돌아보면 문서와 DB는 여러 기능을 담을 만큼 준비했는데, 사용자가 끝까지 써 볼 수 있는 흐름은 하나도 완성하지 못했다. 규칙이 복잡한 서비스라 먼저 정리한 것은 필요했다. 하지만 **브랜드 하나로 등록부터 사용까지 되는 흐름을 먼저 만들었다면** 문서에 적은 가설을 더 일찍 확인할 수 있었을 것이다.
 
@@ -94,7 +94,7 @@ flowchart LR
 |---|---|
 | 프레임워크 | Next.js, React, TypeScript |
 | 데이터베이스 | Neon PostgreSQL, Drizzle ORM |
-| 인증 | Auth.js (구글·카카오·네이버) |
+| 인증 | Auth.js (구글·네이버, 카카오는 코드만 연결) |
 | 배포 | Vercel |
 
 ## 이 시리즈에서 다루는 것
