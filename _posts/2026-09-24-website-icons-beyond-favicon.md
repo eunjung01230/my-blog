@@ -3,6 +3,7 @@ layout: post
 title: "favicon만 바꾸면 끝일까? 웹사이트 아이콘 정리"
 date: 2026-09-24 21:14:00 +0900
 categories: my-blog
+published: false
 seriesOrder: 31
 mermaid: true
 tags:
