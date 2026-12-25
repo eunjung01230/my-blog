@@ -1062,9 +1062,9 @@ h1, h2, h3, h4 {
 .learning-map-popover {
   position: absolute;
   z-index: 5;
-  width: 236px;
+  width: 296px;
   max-width: calc(100% - 16px);
-  padding: 12px 14px;
+  padding: 9px 13px;
 
   background: var(--bg);
   border: 1px solid var(--border);
@@ -1089,19 +1089,13 @@ h1, h2, h3, h4 {
   font-weight: 650;
 }
 
+/* 창이 높으면 옆 점을 덮으므로 설명과 글 제목은 한 줄로 줄인다. */
 .learning-map-desc,
-.learning-map-fact {
+.learning-map-latest {
+  overflow: hidden;
   color: var(--muted);
-}
-
-.learning-map-popover .learning-map-desc {
-  margin-bottom: 6px;
-}
-
-.learning-map-fact strong {
-  color: var(--text);
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .learning-map-popover .learning-map-tags {
@@ -1113,7 +1107,7 @@ h1, h2, h3, h4 {
 
 /* +N 을 눌러 다 펼쳤을 때 상세 정보가 그림보다 길어지지 않게 그 안에서 스크롤한다. */
 .learning-map-tags.is-open {
-  max-height: 84px;
+  max-height: 78px;
   overflow-y: auto;
 }
 
@@ -1139,21 +1133,34 @@ h1, h2, h3, h4 {
 }
 
 .learning-map-latest span {
-  display: block;
-  color: var(--muted);
+  margin-right: 6px;
   font-size: 12px;
 }
 
 .learning-map-latest a {
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  overflow: hidden;
+  color: var(--text);
+}
+
+.learning-map-latest a:hover {
+  color: var(--accent);
+}
+
+.learning-map-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 10px;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+.learning-map-foot strong {
+  color: var(--text);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
 }
 
 .learning-map-more {
-  display: inline-block;
-  margin-top: 6px;
+  margin-left: auto;
   color: var(--accent);
   font-weight: 600;
 }
@@ -1163,8 +1170,8 @@ h1, h2, h3, h4 {
 }
 
 .learning-map-list {
-  max-height: 180px;
-  margin: 6px 0 0;
+  max-height: 104px;
+  margin: 4px 0 0;
   padding: 0;
   overflow-y: auto;
   list-style: none;
