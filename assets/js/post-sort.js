@@ -76,8 +76,28 @@
     });
   }
 
-  select.addEventListener('change', function () { apply(select.value); });
+  // 고른 정렬은 주소의 ?sort= 에 남긴다. (첫 옵션 = 기본값은 남기지 않는다)
+  function sortFromUrl() {
+    var key = new URLSearchParams(location.search).get('sort');
+    var known = Array.prototype.some.call(select.options, function (option) { return option.value === key; });
+    return known ? key : select.options[0].value;
+  }
 
-  // 뒤로 가기로 돌아와 브라우저가 선택값을 되살린 경우에도 목록을 맞춘다. (첫 옵션 = 페이지가 넘긴 순서)
+  select.addEventListener('change', function () {
+    var url = new URL(location.href);
+    if (select.selectedIndex > 0) url.searchParams.set('sort', select.value);
+    else url.searchParams.delete('sort');
+    history.replaceState(null, '', url);
+    apply(select.value);
+    list.dispatchEvent(new Event('postlist:sorted'));   // 쪽 넘김(post-pager.js)이 1쪽부터 다시 나눈다
+  });
+
+  window.addEventListener('popstate', function () {
+    select.value = sortFromUrl();
+    apply(select.value);
+  });
+
+  // 뒤로 가기나 새로 고침으로 돌아와도 주소에 남은 정렬로 맞춘다. (첫 옵션 = 페이지가 넘긴 순서)
+  select.value = sortFromUrl();
   if (select.selectedIndex > 0) apply(select.value);
 })();
