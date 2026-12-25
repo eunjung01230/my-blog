@@ -84,7 +84,7 @@ bash chagok-docs/scripts/setup-workspace.sh OneMonthproJect
 - 원본에 아직 커밋하지 않은 내용이 있으면 그것까지 복사된다.
 - 팀원이 그 폴더에 직접 넣어 둔 파일이 함께 지워진다.
 
-남의 PC에서 실행되는 스크립트는 **되는 것보다 망가뜨리지 않는 것**이 먼저였다. 11월 29일에 [다시 만들면서](https://github.com/OneMonthproJect/chagok-docs/pull/212) 바꾸지 않고 확인만 하는 `--check`를 넣었다. 글을 쓰며 새로 받은 저장소에서 실행해 봤다.
+남의 PC에서 실행되는 스크립트는 **되는 것보다 망가뜨리지 않는 것**이 먼저였다. 11월 29일에 [다시 만들면서](https://github.com/OneMonthproJect/chagok-docs/pull/212) 바꾸지 않고 확인만 하는 `--check`를 넣었다. 아래는 그날의 화면이 아니라, 나중에 새로 받은 저장소에서 다시 실행한 결과다.
 
 ![check 옵션으로 실행하자 두 저장소에서 바뀔 파일 14개와 지울 파일 0개를 알려 준 터미널 결과]({{ site.baseurl }}/assets/images/lecture/practice/sync-check.png)
 

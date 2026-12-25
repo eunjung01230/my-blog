@@ -49,7 +49,7 @@ tags:
 
 ## Q4. 발표 중에 잘못 누르면?
 
-![Enter를 누르면 장면을 실행하고 데이터가 바뀌는 장면은 한 번 더 확인하는 흐름]({{ site.baseurl }}/assets/images/lecture/practice/dm-enter.png)
+![자동으로 입력한 뒤 데이터가 바뀌는지 확인하고, 바뀌는 장면은 Enter로 실제 실행하거나 N으로 변경 없이 넘어가는 흐름]({{ site.baseurl }}/assets/images/lecture/practice/dm-enter.png)
 
 | 걱정 | 넣은 장치 |
 |---|---|

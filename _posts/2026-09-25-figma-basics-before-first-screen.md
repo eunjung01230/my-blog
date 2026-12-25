@@ -188,4 +188,4 @@ flowchart LR
 
 나 역시 아직 디자인을 전문적으로 하는 것이 목표는 아니다. 내가 만들 서비스를 직접 설계하고, 그 디자인을 실제 개발까지 연결할 수 있을 정도가 우선 목표다.
 
-그리고 Figma를 조금씩 사용하면서 무료 계정과 일반 계정만 있는 줄 알았는데, 학생이 활용할 수 있는 교육용 플랜도 있다는 것을 알게 됐다. [다음 글]({{ site.baseurl }}{% post_url 2026-09-25-figma-make-do-i-still-need-to-design %})에서는 교육용 플랜을 인증한 뒤 관심이 갔던 **Figma Make**를 정리해보려고 한다.
+Figma를 사용하면서 학생이 활용할 수 있는 교육용 플랜도 있다는 것을 알게 됐다. [다음 글]({{ site.baseurl }}{% post_url 2026-09-25-figma-make-do-i-still-need-to-design %})에서는 교육용 플랜을 인증한 뒤 관심이 갔던 **Figma Make**를 정리해보려고 한다.

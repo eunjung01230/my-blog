@@ -70,7 +70,7 @@ public static void checkAge(int age) {
 try {
     et.checkMoney(5000, 3000);
 } catch (ProductPriceNegativeException e) { ... }
-  catch (MoneyNagativeException e) { ... }
+  catch (MoneyNagativeException e) { ... }      // Nagative는 실습 코드의 실제 표기
   catch (NotEnoughMoneyException e) { ... }   // 가진 돈 보다 상품의 가격이 더 비싸요...
 ```
 

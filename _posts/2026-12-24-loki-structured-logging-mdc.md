@@ -26,7 +26,7 @@ log.info("[수강] 수강 신청됨 - enrollmentId={}", enrollmentId);
 ![결제 결과에 따라 INFO와 WARN을 고르고 event, paymentId, courseId, amount를 필드로 붙인 로그 코드]({{ site.baseurl }}/assets/images/lecture/observability/code-log.png)
 
 ```json
-{"level":"INFO","event":"결제 완료됨","paymentId":1,"enrollmentId":8,"courseId":6,"amount":50000}
+{"level":"INFO","event":"결제 완료됨","paymentId":1,"courseId":6,"amount":50000}
 ```
 
 DB에서 컬럼으로 `WHERE`를 거는 것과 같다. 실습 코드 주석에도 고를 수 있는 컬럼이 하나에서 넷으로 늘었다고 적어 두었다.
