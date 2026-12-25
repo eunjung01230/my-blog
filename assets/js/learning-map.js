@@ -42,10 +42,11 @@
   var pointerType = 'mouse';
   var muteFocus = false;
 
+  var picker = root.querySelector('[data-map-picker]'); // 배경 선택기 (learning-map-scene.js)
   var lineLayer = svg.querySelector('.learning-map-lines');
   var highlight = svgElement('path', { 'class': 'learning-map-highlight' });
   var nodeLayer = svgElement('g', {});
-  lineLayer.appendChild(highlight);
+  lineLayer.insertBefore(highlight, lineLayer.querySelector('.learning-map-ink'));
   svg.appendChild(nodeLayer);
 
   function svgElement(name, attributes) {
@@ -332,6 +333,8 @@
     node.hit = svgElement('circle', { 'class': 'learning-map-hit' });
     element.appendChild(node.hit);
     element.appendChild(svgElement('circle', { 'class': 'learning-map-dot', r: radius }));
+    // 최근 학습은 색만으로 구별하지 않도록 바깥에 고리를 하나 더 두른다.
+    if (node.recent) element.appendChild(svgElement('circle', { 'class': 'learning-map-ring', r: radius + 2.75 }));
     if (node.kind === 'group') element.appendChild(svgElement('path', { 'class': 'learning-map-plus', d: 'M-3 0H3M0 -3V3' }));
     node.element = element;
     bind(node);
@@ -605,7 +608,7 @@
 
   function show(node) {
     clearTimeout(timer);
-    if (active === node) return;
+    if (active === node || root.classList.contains('is-picking')) return;
     hide();
     active = node;
     node.element.classList.add('is-active');
@@ -732,13 +735,15 @@
     if (popover.contains(event.target) || nodeLayer.contains(event.target)) return;
     if (isTouch() && svg.contains(event.target) && nodeNear(event)) return;
     hide();
+    if (picker && picker.contains(event.target)) return; // 배경을 바꾸는 동안 펼친 프로젝트는 그대로 둔다.
     collapse();
   }, true);
+  root.addEventListener('learning-map:picker', hide);
 
   document.addEventListener('keydown', function (event) {
     pointerType = 'keyboard';
     if (event.key !== 'Escape' || (!active && !expanded)) return;
-    if (document.querySelector('dialog[open]')) return;
+    if (document.querySelector('dialog[open]') || root.classList.contains('is-picking')) return;
     if (active) {
       var element = active.element;
       var inside = popover.contains(document.activeElement);

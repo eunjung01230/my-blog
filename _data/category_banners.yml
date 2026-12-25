@@ -1,0 +1,25 @@
+# 카테고리 목록 화면(_layouts/category.html) 제목 옆의 작은 그림.
+# 새 카테고리는 여기에 적지 않아도 default 그림이 나온다. 다른 그림을 쓰려면 categories 에 한 줄 추가한다.
+# images     : 그림 이름 → 파일 (3:2). 그림을 바꿀 때는 여기만 고친다.
+# categories : _data/categories.yml 의 slug → 그림 이름
+default: notes
+
+images:
+  dev: /assets/images/learning-map/topic-dev.webp
+  design: /assets/images/learning-map/topic-design.webp
+  project: /assets/images/learning-map/topic-project.webp
+  notes: /assets/images/learning-map/topic-notes.webp
+
+categories:
+  dev-setup: dev
+  git: dev
+  terminal: dev
+  frontend: dev
+  backend: dev
+  database: dev
+  deployment: dev
+  problem-solving: dev
+  design: design
+  project: project
+  ai-tools: notes
+  my-blog: notes
