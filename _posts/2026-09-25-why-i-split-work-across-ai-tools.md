@@ -98,7 +98,7 @@ flowchart TD
     A[문제 발생] --> B["ChatGPT: 문제 이해와 방향 결정"]
     B --> C{다른 관점이 필요한가?}
     C -->|예| D["Gemini: 다른 관점, 추가 검증"]
-    C -->|아니오| E[기준 확정]
+    C -->|아니요| E[기준 확정]
     D --> E
     E --> F["Claude: 실제 구현"]
     F --> G["내가 확인: Git diff, Build, 실제 화면, DB 상태"]
