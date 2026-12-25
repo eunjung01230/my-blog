@@ -67,7 +67,7 @@ export default async function PostDetailPage({ params }: Props) {
 
 | 코드 | 이동하는 곳 |
 |---|---|
-| `<Form action="routing/search">` | 지금 주소에 **이어 붙인다** |
+| `<Form action="routing/search">` | 지금 주소의 **마지막 조각을 바꾼다** |
 | `<Form action="/routing/search">` | 처음부터 다시 시작한다 |
 
 맨 앞의 `/` 하나가 빠져 있었다. 고치니 정상으로 나왔다.

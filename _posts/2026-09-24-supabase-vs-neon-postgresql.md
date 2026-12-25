@@ -126,7 +126,7 @@ Neon의 또 다른 특징이 여기에 있다. compute(쿼리를 실행하는 �
 | 파일 저장 | Supabase Storage 제공 | 별도 서비스와 조합하는 경우가 일반적 |
 | 실시간 기능 | Realtime 제공 | 주요 기능으로 내세우지 않음 |
 | DB Branching | Branching 기능 제공 | 핵심 기능 중 하나 |
-| Autoscaling | 플랫폼에서 관리 | Autoscaling, Scale to Zero가 핵심 compute 기능 |
+| Autoscaling | compute 크기는 직접 고른다. 디스크는 Pro 이상에서 자동으로 늘어난다 | Autoscaling, Scale to Zero가 핵심 compute 기능 |
 | Preview DB | 구성 가능 | Branching과 특히 잘 맞음 |
 
 Supabase는 PostgreSQL 주변 기능을 하나의 플랫폼으로 제공하는 성격이 강하고, Neon은 데이터베이스 브랜칭과 서버리스 PostgreSQL 개발 경험을 주요 특징으로 둔다.

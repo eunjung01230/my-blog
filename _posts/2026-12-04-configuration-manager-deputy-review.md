@@ -45,7 +45,7 @@ tags:
 
 "새 커밋이 오면 승인 무효"는 승인받은 뒤에 내용을 바꿔 넣는 일을 막는다. 관리자인 나에게도 똑같이 적용된다.
 
-그래도 빈틈은 있다. GitHub은 승인이 **한 개 있는지**만 보고 **누가 했는지**는 따지지 않는다. 그래서 내 작업은 PM이 승인한다는 규칙을 문서에 따로 적었다. 이 이야기는 [Squash 머지와 PR 검사]({{ site.baseurl }}{% link _project_posts/chagok/04-squash-and-pr-check.md %})에도 짧게 남겼다.
+그래도 빈틈은 있다. 우리 설정에서 GitHub은 승인이 **한 개 있는지**만 보고 **누가 했는지**는 따지지 않는다. 그래서 내 작업은 PM이 승인한다는 규칙을 문서에 따로 적었다. 이 이야기는 [Squash 머지와 PR 검사]({{ site.baseurl }}{% link _project_posts/chagok/04-squash-and-pr-check.md %})에도 짧게 남겼다.
 
 ## Q4. 리뷰에서는 무엇부터 볼까?
 

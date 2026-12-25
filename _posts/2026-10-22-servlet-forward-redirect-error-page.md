@@ -67,6 +67,6 @@ req.getRequestDispatcher("/print").forward(req, resp);
 
 ## 정리
 
-forward는 **서버끼리 넘기는 것**, redirect는 **브라우저에게 다시 시키는 것**이다. 데이터를 바꿨다면 redirect를 먼저 떠올린다.
+forward는 **한 서버 안에서 넘기는 것**, redirect는 **브라우저에게 다시 시키는 것**이다. 데이터를 바꿨다면 redirect를 먼저 떠올린다.
 
 대신 redirect는 앞 요청을 기억하지 못한다. 로그인한 사람을 계속 알아보려면 무엇이 필요할까? [쿠키와 세션 글]({{ site.baseurl }}{% post_url 2026-10-23-servlet-cookie-session-filter %})로 이어진다.
