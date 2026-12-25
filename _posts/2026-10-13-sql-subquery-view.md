@@ -85,6 +85,8 @@ group by c.course_id, c.title;
 
 ![뷰에 없는 id 컬럼을 조회하면 1054 오류가 나고 course_id로 고치면 결과가 나오는 화면]({{ site.baseurl }}/assets/images/lecture/practice/sv-1054.png)
 
+이 화면은 앞에서 수강 등록을 더 넣은 실습과 데이터 상태가 다르다. 그래서 3명 이상인 과정에 Java 기초가 나오지 않는다.
+
 뷰에 담은 이름은 `course_id`인데 `id`라고 적어 두었다. 뷰를 쓰는 쪽에서는 원본 테이블이 아니라 **뷰가 내놓은 컬럼 이름**만 보인다.
 
 ## Q6. 뷰를 쓰면 조회가 빨라질까?
