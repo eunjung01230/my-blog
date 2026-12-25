@@ -1,5 +1,6 @@
 ---
 title: "쿼리가 적은데 왜 3초나 걸릴까? — 반복 조회와 DB 왕복"
+description: "쿼리를 줄여도 느리던 강의 상세 화면을, 원격 DB와 오가는 횟수를 줄여 3,286ms에서 582ms로 개선했다."
 date: 2026-11-11 21:30:00 +0900
 project: nolibang
 learningOrder: 40
