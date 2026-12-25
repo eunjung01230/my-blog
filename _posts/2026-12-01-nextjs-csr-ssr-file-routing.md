@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "React가 있는데 왜 Next.js를 쓸까? — CSR·SSR과 폴더 라우팅"
+description: "서버가 보낸 HTML을 뽑아 CSR과 비교하고, 슬래시 하나가 빠져 난 검색 404와 타입을 적지 않아 멈춘 빌드를 고쳤다."
 date: 2026-12-01 20:00:00 +0900
 categories: frontend
 learningOrder: 90

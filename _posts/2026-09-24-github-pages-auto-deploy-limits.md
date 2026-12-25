@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "GitHub Pages 자동 배포의 범위와 한계"
+description: "push 뒤의 빌드와 공개는 맡길 수 있지만, 깨진 링크와 실제 화면을 확인하는 일은 여전히 사람의 몫이라고 정리했다."
 date: 2026-09-24 21:38:00 +0900
 categories: my-blog
 seriesOrder: 38

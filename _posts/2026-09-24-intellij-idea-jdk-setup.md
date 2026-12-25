@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "IntelliJ IDEA 설치하고 JDK 연결하기"
+description: "IntelliJ 실행용 Runtime과 개발용 JDK를 구분하고, JDK 21을 연결한 프로젝트를 Run 버튼으로 실행하는 과정이다."
 date: 2026-09-24 23:02:00 +0900
 categories: dev-setup
 learningOrder: 70

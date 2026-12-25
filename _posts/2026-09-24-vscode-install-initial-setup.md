@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "VS Code 설치와 초기 개발환경 설정하기"
+description: "User Setup을 고른 이유와 확장을 최소한만 두는 기준을 적고, 첫 HTML을 Live Server로 띄워 수정이 바로 보이는 것까지 확인하는 과정이다."
 date: 2026-09-24 22:41:00 +0900
 categories: dev-setup
 learningOrder: 40

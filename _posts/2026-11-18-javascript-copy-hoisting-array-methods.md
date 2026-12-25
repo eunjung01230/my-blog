@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "복사했는데 왜 원본이 바뀔까? — Java를 배우고 만난 JavaScript"
+description: "대입은 주소만, 스프레드는 겉 한 겹만 복사한다. 실습 코드에 잘못 적어 둔 얕은 복사와 깊은 복사의 이름도 바로잡았다."
 date: 2026-11-18 19:00:00 +0900
 categories: frontend
 learningOrder: 20

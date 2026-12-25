@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "ChatGPT / Claude / Gemini를 나눠 쓰는 이유 — 하나의 AI만 쓰면 안 될까?"
+description: "기획은 ChatGPT, 구현은 Claude, 다른 관점의 검토는 Gemini에 맡긴다. 결정은 문서에 남겨 도구가 바뀌어도 기준을 같게 했다."
 date: 2026-09-25 10:20:00 +0900
 categories: ai-tools
 learningOrder: 15

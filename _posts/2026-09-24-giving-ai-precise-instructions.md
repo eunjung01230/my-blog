@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "AI에게 작업을 정확하게 지시하는 방법"
+description: "깔끔하게 해달라는 말 대신 현재 상태, 목표, 수정 범위, 유지 조건, 검증 기준을 나눠 전하는 방법을 정리했다."
 date: 2026-09-24 20:26:00 +0900
 categories: my-blog
 seriesOrder: 9

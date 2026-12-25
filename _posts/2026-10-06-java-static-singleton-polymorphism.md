@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "똑같이 bark()를 불렀는데 왜 다르게 울까? — static, 싱글톤, 상속과 다형성"
+description: "static을 공책과 칠판에 비유해 정리하고, Lazy 싱글톤을 32개 스레드로 불러 객체가 2개 생기는 경우를 확인했다."
 date: 2026-10-06 21:30:00 +0900
 categories: backend
 learningOrder: 80

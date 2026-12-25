@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "내가 실제로 사용하는 GitHub Pages 배포 순서"
+description: "git status로 변경 파일을 확인하는 것부터 push와 Pages 빌드, 실제 사이트 점검까지 단계별로 볼 것을 정리했다."
 date: 2026-09-24 21:29:00 +0900
 categories: my-blog
 seriesOrder: 36

@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "인덱스를 네 개 더하고 하나는 지운 이유"
+description: "결과가 0건인 조회가 15만 행을 읽고 있었다. 인덱스로 쿼리 하나는 160ms에서 0.02ms가 됐지만 전체 응답 시간은 거의 같았다."
 date: 2026-12-09 20:00:00 +0900
 categories: database
 learningOrder: 70

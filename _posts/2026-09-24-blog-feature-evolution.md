@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "블로그 기능 발전"
+description: "목차, 카테고리 접기, 방명록, 검색이 각각 어떤 불편에서 나왔는지 돌아보고, DB가 필요한 관리 기능은 뒤로 미뤘다."
 date: 2026-09-24 20:58:00 +0900
 categories: my-blog
 seriesOrder: 23

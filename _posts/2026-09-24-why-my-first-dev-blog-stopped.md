@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "처음 만든 개발 블로그가 지속되지 못한 이유"
+description: "꾸준하지 못한 탓이라고 여겼지만, 돌아보니 글마다 주제와 분량, 분류를 처음부터 다시 정해야 하는 구조가 문제였다."
 date: 2026-09-24 20:02:00 +0900
 categories: my-blog
 seriesOrder: 1

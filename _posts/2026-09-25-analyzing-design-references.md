@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "디자인 레퍼런스 활용 — 예쁜 화면을 보는 것과 분석하는 것은 달랐다"
+description: "예쁜 화면을 모으기만 해서는 도움이 되지 않았다. 목적, 정보 순서, 버튼 강약을 따져 필요한 원칙만 가져오는 기준을 세웠다."
 date: 2026-09-25 10:06:00 +0900
 categories: design
 learningOrder: 50

@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "실패도 다 같은 실패일까? — REST API와 상태 코드, 그리고 DTO 하나로 버틴 결과"
+description: "공연 예매 API를 직접 호출해 보니, 예시대로 보낸 요청의 400 오류와 비밀번호 노출은 요청과 응답을 DTO 하나로 처리한 탓이었다."
 date: 2026-12-15 21:00:00 +0900
 categories: backend
 learningOrder: 292

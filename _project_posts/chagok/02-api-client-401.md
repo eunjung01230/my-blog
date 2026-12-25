@@ -1,5 +1,6 @@
 ---
 title: "서버 응답을 해석하는 곳은 왜 하나여야 할까? — 공통 client와 늦게 온 401"
+description: "모든 요청을 client 하나로 모아 시간 초과와 오류를 같은 방식으로 다루고, 늦게 온 401이 돌아올 화면을 지우던 버그를 고쳤다."
 date: 2026-12-03 21:00:00 +0900
 project: chagok
 learningOrder: 30

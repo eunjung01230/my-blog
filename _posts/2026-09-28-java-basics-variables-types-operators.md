@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Java 기초 — 실행 원리, 변수, 자료형과 연산자"
+description: "소스 코드가 JVM에서 실행되는 과정부터 기본 자료형 8개, 형변환, 문자열 덧셈이 103이 되는 이유까지 질문으로 정리했다."
 date: 2026-09-28 15:20:00 +0900
 categories: backend
 learningOrder: 20

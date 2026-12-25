@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Claude와 함께 블로그를 관리하기 시작하다"
+description: "코드를 복사해 묻는 대신 Claude가 프로젝트를 직접 보게 했다. 바꿀 것만큼 유지할 것도 말해야 한다는 점을 배웠다."
 date: 2026-09-24 20:13:00 +0900
 categories: my-blog
 seriesOrder: 4

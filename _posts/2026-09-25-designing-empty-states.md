@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Empty State 설계 — 아무것도 없는 화면도 디자인해야 했다"
+description: "카드가 0개인 이유는 첫 사용, 검색, 오류, 로딩마다 다르다. 원인별로 문구와 다음 행동, 코드의 상태 구분을 정리했다."
 date: 2026-09-25 10:39:00 +0900
 categories: design
 learningOrder: 150

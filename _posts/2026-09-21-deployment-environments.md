@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "로컬에서 배포까지: Development·Preview·Production 이해하기"
+description: "로컬에서는 되는데 배포하면 안 되는 이유를 빌드, 환경변수, 외부 서비스 설정으로 나누고 8단계 확인 순서로 정리했다."
 date: 2026-09-21 15:55:00 +0900
 categories: deployment
 learningOrder: 10

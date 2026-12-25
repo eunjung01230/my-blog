@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "JDK 21 설치와 Java 환경변수 설정하기"
+description: "Temurin MSI 설치 화면에서 PATH와 JAVA_HOME 옵션을 켜고, 새로 연 PowerShell에서 세 가지 명령으로 설치를 확인했다."
 date: 2026-09-24 22:51:00 +0900
 categories: dev-setup
 learningOrder: 60

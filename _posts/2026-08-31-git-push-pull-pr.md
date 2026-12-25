@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Git push-pull"
+description: "수정한 파일이 로컬과 원격 사이에서 어디로 이동하는지 따라가며 push, pull, PR의 역할을 구분했다."
 date: 2026-08-31
 categories: git
 learningOrder: 20

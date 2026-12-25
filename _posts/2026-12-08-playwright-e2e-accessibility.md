@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "테스트 1,882개가 통과했는데 왜 화면은 깨질까? — Playwright로 끝까지 눌러 보기"
+description: "단위 테스트가 모두 통과한 화면도 브라우저로 누르는 테스트에서는 7개 중 3개가 실패했다. 원인을 고치고 다시 통과시켰다."
 date: 2026-12-08 22:30:00 +0900
 categories: frontend
 learningOrder: 100

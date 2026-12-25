@@ -1,5 +1,6 @@
 ---
 title: "프로젝트 최종 회고"
+description: "AI가 코드를 만드는 속도를 내 이해가 따라가지 못했다. 부족했던 것은 문법보다 전체 구조를 이해하고 판단하는 힘이었다."
 date: 2026-09-21 14:44:00 +0900
 project: tanchunrun
 learningOrder: 100

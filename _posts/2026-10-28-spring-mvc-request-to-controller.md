@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "내가 만들던 Servlet은 어디로 갔을까? — DispatcherServlet과 값을 받는 세 가지 방법"
+description: "Servlet은 사라진 것이 아니라 DispatcherServlet 하나가 요청을 먼저 받는다. 이름이 어긋날 때 나는 400과 500도 구분했다."
 date: 2026-10-28 20:00:00 +0900
 categories: backend
 learningOrder: 230

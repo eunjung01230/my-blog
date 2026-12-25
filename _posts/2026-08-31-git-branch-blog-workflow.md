@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "git branch로 블로그 만들기, 그리고 merge 충돌 대비하기"
+description: "글마다 브랜치를 나누는 이유와, 같은 파일의 같은 줄을 다르게 고쳤을 때 나는 충돌을 푸는 순서를 정리했다."
 date: 2026-08-31
 categories: git
 learningOrder: 30

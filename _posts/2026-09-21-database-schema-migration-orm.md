@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "데이터베이스 기초부터 Schema·Migration·ORM까지"
+description: "Schema 파일을 고쳐도 실제 테이블은 바뀌지 않는다. 헷갈렸던 개념을 구분하고 DB 연결 완료를 8단계로 나눠 정리했다."
 date: 2026-09-21 15:25:00 +0900
 categories: database
 learningOrder: 10

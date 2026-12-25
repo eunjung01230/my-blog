@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "새 PC에서 개발환경 다시 구축하기"
+description: "Git부터 Tomcat까지 의존 관계에 맞춘 설치 순서와 확인 명령, clone만으로 돌아오지 않는 환경변수와 Secret을 체크리스트로 묶었다."
 date: 2026-09-24 23:12:00 +0900
 categories: dev-setup
 learningOrder: 90

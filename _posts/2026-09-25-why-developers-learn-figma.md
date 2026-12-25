@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "개발자가 Figma를 배우는 이유"
+description: "코드부터 만들면 버튼 하나를 옮겨도 여러 곳을 고쳐야 했다. 구현 전에 화면을 비교하고 기준을 세우려고 Figma를 썼다."
 date: 2026-09-25 09:53:00 +0900
 categories: design
 learningOrder: 10

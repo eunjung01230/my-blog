@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "AI와 블로그 운영"
+description: "AI에게 글을 대신 쓰게 하는 대신 정리와 검토를 맡기고, 내용의 출발점과 최종 판단은 직접 갖기로 했다."
 date: 2026-09-24 20:10:00 +0900
 categories: my-blog
 seriesOrder: 3

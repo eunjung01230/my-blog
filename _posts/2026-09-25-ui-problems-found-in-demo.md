@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "실제 시연 후 발견한 UI 문제 — Figma에서는 괜찮았는데 직접 써보니 달랐다"
+description: "러닝 화면의 시작, 종료 버튼과 주요 글자를 키워야 했다. 써 봐야 보이는 문제를 찾고 고치는 순서도 정리했다."
 date: 2026-09-25 10:46:00 +0900
 categories: design
 learningOrder: 170

@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "다시 개발 블로그를 시작한 이유"
+description: "이미 이해했던 내용을 다시 검색하고 프로젝트의 선택 이유도 잊어버렸다. 미래의 내가 다시 볼 기록이 필요했다."
 date: 2026-09-24 20:07:00 +0900
 categories: my-blog
 seriesOrder: 2

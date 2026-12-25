@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "캐시를 왜 써야 할까? — 꼬리질문으로 따라간 Hit·Miss, TTL, 갱신과 파기"
+description: "캐시는 옛날 값을 언제까지 허용할지 정하는 일이다. 캐시 실습과 차곡에서 화면 딜레이의 원인을 좁힌 과정을 함께 정리했다."
 date: 2026-12-21 20:00:00 +0900
 categories: backend
 learningOrder: 300

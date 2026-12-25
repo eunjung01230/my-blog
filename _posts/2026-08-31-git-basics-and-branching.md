@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Git 기초부터 브랜치까지, 버전 관리의 큰 그림 잡기"
+description: "따로 외우던 add, commit, push를 작업 폴더에서 GitHub까지 이어지는 하나의 흐름으로 묶고, 브랜치를 나누는 이유를 정리했다."
 date: 2026-08-31
 categories: git
 learningOrder: 10

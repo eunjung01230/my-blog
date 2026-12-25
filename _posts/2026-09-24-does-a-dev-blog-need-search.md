@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "개발 블로그에 검색 기능은 필요할까"
+description: "카테고리는 둘러볼 때, 검색은 기억나는 단어로 글을 다시 찾을 때 쓴다고 구분하고 본문까지 찾는 검색을 추가했다."
 date: 2026-09-24 21:09:00 +0900
 categories: my-blog
 seriesOrder: 28

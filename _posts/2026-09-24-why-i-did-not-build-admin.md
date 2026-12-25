@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "블로그 관리자 기능 만들기 — 결국 만들지 않은 이유"
+description: "수정 버튼 하나에 인증, 권한, 저장 구조가 따라왔다. 지금의 불편함에 비해 비용이 크다고 보고 구현을 미뤘다."
 date: 2026-09-24 21:03:00 +0900
 categories: my-blog
 seriesOrder: 25

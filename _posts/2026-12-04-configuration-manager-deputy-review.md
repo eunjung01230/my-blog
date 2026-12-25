@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "승인 버튼을 누르는 사람은 무엇을 책임질까? — 팀원에서 형상관리 대행으로"
+description: "다른 사람의 PR을 승인하는 자리에서, 자동 검사를 통과했지만 아직 쓰는 스타일까지 지운 변경을 찾아 수정을 요청했다."
 date: 2026-12-04 22:00:00 +0900
 categories: git
 learningOrder: 80

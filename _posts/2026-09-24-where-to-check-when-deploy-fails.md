@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "배포가 실패했을 때 어디를 확인해야 할까"
+description: "다시 push하기 전에 commit, 브랜치, Pages 상태, 빌드 로그, 경로, 캐시 순으로 어디에서 멈췄는지 찾는 점검 순서를 정했다."
 date: 2026-09-24 21:40:00 +0900
 categories: my-blog
 seriesOrder: 39

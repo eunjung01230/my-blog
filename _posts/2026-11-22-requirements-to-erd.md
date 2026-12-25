@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "테이블부터 그리면 왜 다시 그리게 될까? — 요구사항에서 ERD까지"
+description: "스터디룸 테이블 4개와 차곡 9개를 설계하며, 칼럼을 채우기 전에 키, 저장 여부, 관계부터 정해야 한다는 것을 배웠다."
 date: 2026-11-22 22:00:00 +0900
 categories: database
 learningOrder: 60

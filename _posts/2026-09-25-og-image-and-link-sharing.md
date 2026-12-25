@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "OG 이미지와 링크 공유 디자인 — 링크를 보내기 전까지는 몰랐던 또 하나의 첫 화면"
+description: "Open Graph 태그의 역할과 1200 × 630 이미지 구성, 전용 이미지가 없는 글을 위한 기본값 구조를 공부했다."
 date: 2026-09-25 10:53:00 +0900
 categories: design
 learningOrder: 190

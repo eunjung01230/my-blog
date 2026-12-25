@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "장애를 내가 먼저 알 수 있을까? — Prometheus, Grafana, Loki 설치부터 알람까지"
+description: "최근 5분 결제 성공률이 90% 아래로 1분간 이어지면 Slack으로 알리게 했다. 서버가 꺼진 것을 알리는 알람은 아직 없다."
 date: 2026-12-24 22:30:00 +0900
 categories: dev-setup
 learningOrder: 110

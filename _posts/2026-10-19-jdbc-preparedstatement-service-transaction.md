@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "입력값 하나로 조건이 무너진다면? — PreparedStatement와 계층 나누기"
+description: "같은 입력을 두 방식에 넣어 SQL Injection을 확인하고, 커밋과 롤백을 DAO가 아닌 Service에 두는 이유를 정리했다."
 date: 2026-10-19 20:00:00 +0900
 categories: backend
 learningOrder: 120

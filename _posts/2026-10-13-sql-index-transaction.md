@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "인덱스는 많을수록 좋을까? — 실행 계획과 트랜잭션"
+description: "1,001행 테이블의 EXPLAIN으로 인덱스 효과와 한계를 확인하고, 없는 계좌로 이체한 뒤 롤백으로 되돌려 봤다."
 date: 2026-10-13 21:00:00 +0900
 categories: database
 learningOrder: 50

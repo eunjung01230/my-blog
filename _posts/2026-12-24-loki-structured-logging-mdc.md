@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "로그는 쌓였는데 왜 찾을 수 없을까? — 구조화 로그, Loki 라벨, MDC"
+description: "로그 값마다 이름을 붙이고, 비동기 스레드로 넘어가도 requestId 하나로 한 요청의 로그를 모아 볼 수 있게 했다."
 date: 2026-12-24 20:30:00 +0900
 categories: backend
 learningOrder: 320

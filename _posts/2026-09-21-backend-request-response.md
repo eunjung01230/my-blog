@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "백엔드는 정확히 무엇을 하는가? 요청부터 응답까지"
+description: "요청이 검증, 인증, 인가, 서비스 규칙, DB를 거쳐 응답이 되기까지를 따라가며 저장이 안 될 때 멈출 수 있는 지점을 정리했다."
 date: 2026-09-21 15:48:00 +0900
 categories: backend
 learningOrder: 10

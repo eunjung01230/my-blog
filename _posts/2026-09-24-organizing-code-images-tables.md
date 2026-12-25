@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "코드·이미지·표를 보기 좋게 정리하는 방법"
+description: "코드는 설명에 필요한 만큼만, 이미지는 화면을 보여줘야 할 때, 표는 같은 기준으로 비교할 때 쓴다는 기준을 세웠다."
 date: 2026-09-24 20:37:00 +0900
 categories: my-blog
 seriesOrder: 15

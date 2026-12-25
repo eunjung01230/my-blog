@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "사이드바와 카테고리 구조 개선하기"
+description: "사이드바를 없애는 대신 글을 찾는 역할만 남기고, 글을 읽을 때는 본문보다 한 단계 뒤로 물러나게 정리했다."
 date: 2026-09-24 20:44:00 +0900
 categories: my-blog
 seriesOrder: 18

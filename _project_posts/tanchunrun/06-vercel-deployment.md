@@ -1,5 +1,6 @@
 ---
 title: "Vercel 배포 환경"
+description: "Git 브랜치와 Vercel 환경을 같은 것으로 여기던 혼란을 풀고, 로컬에서만 되는 기능을 점검하는 순서를 정리했다."
 date: 2026-09-21 14:38:00 +0900
 project: tanchunrun
 learningOrder: 70

@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "수업은 따라갔는데 왜 혼자서는 못 하겠지?"
+description: "따라 만든 앱을 설명할 수 없던 날부터 혼자 컵픽을 시작하기까지, 막힌 곳마다 남긴 질문과 그 답을 모았다."
 date: 2026-09-17 21:00:00 +0900
 categories: ai-tools
 learningOrder: 5

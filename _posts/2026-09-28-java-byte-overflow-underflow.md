@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "byte 127에 1을 더하면 왜 128이 아닐까? — byte, bit, overflow, underflow, type casting"
+description: "8bit로 담을 수 있는 범위와 2의 보수를 따라가며, 127에 1을 더한 결과가 -128이 되는 이유를 설명했다."
 date: 2026-09-28 16:20:00 +0900
 categories: backend
 learningOrder: 25

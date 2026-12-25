@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "마우스 없이도 끝낼 수 있을까? — 키보드와 화면 읽기로 다시 본 화면"
+description: "밀어야만 끝나던 러닝 화면을 키보드로도 끝낼 수 있게 고치되, 두 번 눌러야 종료되게 해 실수를 막았다."
 date: 2026-12-09 23:00:00 +0900
 categories: frontend
 learningOrder: 105

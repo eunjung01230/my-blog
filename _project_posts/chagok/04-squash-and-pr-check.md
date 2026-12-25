@@ -1,5 +1,6 @@
 ---
 title: "내용이 같은데 왜 22개 파일이 충돌했을까? — Squash 머지와 PR 검사"
+description: "Squash 머지로 끊어진 이력을 머지 커밋으로 연결해 릴리스 충돌을 없애고, 이슈 연결을 잘못 통과시키던 PR 검사도 고쳤다."
 date: 2026-11-30 21:00:00 +0900
 project: chagok
 learningOrder: 50

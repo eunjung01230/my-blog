@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "발표 자료에 글이 너무 많아? — 44쪽에서 24쪽이 되기까지"
+description: "팀 발표 자료에서 청중이 볼 것과 발표자가 볼 것을 나누고, 내용보다 한 번에 읽어야 하는 양을 줄였다."
 date: 2026-12-10 21:00:00 +0900
 categories: design
 learningOrder: 220

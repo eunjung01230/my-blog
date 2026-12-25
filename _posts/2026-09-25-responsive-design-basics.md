@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "반응형 디자인 — 화면이 작아지면 그냥 줄이면 되는 걸까?"
+description: "반응형은 축소가 아니라 재배치에 가까웠다. 너비, Grid, Breakpoint와 좁은 화면에 먼저 남길 정보를 정리했다."
 date: 2026-09-25 10:43:00 +0900
 categories: design
 learningOrder: 160

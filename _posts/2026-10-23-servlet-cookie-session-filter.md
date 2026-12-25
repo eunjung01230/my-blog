@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "서버는 로그인한 나를 어떻게 기억할까? — 쿠키, 세션, 필터"
+description: "세션이 있다고 로그인한 것은 아니었다. 빈 세션 때문에 난 500 오류의 원인을 찾고, 필터로 로그인 검사를 한곳에 모았다."
 date: 2026-10-23 20:00:00 +0900
 categories: backend
 learningOrder: 150

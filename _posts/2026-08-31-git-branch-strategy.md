@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "브랜치는 언제 나누고 언제 합칠까? — Git 브랜치 전략 비교"
+description: "Git Flow, GitHub Flow, Trunk-Based Development를 병합 빈도와 배포 환경으로 비교해 상황별 선택 기준을 세웠다."
 date: 2026-08-31
 categories: git
 learningOrder: 40

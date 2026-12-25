@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "정보 구조와 페이지 구성 — 이 정보는 어느 화면에 있어야 할까?"
+description: "홈, 목록, 상세, 설정의 역할을 나누고, 페이지를 합치거나 분리하는 기준과 뒤로가기 흐름까지 정리했다."
 date: 2026-09-25 10:35:00 +0900
 categories: design
 learningOrder: 140

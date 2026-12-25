@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "두 번 실행해도 괜찮은 셸 스크립트 만들기"
+description: "팀원 PC에서 도는 스크립트가 중간에 실패해도 원래 폴더로 돌아가게 하고, 가짜 mv로 실패를 일부러 만들어 확인했다."
 date: 2026-12-04 21:00:00 +0900
 categories: terminal
 learningOrder: 20

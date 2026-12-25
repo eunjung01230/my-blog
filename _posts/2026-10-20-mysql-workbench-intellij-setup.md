@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "MySQL을 껐는데 왜 데이터는 그대로일까? — 서버, Workbench, IntelliJ 연결하기"
+description: "데이터를 가진 것은 서버뿐이고 Workbench와 IntelliJ는 접속 창구다. 접속 오류는 2003, 1045, 1046 번호로 막힌 단계를 가려냈다."
 date: 2026-10-20 21:00:00 +0900
 categories: dev-setup
 learningOrder: 85

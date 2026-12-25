@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "404 페이지도 직접 만들 수 있을까? GitHub Pages의 404 페이지 꾸미기"
+description: "화면을 바꿔도 상태 코드는 404 그대로임을 확인하고, 어떤 경로에서 열려도 홈으로 가도록 relative_url로 링크를 걸었다."
 date: 2026-09-24 22:10:00 +0900
 categories: my-blog
 seriesOrder: 35.5

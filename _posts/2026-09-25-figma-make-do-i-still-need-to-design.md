@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Figma Make 활용 — 디자인을 직접 만들지 않아도 되는 걸까?"
+description: "Figma Make는 초안을 빠르게 보여 주지만, 지시하고 판단하려면 여전히 디자인 기초와 내 기준이 필요했다."
 date: 2026-09-25 10:04:00 +0900
 categories: design
 learningOrder: 40

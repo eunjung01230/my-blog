@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Java 메서드 — 선언, 호출, 매개변수와 반환값"
+description: "두 수를 더하는 메서드로 값이 들어가고 나오는 과정을 보고, 호출이 끝나면 부른 곳으로 돌아오는 순서를 출력으로 확인했다."
 date: 2026-09-29 15:32:00 +0900
 categories: backend
 learningOrder: 50

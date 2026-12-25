@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "빠르게 누르면 왜 로딩에서 멈출까? — useEffect와 API 요청"
+description: "포켓몬 도감에서 늦게 온 이전 응답이 새 데이터를 덮어쓰는 상황을 재현하고, 정리 함수로 이전 결과를 버려 해결했다."
 date: 2026-11-26 20:00:00 +0900
 categories: frontend
 learningOrder: 70

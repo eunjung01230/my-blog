@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "화면 정렬과 시선의 흐름 — 사용자는 화면을 어떻게 읽을까?"
+description: "요소를 다 넣어도 화면이 어수선했던 이유를 정렬, 여백, 정보의 순위에서 찾고 시선의 흐름을 점검하는 방법을 정리했다."
 date: 2026-09-25 10:23:00 +0900
 categories: design
 learningOrder: 110

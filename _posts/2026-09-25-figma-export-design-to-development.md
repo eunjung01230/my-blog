@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Figma Export — 디자인을 실제 개발에 가져오는 방법"
+description: "PNG, JPG, SVG를 용도별로 고르는 기준과, 이미지로 내보내지 말고 코드로 만들어야 할 요소를 구분했다."
 date: 2026-09-25 10:08:00 +0900
 categories: design
 learningOrder: 60

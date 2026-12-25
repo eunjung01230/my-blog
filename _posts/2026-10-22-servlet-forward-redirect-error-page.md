@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "새로고침했더니 두 번 저장된다면? — forward와 redirect"
+description: "서버 안에서 넘기는 방식과 브라우저에 다시 요청시키는 방식을 비교하고, 데이터를 바꾼 뒤에는 redirect를 쓰는 이유를 정리했다."
 date: 2026-10-22 20:00:00 +0900
 categories: backend
 learningOrder: 140

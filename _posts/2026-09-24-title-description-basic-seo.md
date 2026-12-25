@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "title·description과 기본 SEO 설정하기"
+description: "탭 제목에는 글 제목과 블로그 이름을 함께 보여준다. 이때 적용하지 않은 description과 OG는 다음에 점검할 대상으로 남겼다."
 date: 2026-09-24 21:17:00 +0900
 categories: my-blog
 seriesOrder: 33

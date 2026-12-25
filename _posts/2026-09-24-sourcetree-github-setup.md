@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "SourceTree 설치하고 GitHub 연결하기"
+description: "Git Bash에서 하던 stage, commit, push가 SourceTree의 어느 화면과 버튼에 해당하는지 짝지어 정리했다."
 date: 2026-09-24 22:33:00 +0900
 categories: dev-setup
 learningOrder: 30

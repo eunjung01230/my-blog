@@ -1,5 +1,6 @@
 ---
 title: "데이터베이스와 데이터 연동"
+description: "Schema를 코드로 적어도 실제 DB는 그대로였다. Migration, 서버, 화면까지 이어져야 저장된다는 것을 하나씩 이해했다."
 date: 2026-09-21 14:36:00 +0900
 project: tanchunrun
 learningOrder: 60

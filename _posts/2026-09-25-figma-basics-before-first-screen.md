@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Figma 기초 — 처음 화면을 만들기 전에 알아야 할 것들"
+description: "Frame, Auto Layout, Component를 div, Flexbox, React 컴포넌트에 빗대어 막혔던 순서대로 정리했다."
 date: 2026-09-25 09:56:00 +0900
 categories: design
 learningOrder: 20

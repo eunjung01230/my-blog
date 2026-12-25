@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "같은 명령인데 왜 여기서는 안 될까? — Git Bash와 PowerShell"
+description: "PowerShell에서는 환경변수가 다음 명령에도 남고 같은 이름이 다른 명령을 부른다. 오류 없이 다르게 동작하는 차이를 모았다."
 date: 2026-12-12 21:00:00 +0900
 categories: terminal
 learningOrder: 30

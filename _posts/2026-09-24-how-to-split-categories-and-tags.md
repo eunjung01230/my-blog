@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "카테고리와 태그를 어떻게 나눌까"
+description: "카테고리는 큰 기준으로 적게 두고 세부 연결은 태그에 맡겼다. 나중에 어떤 이유로 글을 다시 찾을지를 기준으로 삼았다."
 date: 2026-09-24 20:34:00 +0900
 categories: my-blog
 seriesOrder: 13

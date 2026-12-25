@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Claude Design 활용 — AI에게 디자인을 맡기는 것과 함께 디자인하는 것은 달랐다"
+description: "넣지 않을 기능까지 알려 주고 한 화면씩 확정했다. 첫 결과를 시안으로 보고 대화하며 고쳐 간 방법을 정리했다."
 date: 2026-09-25 10:14:00 +0900
 categories: design
 learningOrder: 80

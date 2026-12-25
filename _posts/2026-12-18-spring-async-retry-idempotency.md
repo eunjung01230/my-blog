@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "@Async를 붙였는데 왜 그대로 느릴까? — 비동기, 재시도, 멱등성"
+description: "같은 클래스에서 부르면 비동기가 동기로 실행되는 이유를 확인하고, 응답 없는 결제를 재시도와 멱등성, 재조회로 처리했다."
 date: 2026-12-18 21:30:00 +0900
 categories: backend
 learningOrder: 296

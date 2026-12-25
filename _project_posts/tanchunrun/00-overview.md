@@ -1,5 +1,6 @@
 ---
 title: "탄천런 프로젝트 소개 및 전체 흐름"
+description: "탄천 구역에서 달린 거리로 순위를 매기는 러닝 서비스를 4명이 만들었다. 나는 인증·세션 백엔드와 화면을 맡았다."
 date: 2026-09-21 14:20:00 +0900
 project: tanchunrun
 learningOrder: 10

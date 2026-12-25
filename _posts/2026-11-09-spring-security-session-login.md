@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "로그인 처리 Controller가 없는데 어떻게 로그인될까? — Spring Security 세션 로그인"
+description: "Security 필터가 로그인을 가로채 처리하는 흐름을 따라가며, 접근 규칙의 순서와 BCrypt, 5회 실패 잠금을 실습으로 확인했다."
 date: 2026-11-09 20:00:00 +0900
 categories: backend
 learningOrder: 290

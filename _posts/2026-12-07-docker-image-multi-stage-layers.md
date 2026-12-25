@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "코드 한 줄 고쳤는데 왜 394MB를 다시 만들까? — Docker 이미지 나누기"
+description: "빌드와 실행 단계를 나눠 이미지를 1259.6MB에서 424.9MB로 줄였다. 대신 첫 빌드는 15초 늘었고, 실제 배포는 하지 않았다."
 date: 2026-12-07 23:00:00 +0900
 categories: deployment
 learningOrder: 30

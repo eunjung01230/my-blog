@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "AI가 만든 코드를 AI가 확인해도 될까? — 기계, AI, 사람의 역할 나누기"
+description: "같은 검사를 되풀이하는 대신 답이 정해진 것은 CI, 맥락은 AI, 책임은 사람이 맡도록 나누고 다음 프로젝트의 개선안을 적었다."
 date: 2026-11-26 22:00:00 +0900
 categories: ai-tools
 learningOrder: 30

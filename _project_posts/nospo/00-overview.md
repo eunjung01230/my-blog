@@ -1,5 +1,6 @@
 ---
 title: "노스포 — 하루 안에 스포일러 없는 감상 공간을 만들려면?"
+description: "글을 판별하는 대신 회차와 내 진도를 비교해, 본 만큼만 열리는 감상 커뮤니티다. Claude Code와 함께 기획부터 배포까지 혼자 진행했다."
 date: 2026-09-29 20:00:00 +0900
 project: nospo
 learningOrder: 10

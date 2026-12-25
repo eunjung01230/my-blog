@@ -1,5 +1,6 @@
 ---
 title: "Claude Code / Claude Design을 활용하며 겪은 시행착오"
+description: "확인해 달라는 말이 수정으로 이어질 수 있었다. 분석과 구현을 나누고, 허용 범위와 금지 사항, 완료 기준을 적게 됐다."
 date: 2026-09-21 14:42:00 +0900
 project: tanchunrun
 learningOrder: 90

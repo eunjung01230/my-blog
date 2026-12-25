@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "브라우저 요청은 어떻게 Java 코드에 도착할까? — Servlet과 GET·POST"
+description: "main() 없이도 Tomcat이 주소에 맞는 Servlet을 찾아 실행한다. 객체 하나를 함께 쓸 때 조심할 점과 GET, POST의 차이를 정리했다."
 date: 2026-10-21 20:00:00 +0900
 categories: backend
 learningOrder: 130
