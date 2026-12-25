@@ -1,0 +1,28 @@
+{%- comment -%}
+  홈 Hero 오른쪽의 학습 지도.
+    {% include learning-map.html image=home.hero.image alt=home.hero.image_alt %}
+  - 배경 그림과 SVG 는 같은 .learning-map-stage 안에 있고, SVG viewBox 가 그림 원본 크기(1536×1024)와 같다.
+    그래서 화면 크기가 바뀌어도 선의 시작(노트의 낙서)과 끝(종이비행기 꼬리)이 그림과 어긋나지 않는다.
+  - 여기에는 기본 연결선만 둔다. 점은 learning-map.json 을 읽어 assets/js/learning-map.js 가 선 위에 놓는다.
+    data-from · data-to 는 점을 놓을 수 있는 구간이다. (선 길이에 대한 비율. 갈라지고 만나는 곳은 비워 둔다)
+  - JS 나 데이터에 문제가 생겨도 그림과 선은 그대로 보인다.
+{%- endcomment %}
+<div class="hero-media learning-map" data-learning-map
+     data-src="{{ '/learning-map.json' | relative_url }}?v={{ site.time | date: '%s' }}">
+  <div class="learning-map-canvas">
+    <div class="learning-map-stage">
+      <img src="{{ include.image | relative_url }}" alt="{{ include.alt }}" width="1536" height="1024">
+      <svg class="learning-map-svg" viewBox="0 0 1536 1024" role="group"
+           aria-label="학습 지도. 점을 고르면 카테고리와 학습 주제를 볼 수 있고, 아래 화살표 키로 상세 정보에 들어간다.">
+        <g class="learning-map-lines" aria-hidden="true">
+          <path data-track data-from="0.2" data-to="1" d="M282 770 C314 754 312 722 303 694 C292 660 296 618 312 586 C324 562 340 547 360 537 C384 525 408 516 430 502"/>
+          <path data-track data-from="0.1" data-to="0.95" d="M430 502 C450 486 458 470 471 452 C500 402 534 378 591 372 C640 364 668 332 727 334 C798 338 806 396 863 397"/>
+          <path data-track data-from="0.17" data-to="0.93" d="M430 502 C484 472 536 464 590 481 C660 498 694 458 750 451 C806 444 812 402 863 397"/>
+          <path data-track data-from="0.05" data-to="0.95" d="M863 397 C900 394 924 366 962 361 C996 355 1020 338 1047 322"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+  <div class="learning-map-popover" data-map-popover role="group" hidden></div>
+</div>
+<script src="{{ '/assets/js/learning-map.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>

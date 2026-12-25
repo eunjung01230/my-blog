@@ -31,7 +31,9 @@ layout: default
 
   </div>
 
-  {%- if home.hero.image and home.hero.image != empty -%}
+  {%- if home.learning_map.enabled and home.hero.image and home.hero.image != empty -%}
+  {% include learning-map.html image=home.hero.image alt=home.hero.image_alt %}
+  {%- elsif home.hero.image and home.hero.image != empty -%}
   <div class="hero-media">
     <img src="{{ home.hero.image | relative_url }}" alt="{{ home.hero.image_alt }}">
   </div>
