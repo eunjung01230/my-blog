@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 620" preserveAspectRatio="xMidYMid slice">
+  <!-- 이 블로그를 위해 직접 만든 그림. 외부 이미지나 기존 캐릭터를 사용하지 않았다. 주제: 천천히, 하지만 꾸준히 -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fdf3dc"/>
+      <stop offset="1" stop-color="#dcebd3"/>
+    </linearGradient>
+    <path id="leaf" d="M0 0C14-26 46-34 74-22 60 6 28 16 0 0z"/>
+  </defs>
+
+  <rect width="1080" height="620" fill="url(#bg)"/>
+
+  <!-- 해와 먼 숲 -->
+  <circle cx="250" cy="215" r="74" fill="#fbdc9a"/>
+  <path d="M0 400c70-60 150-60 220-14 70-70 190-70 260-6 90-60 190-56 270 4 90-64 230-58 330 2v234H0z" fill="#c3dcb8"/>
+  <path d="M0 470c110-56 220-40 320-4 130-56 270-44 390 0 130-46 260-40 370 0v154H0z" fill="#a6caa0"/>
+
+  <!-- 위쪽 가지와 잎 -->
+  <path d="M0 118c200-34 420 8 620-10 170-16 320-34 460-10v30c-150-20-290-2-450 12C420 158 200 118 0 150z" fill="#8a6547"/>
+  <g fill="#6fa56b">
+    <use href="#leaf" transform="translate(110 146) rotate(58)"/>
+    <use href="#leaf" transform="translate(330 146) rotate(70)"/>
+    <use href="#leaf" transform="translate(860 122) rotate(52)"/>
+    <use href="#leaf" transform="translate(1000 116) rotate(76)"/>
+  </g>
+  <g fill="#8dbd80">
+    <use href="#leaf" transform="translate(120 146) rotate(112)"/>
+    <use href="#leaf" transform="translate(345 146) rotate(18)"/>
+    <use href="#leaf" transform="translate(870 122) rotate(104)"/>
+    <use href="#leaf" transform="translate(180 122) rotate(-20)"/>
+    <use href="#leaf" transform="translate(790 104) rotate(-24)"/>
+  </g>
+
+  <!-- 아래쪽 가지 -->
+  <path d="M0 506c190-22 380 12 560 6 190-6 350-24 520-4v40c-170-18-330 0-520 6-180 6-370-26-560-2z" fill="#8a6547"/>
+  <path d="M40 526c150-12 270 6 400 10M800 532c90-6 170-8 240-2" fill="none" stroke="#a27a58" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- 조금씩 자라는 새싹 -->
+  <g fill="none" stroke="#5c9159" stroke-width="7" stroke-linecap="round">
+    <path d="M110 502v-20M220 504c0-20-2-34 2-50M350 510c-2-34 6-62 0-96"/>
+  </g>
+  <g fill="#6fa56b">
+    <use href="#leaf" transform="translate(110 484) scale(.42)"/>
+    <use href="#leaf" transform="translate(222 474) scale(.6) rotate(-6)"/>
+    <use href="#leaf" transform="translate(222 458) scale(-.6 .6) rotate(-6)"/>
+    <use href="#leaf" transform="translate(352 482) scale(.8) rotate(4)"/>
+    <use href="#leaf" transform="translate(352 462) scale(-.8 .8) rotate(4)"/>
+    <use href="#leaf" transform="translate(353 436) scale(.6) rotate(-10)"/>
+  </g>
+  <g transform="translate(350 404)">
+    <g fill="#f0a58f"><circle cy="-15" r="12"/><circle cx="14" cy="-4" r="12"/><circle cx="9" cy="12" r="12"/><circle cx="-9" cy="12" r="12"/><circle cx="-14" cy="-4" r="12"/></g>
+    <circle r="9" fill="#fbdc9a"/>
+  </g>
+
+  <!-- 나무늘보: 가지를 잡은 팔 -->
+  <path d="M572 372C500 330 486 230 506 124" fill="none" stroke="#9a7b62" stroke-width="54" stroke-linecap="round"/>
+  <g fill="none" stroke="#f3e6d0" stroke-width="11" stroke-linecap="round">
+    <path d="M488 112c-2-16 4-24 10-26M506 110c-2-16 4-24 10-26M524 110c-2-16 4-24 10-26"/>
+  </g>
+
+  <!-- 몸 -->
+  <path d="M668 282c92 0 140 62 140 134 0 74-56 108-140 108s-140-34-140-108c0-72 48-134 140-134z" fill="#a98a70"/>
+  <path d="M668 326c56 0 88 40 88 92 0 54-36 84-88 84s-88-30-88-84c0-52 32-92 88-92z" fill="#cdb299"/>
+
+  <!-- 발 -->
+  <g>
+    <path d="M576 520c-34 6-52-14-42-36 10-20 52-22 66 0 10 18 0 32-24 36zM760 520c34 6 52-14 42-36-10-20-52-22-66 0-10 18 0 32 24 36z" fill="#9a7b62"/>
+    <g fill="none" stroke="#f3e6d0" stroke-width="10" stroke-linecap="round">
+      <path d="M548 514v16M566 518v16M584 516v16M752 516v16M770 518v16M788 514v16"/>
+    </g>
+  </g>
+
+  <!-- 머리 -->
+  <path d="M668 158c74 0 116 44 116 100 0 58-46 92-116 92s-116-34-116-92c0-56 42-100 116-100z" fill="#a98a70"/>
+  <path d="M634 166c4-18 18-26 32-22M664 162c6-16 20-20 32-14" fill="none" stroke="#9a7b62" stroke-width="9" stroke-linecap="round"/>
+  <path d="M668 188c60 0 92 30 92 70 0 44-38 72-92 72s-92-28-92-72c0-40 32-70 92-70z" fill="#f3e6d0"/>
+  <!-- 눈 무늬, 편안하게 뜬 눈 -->
+  <path d="M640 232c-14-14-44-4-62 28-6 14 6 20 20 16 26-6 52-20 42-44zM696 232c14-14 44-4 62 28 6 14-6 20-20 16-26-6-52-20-42-44z" fill="#7d604a"/>
+  <g fill="#2f2620"><circle cx="622" cy="249" r="10"/><circle cx="714" cy="249" r="10"/></g>
+  <g fill="#ffffff"><circle cx="625" cy="246" r="3.4"/><circle cx="717" cy="246" r="3.4"/></g>
+  <!-- 볼, 코, 웃는 입 -->
+  <g fill="#f3bda8"><ellipse cx="606" cy="290" rx="13" ry="8"/><ellipse cx="730" cy="290" rx="13" ry="8"/></g>
+  <path d="M668 262c14 0 22 6 22 13s-10 14-22 14-22-7-22-14 8-13 22-13z" fill="#4a382d"/>
+  <path d="M640 298c14 16 42 16 56 0" fill="none" stroke="#4a382d" stroke-width="5.5" stroke-linecap="round"/>
+
+  <!-- 노트 -->
+  <path d="M668 424c-28-16-62-18-96-12v82c34-6 68-4 96 12 28-16 62-18 96-12v-82c-34-6-68-4-96 12z" fill="#3b6ea5"/>
+  <path d="M668 418c-26-15-56-17-88-12v76c32-5 62-3 88 12 26-15 56-17 88-12v-76c-32-5-62-3-88 12z" fill="#ffffff"/>
+  <path d="M668 418v76" stroke="#d5dde6" stroke-width="4"/>
+  <g fill="none" stroke="#b9c6d4" stroke-width="5" stroke-linecap="round">
+    <path d="M598 424c18-1 34 2 50 8M598 442c18-1 34 2 50 8M598 460c12-1 22 0 32 4M688 432c10-4 18-6 26-7"/>
+  </g>
+
+  <!-- 연필을 쥔 팔 -->
+  <path d="M712 450l34-54 12 8-34 54-14 6z" fill="#efb84f"/>
+  <path d="M712 450l12 8-14 6z" fill="#4a382d"/>
+  <path d="M784 352c46 40 32 88-28 80" fill="none" stroke="#9a7b62" stroke-width="48" stroke-linecap="round"/>
+  <g fill="none" stroke="#f3e6d0" stroke-width="10" stroke-linecap="round">
+    <path d="M742 420l-14-3M740 434l-15 0M744 448l-13 4"/>
+  </g>
+
+  <!-- 같은 속도로 가는 달팽이 -->
+  <g transform="translate(926 458)">
+    <path d="M-44 46c0-12 14-16 34-16h36c10 0 12-10 12-24 0-12 20-14 22 0 4 26-8 40-30 40z" fill="#e9cfa4"/>
+    <path d="M44-2l-4-18M56-2l8-16" stroke="#e9cfa4" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="40" cy="-21" r="4" fill="#4a382d"/><circle cx="65" cy="-19" r="4" fill="#4a382d"/>
+    <circle cx="-4" cy="12" r="29" fill="#d98f72"/>
+    <path d="M-4 12c0-8 12-8 12 2 0 14-24 14-24-4 0-22 34-24 36 0" fill="none" stroke="#f6d9c8" stroke-width="5" stroke-linecap="round"/>
+  </g>
+</svg>
