@@ -5,15 +5,32 @@
 # 이미지를 넣을 때는 assets/images/ 에 파일을 두고 사이트 루트 기준 경로를 적는다.
 #   예) image: /assets/images/home-hero.png
 hero:
-  image: /assets/images/learning-map-bg.webp
-  image_alt: "바닷가에 펼쳐진 노트에서 이어진 선이 노을 지는 하늘의 종이비행기까지 닿는 그림"
+  image: /assets/images/learning-map/home-day.webp
+  image_alt: "바닷가에 펼쳐진 노트에서 이어진 선이 하늘을 나는 종이비행기까지 닿는 그림"
 
 # Hero 이미지 위에 겹치는 학습 지도. (_includes/learning-map.html · assets/js/learning-map.js)
 # 점은 글의 카테고리·태그와 _data/categories.yml · _data/projects.yml 로 빌드할 때마다 저절로 만들어진다.
-# enabled 를 false 로 바꾸면 이미지만 보인다. (연결선은 learning-map-bg.webp 그림 위치에 맞춰져 있다)
+# enabled 를 false 로 바꾸면 이미지만 보인다. (연결선은 아래 배경 그림들의 노트·종이비행기 위치에 맞춰져 있다)
+# backgrounds : 방문자가 고르는 배경. (assets/js/learning-map-scene.js)
+#               자동일 때 key 는 06시 day · 17시 sunset · 20시 night. 선과 점의 색은 custom.css 의 [data-scene] 에 있다.
+#               그림을 바꿀 때는 1536×1024 로 만들고, plane 에 종이비행기 꼬리 끝의 픽셀 좌표를 적는다.
+#               JS 가 꺼져 있으면 위의 hero.image 가 보인다.
 # labels : 태그를 화면에 보일 이름. 여기 없는 태그는 하이픈을 띄어 쓰고 첫 글자를 대문자로 바꾼다. (http-cache → Http Cache)
 learning_map:
   enabled: true
+  backgrounds:
+    - key: day
+      label: 낮
+      image: /assets/images/learning-map/home-day.webp
+      plane: 1029 340
+    - key: sunset
+      label: 노을
+      image: /assets/images/learning-map/home-sunset.webp
+      plane: 1037 340
+    - key: night
+      label: 밤
+      image: /assets/images/learning-map/home-night.webp
+      plane: 1037 340
   labels:
     ai: AI
     aop: AOP
