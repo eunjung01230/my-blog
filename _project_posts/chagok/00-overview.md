@@ -131,6 +131,7 @@ AI가 "완료했다"고 말하는 것과 실제로 동작하는 것은 다르다
 | 데이터 | [취소율 0%와 "모름"은 같을까?]({{ site.baseurl }}{% link _project_posts/chagok/05-report-metrics.md %}) |
 | 외부 API | [공공기관 서버라면 믿어도 될까?]({{ site.baseurl }}{% link _project_posts/chagok/13-public-data-api.md %}) |
 | DB | [마이그레이션 버전, 왜 계속 늘릴까?]({{ site.baseurl }}{% link _project_posts/chagok/06-flyway-v8.md %}) |
+| DB 장애 | [마이그레이션이 실패하면 서버는 왜 안 켜질까?]({{ site.baseurl }}{% link _project_posts/chagok/20-flyway-failure-recovery.md %}) |
 | 범위 | [재고가 5개면 5로 고치면 될까?]({{ site.baseurl }}{% link _project_posts/chagok/15-inventory-scope.md %}) |
 | 동시성·도메인 | [예약 하나가 세 칸을 차지하면?]({{ site.baseurl }}{% link _project_posts/chagok/07-reservation-slots.md %}) |
 | 동시성 | [담당자만 바꿨는데 왜 운영시간 저장이 실패할까?]({{ site.baseurl }}{% link _project_posts/chagok/11-lock-order-deadlock.md %}) |
