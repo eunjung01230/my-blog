@@ -4,6 +4,7 @@ title: "JDK를 설치하면서 이해한 JDK·JRE·JVM과 PATH·JAVA_HOME"
 date: 2026-09-28 15:29:00 +0900
 categories: dev-setup
 learningOrder: 65
+mermaid: true
 tags:
   - java
   - jdk
@@ -12,504 +13,101 @@ tags:
   - windows
 ---
 
-Java 공부를 시작하려면 먼저 컴퓨터가 Java 코드를 만들고 실행할 수 있는 환경이 필요하다.
+Java 공부를 시작하려면 먼저 컴퓨터가 Java 코드를 만들고 실행할 수 있는 환경이 필요하다. Java로 코드를 작성하는 것은 사람이 이해할 수 있는 형태로 명령을 적는 과정이고, 컴퓨터는 그 `.java` 파일을 그대로 실행할 수 없다. 실행할 수 있는 형태로 바꾸고 실제로 실행해 주는 도구가 필요한데, 그 역할을 하는 것이 **JDK(Java Development Kit)** 다.
 
-Java라는 언어로 코드를 작성하는 것은 사람이 이해할 수 있는 형태로 명령을 적는 과정이다.
-하지만 컴퓨터는 우리가 작성한 `.java` 파일을 그대로 실행할 수 없다.
+실제 설치 과정은 [이전 글]({% post_url 2026-09-24-jdk21-java-home-setup %})에서 먼저 정리했다. 이번 글에서는 수업에서 사용하는 JDK 21을 기준으로, 설치하면서 헷갈렸던 이름들을 하나씩 정리한다.
 
-그래서 Java 코드를 컴퓨터가 실행할 수 있는 형태로 바꾸고, 실제로 실행해 주는 도구가 필요하다.
+## Q1. JDK, JRE, JVM은 각각 따로 있는 것일까?
 
-그 역할을 하는 것이 **JDK(Java Development Kit)** 이다.
+처음에는 JDK, JRE, JVM이라는 단어가 각각 따로 존재하는 것처럼 보여 헷갈렸다. 하지만 구조를 안쪽부터 보면 이해하기 쉽다. 가장 안쪽에 JVM이 있고, 여기에 실행에 필요한 기능을 더한 것이 JRE, 다시 개발 도구를 더한 것이 JDK다.
 
-이번 글에서는 수업에서 사용하는 **JDK 21**을 기준으로,
+```mermaid
+flowchart TD
+    subgraph JDK["JDK - Java 개발에 필요한 전체 환경"]
+        T["개발 도구<br/>javac, jshell, javap, jar, javadoc, jdb"]
+        subgraph JRE["JRE - Java 프로그램 실행 환경"]
+            L["표준 라이브러리"]
+            V["JVM - 바이트코드를 실행"]
+        end
+    end
+```
 
-- JDK가 무엇인지
-- JVM, JRE, JDK는 어떤 관계인지
-- `javac`와 `java`는 어떤 역할을 하는지
-- 왜 JDK 21을 설치하는지
-- `PATH`와 `JAVA_HOME`이 무엇인지
+**JVM(Java Virtual Machine)** 은 `.class` 파일에 들어 있는 바이트코드를 읽고 실행하는 가상 머신이다. Windows, macOS, Linux는 서로 다른 운영체제라서, 각 환경에 맞는 JVM이 중간에서 바이트코드를 실행해 준다. 처음 배울 때는 "Java 코드를 실행하기 위해 컴퓨터 안에 만들어 놓은 Java 전용 가상 컴퓨터" 정도로 이해했다. 안에는 클래스 로더, 바이트코드 검증, 실행 엔진, 메모리 관리 등의 기능이 들어 있다.
 
-을 순서대로 정리한다.
+그런데 JVM만 있다고 모든 프로그램을 바로 실행할 수 있는 것은 아니다. `System.out.println("Hello");`처럼 자연스럽게 사용하는 기능도 Java의 표준 라이브러리를 이용한다. 이 표준 라이브러리와 JVM을 포함한 실행 환경이 **JRE(Java Runtime Environment)** 다. JDK는 JRE에 `javac` 같은 개발 도구까지 더한 것이라서, 개발자는 보통 JDK 하나를 설치하면 된다.
 
-실제 JDK 21 설치 과정은 [이전 글]({% post_url 2026-09-24-jdk21-java-home-setup %})에서 먼저 정리했다.
+## Q2. javac와 java는 왜 두 개로 나뉘어 있을까?
 
----
+JDK의 도구 중 처음에 가장 자주 보게 되는 것이 `javac`와 `java`다. 이름은 비슷하지만 역할이 다르다. `javac`는 사람이 작성한 `.java` 파일을 JVM이 읽을 수 있는 `.class` 바이트코드로 바꾸는 컴파일러다. 문법에 문제가 있으면 이 과정에서 오류가 표시된다. `java`는 만들어진 프로그램을 실행할 때 쓴다.
 
-## 1. JDK는 무엇일까
+```mermaid
+flowchart LR
+    A["Hello.java"] -->|"javac Hello.java"| B["Hello.class"]
+    B -->|"java Hello"| C["JVM이 바이트코드를<br/>읽어 실행"]
+```
 
-**JDK(Java Development Kit)** 는 Java 프로그램을 **만들고 실행하는 데 필요한 도구들을 모아 놓은 개발 키트**다.
+코드를 작성하는 것과 컴퓨터가 그 코드를 실행하는 것은 같은 과정이 아니라는 점을 이 구조를 통해 이해할 수 있었다.
 
-처음에는 JDK, JRE, JVM이라는 단어가 각각 따로 존재하는 것처럼 보여 헷갈렸다.
+설치 폴더 안을 보면 이 명령들의 정체도 보인다. Eclipse Temurin JDK를 기본 설정으로 설치했다면 `C:\Program Files\Eclipse Adoptium\jdk-21...\bin` 폴더에 `javac.exe`, `java.exe`, `jshell.exe`, `javap.exe`, `jar.exe`, `javadoc.exe`, `jdb.exe`가 있다. PowerShell에서 `javac Hello.java`라고 입력할 수 있는 것도 결국 Windows가 이 `javac.exe`를 찾아 실행하기 때문이다.
 
-하지만 구조를 안쪽부터 보면 이해하기 쉽다.
+## Q3. 최신 버전이 있는데 왜 21을 설치했을까?
+
+Java는 6개월 주기로 새로운 기능 릴리스가 나오고, 그중 일부가 장기간 지원되는 **LTS(Long-Term Support)** 버전으로 운영된다. Java 8, 11, 17, 21, 25가 대표적이고, [Oracle의 지원 로드맵](https://www.oracle.com/java/technologies/java-se-support-roadmap.html)에서도 21과 25가 LTS로 구분되어 있다.
+
+작성 시점 기준 최신 LTS는 Java 25다. 개인 공부라면 최신 버전을 사용할 수도 있다. 하지만 수업이나 팀 프로젝트에서는 버전을 맞추는 것이 중요하다. 버전이 서로 다르면 사용하는 문법, 라이브러리, 프레임워크 설정, 빌드 환경에서 차이가 생길 수 있기 때문이다. 그래서 최신 버전을 무조건 설치하기보다 **수업에서 사용하는 버전**인 21에 맞췄다. Java 21은 2023년 9월에 나온 LTS 버전이고, 현재도 Eclipse Temurin에서 설치 파일이 제공되고 있다.
+
+JDK를 고를 때는 이름이 여러 개라는 점도 눈에 띈다. Java의 원본 소스는 OpenJDK라는 오픈소스 프로젝트를 기반으로 개발되고, 여러 회사와 프로젝트가 이를 바탕으로 배포판을 만든다. Eclipse Temurin, Oracle JDK, Amazon Corretto, Microsoft Build of OpenJDK가 그 예다. 이름은 달라도 모두 Java 개발에 사용할 수 있고, 이번 수업에서는 Eclipse Temurin을 사용했다.
+
+## Q4. java라고만 입력했는데 컴퓨터는 어떻게 찾을까?
+
+처음 환경 변수를 배우면서 `PATH`와 `JAVA_HOME`이 가장 헷갈렸다. 둘의 역할부터 나눠서 보기로 했다.
+
+먼저 `PATH`는 Windows가 명령어에 해당하는 실행 파일을 찾을 때 확인하는 **폴더 목록**이다. PowerShell에 `java`라고 입력했다고 해서 Windows가 처음부터 `java.exe`의 위치를 알고 있는 것은 아니다. 등록된 경로를 앞에서부터 차례대로 확인한다.
 
 ```text
-JDK
-└─ JRE
-   └─ JVM
+C:\Windows\system32
+C:\Windows
+C:\Windows\System32\WindowsPowerShell\v1.0
+C:\Program Files\Git\cmd
+C:\Program Files\Eclipse Adoptium\jdk-21...\bin   ← 여기서 java.exe 발견
+...
 ```
 
-가장 안쪽에는 JVM이 있고,
-그 JVM에 Java 실행에 필요한 기능을 더한 것이 JRE,
-JRE에 다시 개발 도구를 더한 것이 JDK라고 생각할 수 있다.
+JDK의 `bin` 폴더에서 `java.exe`를 발견하면 그 프로그램을 실행한다. 그래서 어느 폴더에서든 `java`와 `javac`를 쓸 수 있다. 반대로 JDK를 설치했더라도 `PATH`가 제대로 등록되지 않았다면 `'java' 용어가 ... 인식되지 않습니다`와 같은 오류가 발생할 수 있다.
 
-즉, Java 개발자는 보통 JDK 하나를 설치하면 된다.
-
-### JVM
-
-**JVM(Java Virtual Machine)** 은 Java 바이트코드를 실행하는 가상 머신이다.
-
-Java 소스 코드를 컴파일하면 `.class` 파일이 만들어진다.
-이 `.class` 파일에 들어 있는 바이트코드를 JVM이 읽고 실행한다.
-
-```text
-Java 코드
-   ↓
-.class 바이트코드
-   ↓
-JVM
-   ↓
-실행
+```mermaid
+flowchart TD
+    A["java 입력"] --> B["PATH의 폴더를 앞에서부터 확인"]
+    B --> C{"java.exe가 있는가?"}
+    C -->|있다| D["실행"]
+    C -->|"끝까지 없다"| E["'java' 용어가 ... 인식되지 않습니다"]
 ```
 
-Windows, macOS, Linux는 서로 다른 운영체제다.
+## Q5. PATH로 찾을 수 있는데 JAVA_HOME은 왜 또 있을까?
 
-Java는 각 운영체제에서 직접 같은 방식으로 실행되는 것이 아니라, 해당 환경에 맞는 JVM이 중간에서 바이트코드를 실행해 준다.
-
-그래서 처음 배울 때는 JVM을
-
-```text
-Java 코드를 실행하기 위해 컴퓨터 안에 만들어 놓은 Java 전용 가상 컴퓨터
-```
-
-정도로 이해했다.
-
-JVM 안에는 클래스 로더, 바이트코드 검증, 실행 엔진, 메모리 관리 등의 기능이 들어 있다.
-
-### JRE
-
-**JRE(Java Runtime Environment)** 는 Java 프로그램을 실행하기 위한 환경이다.
-
-JVM만 있다고 모든 Java 프로그램을 바로 실행할 수 있는 것은 아니다.
-Java 프로그램에서 자주 사용하는 여러 기능도 함께 필요하다.
-
-예를 들어
-
-```java
-System.out.println("Hello");
-```
-
-처럼 우리가 자연스럽게 사용하는 기능도 Java의 표준 라이브러리를 이용한다.
-
-JRE는 이런 표준 라이브러리와 JVM을 포함해 Java 프로그램을 실행할 수 있는 환경을 제공한다.
-
-간단하게 정리하면 다음과 같다.
-
-```text
-JRE
-=
-JVM
-+
-Java 실행에 필요한 표준 라이브러리
-```
-
-### JDK
-
-JDK는 여기에 개발 도구까지 추가한 것이다.
-
-```text
-JDK
-=
-JRE
-+
-Java 개발 도구
-```
-
-대표적으로 다음과 같은 도구들이 있다.
-
-```text
-javac
-java
-jshell
-javap
-jar
-javadoc
-jdb
-```
-
-이 중 처음 Java를 배울 때 가장 자주 보게 되는 것은 `javac`와 `java`다.
-
-### javac와 java
-
-Java 프로그램을 만드는 과정에서 두 명령의 역할은 다르다.
-
-#### javac
-
-`javac`는 Java 컴파일러다.
-
-사람이 작성한 `.java` 파일을 JVM이 읽을 수 있는 `.class` 바이트코드로 변환한다.
-
-예를 들어 다음 명령을 실행하면
-
-```powershell
-javac Hello.java
-```
-
-```text
-Hello.java
-    ↓
-javac
-    ↓
-Hello.class
-```
-
-과 같은 과정이 진행된다.
-
-문법에 문제가 있다면 컴파일 과정에서 오류가 표시된다.
-
-#### java
-
-`java`는 만들어진 Java 프로그램을 실행할 때 사용한다.
-
-```powershell
-java Hello
-```
-
-처럼 실행하면 JVM이 바이트코드를 읽어 프로그램을 실행한다.
-
-따라서 가장 기초적인 흐름은 다음과 같다.
-
-```text
-Hello.java
-   ↓
-javac
-   ↓
-Hello.class
-   ↓
-java
-   ↓
-JVM 실행
-```
-
-Java 코드를 작성하는 것과 컴퓨터가 그 코드를 실행하는 것은 같은 과정이 아니라는 점을 이 구조를 통해 이해할 수 있었다.
-
-### JDK 폴더 안을 보면
-
-JDK를 설치하면 설치 폴더 안에 여러 파일과 폴더가 만들어진다.
-
-Windows에서 Eclipse Temurin JDK를 기본 설정으로 설치했다면 대략 다음과 같은 경로를 볼 수 있다.
-
-```text
-C:\Program Files\Eclipse Adoptium\jdk-21...\bin
-```
-
-`bin` 폴더 안에는 실제 실행 파일들이 있다.
-
-```text
-javac.exe
-java.exe
-jshell.exe
-javap.exe
-jar.exe
-javadoc.exe
-jdb.exe
-```
-
-PowerShell에서
-
-```powershell
-javac Hello.java
-```
-
-라고 입력할 수 있는 것도 결국 Windows가 이 `javac.exe`를 찾아 실행하기 때문이다.
-
----
-
-## 2. 왜 JDK 21을 설치할까
-
-Java는 현재 6개월 주기로 새로운 기능 릴리스가 나온다. 이 릴리스 모델에서는 기능 버전 번호가 6개월마다 증가한다.
-
-그중 일부 버전은 장기간 지원되는 **LTS(Long-Term Support)** 버전으로 운영된다.
-
-대표적인 LTS 버전은
-
-```text
-Java 8
-Java 11
-Java 17
-Java 21
-Java 25
-```
-
-이다. 현재 [Oracle의 지원 로드맵](https://www.oracle.com/java/technologies/java-se-support-roadmap.html)에서도 21과 25가 LTS 버전으로 구분되어 있다.
-
-작성 시점 기준 최신 LTS는 Java 25지만, 이번 수업에서는 Java 21을 사용한다.
-
-그래서 최신 버전을 무조건 설치하기보다 수업에서 사용하는 버전에 맞춰 JDK 21을 설치했다.
-
-Java 21은 2023년 9월에 나온 LTS 버전이며, 현재도 Eclipse Temurin에서 JDK 21 설치 파일이 제공되고 있다.
-
-### 왜 수업 버전에 맞추는가
-
-개인 공부에서는 최신 버전을 사용할 수도 있다.
-
-하지만 수업이나 팀 프로젝트에서는 사용하는 Java 버전을 맞추는 것이 중요하다.
-
-Java 버전이 서로 다르면
-
-- 사용하는 문법
-- 라이브러리
-- 프레임워크 설정
-- 빌드 환경
-
-에서 차이가 생길 수 있기 때문이다.
-
-이번에는 수업 환경과 동일하게 맞추기 위해 JDK 21을 설치했다.
-
-### JDK는 누가 만들까
-
-Java의 원본 소스는 OpenJDK라는 오픈소스 프로젝트를 기반으로 개발된다.
-
-그리고 여러 회사와 프로젝트가 OpenJDK를 기반으로 JDK 배포판을 제공한다.
-
-예를 들면
-
-```text
-OpenJDK
-   ├─ Eclipse Temurin
-   ├─ Oracle JDK
-   ├─ Amazon Corretto
-   └─ Microsoft Build of OpenJDK
-```
-
-처럼 생각할 수 있다.
-
-이름은 다르지만 모두 Java 개발에 사용할 수 있는 JDK 배포판이다.
-
-이번 수업에서는 Eclipse Temurin을 사용했다.
-
----
-
-## 3. PATH와 JAVA_HOME
-
-### PATH는 무엇일까
-
-처음 환경 변수를 배우면서 `PATH`와 `JAVA_HOME`이 가장 헷갈렸다.
-
-둘은 역할이 다르다.
-
-먼저 `PATH`는 Windows가 명령어에 해당하는 실행 파일을 찾을 때 확인하는 폴더 목록이다.
-
-PowerShell에서
-
-```powershell
-java
-```
-
-라고 입력했다고 해서 Windows가 처음부터 `java.exe`의 위치를 알고 있는 것은 아니다.
-
-`PATH`에 등록된 폴더를 차례대로 확인하면서 `java.exe`를 찾는다.
-
-예를 들어 `PATH` 안에 다음 경로가 들어 있다면
-
-```text
-C:\Program Files\Eclipse Adoptium\jdk-21...\bin
-```
-
-Windows가 그 폴더 안에서
-
-```text
-java.exe
-javac.exe
-```
-
-를 찾을 수 있다.
-
-그래서 어느 폴더에서든
-
-```powershell
-java
-javac
-```
-
-를 사용할 수 있게 된다.
-
-정리하면
-
-```text
-PATH = 명령어를 실행할 프로그램을 찾기 위한 폴더 목록
-```
-
-이라고 이해할 수 있다.
-
-### JAVA_HOME은 무엇일까
-
-`JAVA_HOME`은 JDK가 설치된 위치 하나를 저장하는 환경 변수다.
-
-예를 들면
-
-```text
-JAVA_HOME
-=
-C:\Program Files\Eclipse Adoptium\jdk-21...
-```
-
-처럼 설정된다.
-
-`PATH`와 달리 여러 폴더를 순서대로 검색하기 위한 것이 아니라
-
-```text
-내 컴퓨터에서 사용하는 JDK가 어디에 설치되어 있는지 알려주는 주소
-```
-
-라고 이해하면 쉽다.
-
-IntelliJ, Gradle, Spring 같은 개발 도구가 JDK의 위치를 찾을 때 `JAVA_HOME`을 사용하는 경우가 있다.
-
-### PATH와 JAVA_HOME 비교
+`JAVA_HOME`은 JDK가 설치된 위치 하나를 저장하는 환경 변수다. 여러 폴더를 순서대로 검색하기 위한 것이 아니라, 내 컴퓨터에서 사용하는 JDK가 어디에 설치되어 있는지 알려주는 **주소**라고 이해하면 쉽다. IntelliJ, Gradle, Spring 같은 개발 도구가 JDK의 위치를 찾을 때 사용하는 경우가 있다.
 
 | 구분 | PATH | JAVA_HOME |
 |------|------|-----------|
 | 역할 | 실행 파일을 찾을 폴더 목록 | JDK가 설치된 위치 |
 | 형태 | 여러 경로 | 하나의 JDK 경로 |
-| 예시 | `...\jdk-21...\bin` | `...\jdk-21...` |
+| 예시 | `C:\Program Files\Eclipse Adoptium\jdk-21...\bin` | `C:\Program Files\Eclipse Adoptium\jdk-21...` |
 | 사용 목적 | `java`, `javac` 명령 실행 | 개발 도구가 JDK 위치 확인 |
 
-특히 경로를 보면 한 가지 차이가 있다.
-
-```text
-PATH
-C:\Program Files\Eclipse Adoptium\jdk-21...\bin
-
-JAVA_HOME
-C:\Program Files\Eclipse Adoptium\jdk-21...
-```
-
-`PATH`에는 실제 실행 파일들이 들어 있는 `bin` 폴더까지 포함된다.
-
-반면 `JAVA_HOME`은 JDK 자체의 설치 폴더를 가리킨다.
-
-### java를 입력하면 컴퓨터는 어떻게 찾을까
-
-PowerShell에
-
-```powershell
-java
-```
-
-를 입력했다고 가정해 본다.
-
-Windows는 `PATH`에 등록된 경로를 앞에서부터 확인한다.
-
-```text
-PATH
-
-1. C:\Windows\system32
-2. C:\Windows
-3. C:\Windows\System32\WindowsPowerShell\v1.0
-4. C:\Program Files\Git\cmd
-5. C:\Program Files\Eclipse Adoptium\jdk-21...\bin
-6. ...
-```
-
-그리고 JDK의 `bin` 폴더에서
-
-```text
-java.exe
-```
-
-를 발견하면 해당 프로그램을 실행한다.
-
-그래서 JDK를 설치했더라도 `PATH`가 제대로 등록되지 않았다면
-
-```text
-'java' 용어가 ... 인식되지 않습니다
-```
-
-와 같은 오류가 발생할 수 있다.
-
----
-
-## 4. 설치하면서 이해한 전체 흐름
-
-이번 설치 과정까지 연결해 보면 Java 프로그램이 실행되는 흐름을 조금 더 구체적으로 볼 수 있다.
-
-```text
-사람이 Java 코드 작성
-        ↓
-Hello.java
-        ↓
-javac
-        ↓
-Hello.class
-        ↓
-JVM
-        ↓
-컴퓨터에서 프로그램 실행
-```
-
-그리고 이때
-
-```text
-JDK
-├─ 개발 도구
-│  ├─ javac
-│  ├─ java
-│  └─ ...
-│
-└─ Java 실행 환경
-   └─ JVM
-```
-
-이 전체 환경을 준비하기 위해 JDK를 설치한 것이다.
-
----
+경로를 나란히 놓고 보니 차이가 하나 더 보인다. `PATH`에는 실제 실행 파일이 들어 있는 `bin` 폴더까지 포함되고, `JAVA_HOME`은 JDK 자체의 설치 폴더를 가리킨다.
 
 ## 정리
 
-Java 개발을 시작하기 위해서는 JDK가 필요하다.
+처음에는 아래 관계만 기억해 두면 좋을 것 같다.
 
-이번에 설치한 환경은
-
-```text
-Eclipse Temurin JDK 21
-```
-
-이다.
-
-JDK 안에는 Java 프로그램을 개발하고 실행하는 데 필요한 여러 도구가 들어 있다.
-
-특히 처음에는 다음 관계를 기억해 두면 좋을 것 같다.
-
-```text
-JDK
-└─ Java 개발에 필요한 전체 환경
-
-JRE
-└─ Java 프로그램 실행 환경
-
-JVM
-└─ Java 바이트코드를 실제로 실행
-```
-
-그리고 가장 먼저 사용하게 되는 두 명령은
-
-```text
-javac → Java 코드 컴파일
-java  → Java 프로그램 실행
-```
-
-이다.
-
-Windows에서는 JDK를 설치한 뒤 환경 변수도 함께 연결해야 한다.
-
-```text
-PATH
-→ java.exe, javac.exe 같은 명령을 찾기 위한 경로
-
-JAVA_HOME
-→ JDK가 설치된 위치
-```
+| 이름 | 한 줄 정리 |
+|---|---|
+| JDK | Java 개발에 필요한 전체 환경 |
+| JRE | Java 프로그램 실행 환경 |
+| JVM | Java 바이트코드를 실제로 실행 |
+| `javac` / `java` | 컴파일 / 실행 |
+| `PATH` | `java.exe`, `javac.exe` 같은 명령을 찾기 위한 경로 |
+| `JAVA_HOME` | JDK가 설치된 위치 |
 
 마지막으로 다음 명령을 실행했을 때 모두 JDK 21을 정상적으로 가리키면 설치가 끝난 것이다.
 
