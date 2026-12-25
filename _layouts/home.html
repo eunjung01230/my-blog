@@ -133,13 +133,14 @@ layout: default
     <h2 class="section-title" id="home-picks-title">먼저 읽으면 좋은 글</h2>
   </div>
 
+  {%- comment -%} 제목이 길어 홈에서는 " — " 앞부분만 보인다. 글 제목 자체는 바꾸지 않는다. {%- endcomment %}
   <ol class="pick-list">
     {%- for pick_path in home.picks -%}
       {%- assign pick = all_entries | where: "path", pick_path | first -%}
       {%- if pick %}
       {%- assign pick_project = site.data.projects | where: "slug", pick.project | first %}
     <li>
-      <a href="{{ pick.url | relative_url }}">{{ pick.title }}</a>
+      <a href="{{ pick.url | relative_url }}">{{ pick.title | split: " — " | first }}</a>
       {%- if pick.project and pick_project %}<span>{{ pick_project.label }}</span>{% endif %}
     </li>
       {%- endif -%}
