@@ -16,3 +16,15 @@
   title: Nolibang
   label: 놀이방
   repo: https://github.com/Bug-girllim/Nolibang
+- slug: boothub
+  title: BootHub
+  label: 부트허브
+  repo: https://github.com/eunjung01230/BootHub
+- slug: studyroom
+  title: StudyRoom
+  label: 스터디룸
+  repo: https://github.com/Bug-girllim/StudyRoom
+- slug: food-calculator
+  title: Food Calculator
+  label: 칼로리 계산기
+  repo: https://github.com/Bug-girllim/team1-food-calculator
