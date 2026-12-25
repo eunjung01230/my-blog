@@ -56,6 +56,10 @@ permalink: /about/
     {%- endfor %}
   </ul>
 
+  <p class="about-portfolio">
+    <a class="page-action" href="{{ site.url }}/my-portfolio/">포트폴리오 보기 &rarr;</a>
+  </p>
+
   {%- assign profile = site.data.profile %}
   <h2 class="about-heading">연락처</h2>
 

@@ -2949,6 +2949,10 @@ a.post-pager-item:focus-visible {
   font-weight: 600;
 }
 
+.page-body .about-portfolio {
+  margin: 20px 0 0;
+}
+
 .about-project-role {
   grid-column: 2;
   font-size: 13px;
@@ -3776,14 +3780,9 @@ a.post-pager-item:focus-visible {
     gap: 10px;
   }
 
-  /* 프로필 아이콘까지 한 줄에 들어가도록 간격을 줄이고,
-     그래도 모자라면 메뉴 대신 블로그 이름을 말줄임한다. */
+  /* 메뉴와 프로필 아이콘이 한 줄에 들어가도록 간격을 줄이고, 블로그 이름은 사이드바에만 보인다. */
   .site-header .site-title {
-    display: block;
-    min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    font-size: 16px;
+    display: none;
   }
 
   .site-header-end {
