@@ -1943,6 +1943,26 @@ a.post-pager-item:focus-visible {
   font-weight: 600;
 }
 
+/* 수정 화면: 숨김 체크박스 · 숨긴 글 목록 (edit.html) */
+.write-field .edit-hide {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.write-form .edit-hide input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  padding: 0;
+  accent-color: var(--accent);
+}
+
+.edit-hidden {
+  margin: 20px 0 8px;
+}
+
 .write-label-note {
   font-weight: 400;
   color: var(--muted);

@@ -12,6 +12,8 @@ sitemap: false
   흐름: 저장 코드 확인 → GitHub 에서 원본 파일을 불러와 폼에 채움 → 수정 → 저장
   저장하면 수정본 전체를 클립보드에 복사하고 GitHub 편집 화면을 연다. (기존 파일 편집 화면은 주소로 내용을 채울 수 없다)
   거기서 전체 선택 후 붙여넣고 Commit 하면 반영된다. 저장소 쓰기 권한이 있는 사람만 커밋할 수 있다.
+  "이 글 숨기기"는 머리말에 published: false 를 넣는다. 숨긴 글은 빌드에서 빠지므로 목록은 GitHub 에서 불러온다. (저장 코드 확인 뒤)
+  다른 글이 링크한 글을 숨기면 Jekyll 빌드가 실패하므로, 글마다 linkedBy(링크한 글 제목)를 함께 넘겨 저장을 막는다.
   동작은 assets/js/edit.js 에 있다.
 {%- endcomment -%}
 {%- assign write = site.write -%}
@@ -27,7 +29,13 @@ sitemap: false
 
 </section>
 
-{%- comment -%} path 가 없을 때: 수정할 글 목록 {%- endcomment %}
+{%- comment -%} path 가 없을 때: 숨긴 글(저장 코드 확인 뒤 불러온다) · 수정할 글 목록 {%- endcomment %}
+<section class="edit-hidden" data-edit-hidden aria-label="숨긴 글" hidden>
+  <button type="button" class="write-button" data-edit-hidden-open>숨긴 글 보기</button>
+  <p class="write-status" data-edit-hidden-status role="status" aria-live="polite"></p>
+  <ul class="edit-list" data-edit-hidden-list hidden></ul>
+</section>
+
 <ul class="edit-list" data-edit-list hidden>
   {%- for entry in all_entries %}
   <li class="edit-list-item">
@@ -50,7 +58,9 @@ sitemap: false
 
   <script type="application/json" data-edit-entries>[
     {%- for entry in all_entries -%}
-    {"path":{{ entry.path | jsonify }},"url":{{ entry.url | relative_url | jsonify }}}{% unless forloop.last %},{% endunless %}
+    {%- assign entry_href = entry.url | relative_url | prepend: 'href="' -%}
+    {%- assign linked_by = all_entries | where_exp: "other", "other.content contains entry_href" | map: "title" -%}
+    {"path":{{ entry.path | jsonify }},"url":{{ entry.url | relative_url | jsonify }},"title":{{ entry.title | jsonify }},"linkedBy":{{ linked_by | jsonify }}}{% unless forloop.last %},{% endunless %}
     {%- endfor -%}
   ]</script>
 
@@ -96,6 +106,14 @@ sitemap: false
   <div class="write-field">
     <label for="edit-body">본문 (Markdown)</label>
     <textarea id="edit-body" name="body" rows="22" spellcheck="false"></textarea>
+  </div>
+
+  <div class="write-field">
+    <label class="edit-hide">
+      <input name="unpublished" type="checkbox">
+      이 글 숨기기
+    </label>
+    <p class="write-hint">블로그에서만 보이지 않습니다. 파일은 공개 저장소에 그대로 남아 있어 언제든 다시 보이게 할 수 있습니다.</p>
   </div>
 
   <ul class="write-errors" data-edit-errors hidden></ul>
