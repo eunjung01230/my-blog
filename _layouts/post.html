@@ -29,10 +29,18 @@ layout: default
 
     <h1 class="post-title">{{ page.title }}</h1>
 
+    {%- comment -%} 한 줄 요약. front matter 에 description 이 있는 글만 보인다. (/edit/ 의 "요약" 칸) {%- endcomment -%}
+    {%- if page.description and page.description != "" %}
+    <p class="post-lead">{{ page.description }}</p>
+    {%- endif %}
+
     <div class="post-meta-row">
       <time class="post-date" datetime="{{ page.date | date_to_xmlschema }}">
         {{ page.date | date: "%Y.%m.%d" }}
       </time>
+      {%- comment -%} 읽는 시간: 태그를 뺀 글자 수 ÷ 500 (올림) {%- endcomment -%}
+      {%- assign read_chars = content | strip_html | normalize_whitespace | size -%}
+      <span class="post-read-time">읽는 데 약 {{ read_chars | divided_by: 500.0 | ceil }}분</span>
 
       {%- comment -%} 수정은 저장 코드를 확인한 뒤 진행된다. (edit.html) {%- endcomment %}
       <a class="page-action post-edit-button" href="{{ '/edit/' | relative_url }}?path={{ page.path | url_encode }}">수정</a>
@@ -43,6 +51,15 @@ layout: default
       <span class="post-project-repo-label">{{ post_project.label }} Git 저장소</span>
       <a href="{{ post_project.repo }}" target="_blank" rel="noopener">{{ post_project.repo | remove_first: "https://" | remove_first: "http://" }}</a>
     </p>
+    {%- endif %}
+
+    {%- if page.tags and page.tags.size > 0 %}
+    {%- comment -%} 누르면 검색 창에서 같은 태그의 글만 보여 준다. (assets/js/search.js) {%- endcomment %}
+    <ul class="post-tags" aria-label="태그">
+      {%- for tag in page.tags %}
+      <li><button type="button" data-search-query="#{{ tag | escape }}">#{{ tag }}</button></li>
+      {%- endfor %}
+    </ul>
     {%- endif %}
 
   </header>
@@ -71,6 +88,18 @@ layout: default
   <div class="post-content">
     {{ content }}
   </div>
+
+  {%- assign author = site.data.profile %}
+  {%- if author.name %}
+  <p class="post-author">
+    <span>글쓴이</span> <a href="{{ '/about/' | relative_url }}">{{ author.name }}</a>
+    {%- if author.github_url %} · <a href="{{ author.github_url }}" target="_blank" rel="noopener">GitHub</a>{% endif %}
+  </p>
+  {%- endif %}
+
+  {% include post-series.html %}
+
+  {% include post-related.html %}
 
   {% include post-nav.html %}
 

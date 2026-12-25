@@ -1455,6 +1455,55 @@ a.post-pager-item:focus-visible {
   font-variant-numeric: tabular-nums;
 }
 
+.post-read-time {
+  margin-right: auto;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* 제목 아래 한 줄 요약 (front matter description) */
+.post-lead {
+  margin: 0 0 14px;
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+/* 글 상단 태그 (누르면 같은 태그 검색) */
+.post-tags {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 14px 0 0;
+  padding: 0;
+}
+
+.post-tags button {
+  padding: 2px 10px;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--muted);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.post-tags button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.post-tags button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.no-js .post-tags {
+  display: none;
+}
+
 /* 글 상단 수정 버튼 (edit.html) — 날짜 줄 오른쪽. 모양은 Posts 의 "포스트 추가" 버튼(.page-action)과 같다 */
 .post-meta-row {
   display: flex;
@@ -1814,6 +1863,94 @@ a.post-pager-item:focus-visible {
   border-radius: var(--radius);
 }
 
+/* 글쓴이 · 시리즈 목록 (_includes/post-series.html) */
+.post-author {
+  margin: 48px 0 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.post-author a {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.post-author a:hover {
+  color: var(--accent);
+}
+
+.post-series {
+  margin-top: 16px;
+  padding: 14px 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+
+.post-series summary {
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.post-series summary span {
+  margin-left: 4px;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.post-series ol {
+  margin: 10px 0 2px;
+  padding-left: 26px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.post-series li {
+  padding: 4px 0;
+}
+
+.post-series [aria-current] a {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* 함께 보면 좋은 글 (_includes/post-related.html) */
+.post-related {
+  margin-top: 16px;
+  padding: 18px 20px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+
+.post-related-title {
+  margin: 0 0 8px;
+  font-size: 15px;
+}
+
+.post-related ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.post-related li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 6px 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.post-related time {
+  flex: 0 0 auto;
+  font-size: 12px;
+  color: var(--muted);
+}
+
 /* Post navigation */
 
 .post-nav {
@@ -1870,30 +2007,232 @@ a.post-pager-item:focus-visible {
 }
 
 .project-list {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+  gap: 16px;
 }
 
+.page-center > .project-list {
+  margin-top: 28px;
+}
+
+/* 프로젝트 카드 (_includes/project-card.html) — 홈의 글 카드(.post-grid .post-card)와 같은 테두리·간격 */
 .project-card {
-  padding: 22px 0;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+
+.project-card:hover {
+  border-color: var(--border-strong);
+}
+
+.project-card-media {
+  position: relative;
+  flex: 0 0 auto;
+  aspect-ratio: 16 / 9;
+  background: var(--surface-soft);
   border-bottom: 1px solid var(--border);
 }
 
+.project-card-media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left top;
+}
+
+.project-card-media.is-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 18px;
+  font-weight: 650;
+}
+
+.project-card-body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  padding: 16px 18px 18px;
+}
+
 .project-card-title {
-  margin: 0 0 6px;
+  margin: 0 0 4px;
   font-size: 17px;
 }
 
-.project-card-period {
-  margin: 0 0 8px;
-  font-size: 12px;
-  color: var(--muted);
+/* 제목 링크를 카드 전체로 넓힌다. */
+.project-card-title a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.project-card:hover .project-card-title a {
+  color: var(--accent);
 }
 
 .project-card-summary {
-  margin: 0;
+  margin: 0 0 12px;
   font-size: 14px;
+  line-height: 1.6;
+}
+
+.project-card-period,
+.project-card-role {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
   color: var(--muted);
+}
+
+.project-card-role span {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.project-card-body .project-card-stack {
+  margin-top: auto;
+  padding-top: 12px;
+}
+
+/* 홈 대표 프로젝트 · 먼저 읽으면 좋은 글 */
+.featured-projects,
+.home-picks {
+  margin-top: 48px;
+}
+
+.featured-projects .project-list {
+  max-width: none;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+}
+
+.pick-list {
+  list-style: none;
+  counter-reset: pick;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--border);
+}
+
+.pick-list li {
+  counter-increment: pick;
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  padding: 13px 4px;
+  border-bottom: 1px solid var(--border);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.pick-list li::before {
+  content: counter(pick);
+  flex: 0 0 auto;
+  width: 14px;
+  color: var(--accent);
+  font-weight: 650;
+}
+
+.pick-list a {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-weight: 600;
+}
+
+.pick-list span {
+  flex: 0 0 auto;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* 프로젝트 페이지 상단 소개 (_layouts/project.html) */
+.project-intro {
+  margin-top: 20px;
+  padding: 18px 20px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+
+.project-intro p {
+  margin: 0;
+}
+
+.project-intro .project-intro-summary {
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.project-intro .project-intro-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin-top: 12px;
+  font-size: 14px;
+}
+
+.project-intro-links a,
+.about-projects a,
+.about-links a {
+  color: var(--accent);
+}
+
+.project-intro-links a:hover,
+.about-projects a:hover,
+.about-links a:hover {
+  text-decoration: underline;
+}
+
+/* About */
+.about-heading {
+  margin: 36px 0 8px;
+  font-size: 18px;
+}
+
+.about-projects,
+.about-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.about-projects li {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr);
+  gap: 2px 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 15px;
+}
+
+.about-projects a {
+  font-weight: 600;
+}
+
+.about-project-role {
+  grid-column: 2;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+@media (max-width: 480px) {
+  .about-projects li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .about-project-role {
+    grid-column: 1;
+  }
 }
 
 .project-card-stack {
@@ -2488,6 +2827,9 @@ a.post-pager-item:focus-visible {
 }
 
 .site-footer-inner {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
   max-width: var(--layout-width);
   margin: 0 auto;
   padding: 24px var(--page-padding);

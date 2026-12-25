@@ -14,7 +14,7 @@ tags:
 
 > **이 글의 위치**
 >
-> 이 글은 아직 부트캠프에서 Servlet/JSP와 Tomcat을 본격적으로 배우기 전에, 공식 문서와 자료를 찾아보며 먼저 개발환경을 구축해본 기록이다. 그래서 지금은 **Tomcat이 무엇인지 이해하고, JDK 21과 연결해서 직접 서버를 실행한 뒤 localhost에 접속하는 것**까지를 목표로 한다.
+> 이 글은 아직 수업에서 Servlet/JSP와 Tomcat을 본격적으로 배우기 전에, 공식 문서와 자료를 찾아보며 먼저 개발환경을 구축해본 기록이다. 그래서 지금은 **Tomcat이 무엇인지 이해하고, JDK 21과 연결해서 직접 서버를 실행한 뒤 localhost에 접속하는 것**까지를 목표로 한다.
 >
 > 이후 수업에서 Servlet, JSP, WAR 배포, Context, IntelliJ 연동 등을 실제로 배우면 처음 개념부터 다시 검토하고 내용을 추가할 예정이다. Tomcat은 버전에 따라 지원하는 Servlet/Jakarta EE 규격과 Java 최소 버전이 다르므로, 수업에서 특정 버전을 지정한다면 **수업에서 사용하는 버전을 우선한다.**
 
@@ -105,9 +105,9 @@ sequenceDiagram
 
 JDK 21은 세 버전의 최소 요구사항을 모두 충족한다. 그래서 Java 버전만 보면 무엇을 골라도 되지만, 패키지 이름이 갈린다. Java EE가 Eclipse Foundation으로 이전되면서 Jakarta EE로 발전했고 `javax.*`가 `jakarta.*`로 바뀌었기 때문이다. [공식 다운로드 페이지](https://tomcat.apache.org/download-11.cgi)도 Tomcat 9 이하에서 쓰던 애플리케이션은 코드 변경이 필요할 수 있다고 안내한다.
 
-강의 자료에 `import javax.servlet.http.HttpServlet;`이 나오면 Tomcat 9 기준일 가능성을, `import jakarta.servlet.http.HttpServlet;`이면 Tomcat 10 이상인지를 확인해야 한다. 그래서 부트캠프가 정하는 버전이 중요하다.
+강의 자료에 `import javax.servlet.http.HttpServlet;`이 나오면 Tomcat 9 기준일 가능성을, `import jakarta.servlet.http.HttpServlet;`이면 Tomcat 10 이상인지를 확인해야 한다. 그래서 수업이 정하는 버전이 중요하다.
 
-아직 수업 버전이 지정되지 않았으므로 지금은 독학용으로 **Tomcat 11**을 골랐다. 공식 지원 중인 최신 주요 버전이고, Java 17 이상이 필요하니 JDK 21과 함께 쓸 수 있다. 다만 부트캠프에서도 반드시 11을 쓴다는 의미는 아니다. Tomcat 9를 쓴다고 하면 아래의 다운로드 부분을 그대로 따르지 않고 지정된 버전을 설치해 `javax.servlet` 기준으로 내용을 다시 추가하면 되고, 10.1이라면 JDK 21과의 조합도 가능하니 그 버전으로 실습을 다시 기록하면 된다.
+아직 수업 버전이 지정되지 않았으므로 지금은 독학용으로 **Tomcat 11**을 골랐다. 공식 지원 중인 최신 주요 버전이고, Java 17 이상이 필요하니 JDK 21과 함께 쓸 수 있다. 다만 수업에서도 반드시 11을 쓴다는 의미는 아니다. Tomcat 9를 쓴다고 하면 아래의 다운로드 부분을 그대로 따르지 않고 지정된 버전을 설치해 `javax.servlet` 기준으로 내용을 다시 추가하면 되고, 10.1이라면 JDK 21과의 조합도 가능하니 그 버전으로 실습을 다시 기록하면 된다.
 
 ## Q6. 편한 Installer를 두고 왜 ZIP으로 받았을까?
 

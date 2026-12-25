@@ -3,6 +3,7 @@
   - 검색 데이터: /search.json — 빌드할 때 Jekyll 이 전체 글로 만든 정적 파일. 검색 창을 처음 열 때 한 번만 받는다.
   - 검색 대상: 제목 · 본문 · 카테고리(표시명·slug) · 태그. 대소문자는 구분하지 않는다.
   - 검색어를 띄어 쓰면 모든 단어가 들어 있는 글만 보여준다. 제목 > 태그·카테고리 > 본문 순으로 점수를 매겨 정렬한다.
+  - #태그 로 쓰면 그 태그가 붙은 글만 보여준다. 글 상단 태그를 누르면 이 검색이 열린다.
   - Enter: 첫 결과로 이동 · ↓/↑: 결과 사이 이동 · Esc 나 바깥 누르기: 닫기
 */
 (function () {
@@ -52,6 +53,7 @@
     entry.search = {
       title: entry.title.toLowerCase(),
       tags: tags.join(' ').toLowerCase(),
+      tagList: tags.map(function (tag) { return tag.toLowerCase(); }),
       category: normalize(entry.category + ' ' + nfc(item.categorySlug)),
       content: entry.content.toLowerCase()
     };
@@ -81,6 +83,12 @@
     for (var i = 0; i < terms.length; i++) {
       var term = terms[i];
       var score = 0;
+      // #java 처럼 쓰면 태그가 정확히 같은 글만 찾는다. (javascript 는 빠진다)
+      if (term.length > 1 && term.charAt(0) === '#') {
+        if (entry.search.tagList.indexOf(term.slice(1)) === -1) return 0;
+        total += 6;
+        continue;
+      }
       if (entry.search.title.indexOf(term) !== -1) score += 10;
       if (entry.search.tags.indexOf(term) !== -1) score += 6;
       if (entry.search.category.indexOf(term) !== -1) score += 6;
@@ -212,7 +220,10 @@
     return Array.prototype.slice.call(results.querySelectorAll('.search-result'));
   }
 
+  var returnFocusTo = openButton;
+
   function open() {
+    returnFocusTo = document.activeElement && document.activeElement !== document.body ? document.activeElement : openButton;
     dialog.showModal();
     document.documentElement.classList.add('search-open');
     openButton.setAttribute('aria-expanded', 'true');
@@ -236,6 +247,14 @@
   openButton.setAttribute('aria-expanded', 'false');
   openButton.addEventListener('click', open);
 
+  // 글 상단 태그: 검색어를 채운 채로 검색 창을 연다. (_layouts/post.html)
+  Array.prototype.forEach.call(document.querySelectorAll('[data-search-query]'), function (button) {
+    button.addEventListener('click', function () {
+      input.value = button.getAttribute('data-search-query');
+      open();
+    });
+  });
+
   // 버튼에 마우스를 올리거나 포커스하면 미리 받아 둔다. (실패해도 열 때 다시 시도)
   ['pointerenter', 'focus'].forEach(function (type) {
     openButton.addEventListener(type, function () { load().catch(function () {}); }, { once: true });
@@ -246,7 +265,7 @@
   dialog.addEventListener('close', function () {
     document.documentElement.classList.remove('search-open');
     openButton.setAttribute('aria-expanded', 'false');
-    openButton.focus();
+    returnFocusTo.focus();
   });
 
   // 검색 창 바깥(배경)을 누르면 닫는다. 패널이 dialog 를 꽉 채우므로 target 이 dialog 면 바깥이다.

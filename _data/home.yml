@@ -32,8 +32,22 @@ quick_menu:
   - slug: ai-tools
     description: Claude Code · Claude Design 사용법
   - slug: project
-    description: 탄천런 프로젝트 개발 기록
+    description: 팀·개인 프로젝트 개발 기록
   - slug: my-blog
     description: 이 블로그를 만들고 운영하며 배운 과정
   - slug: problem-solving
     description: 문제를 풀고 왜 그렇게 되는지 설명하기
+
+# 홈에 보여 줄 대표 프로젝트. _data/projects.yml 의 slug 를 보여 줄 순서대로 적는다. (비우면 섹션이 사라진다)
+featured_projects:
+  - chagok
+  - nolibang
+  - nospo
+
+# 홈의 "먼저 읽으면 좋은 글". 글 파일 경로를 보여 줄 순서대로 적는다. (조회수가 아니라 직접 고른 목록이다. 숨긴 글은 빠진다)
+picks:
+  - _project_posts/nolibang/01-enrollment-lock.md
+  - _project_posts/chagok/11-lock-order-deadlock.md
+  - _project_posts/nolibang/03-db-round-trip.md
+  - _project_posts/chagok/08-frontend-performance.md
+  - _project_posts/nospo/01-progress-rule.md

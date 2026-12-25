@@ -1,0 +1,18 @@
+{%- comment -%}
+  프로젝트 기간·인원·역할·기술. (project-card.html · _layouts/project.html 공용)
+    {% include project-facts.html project=project %}
+{%- endcomment -%}
+{%- assign facts = include.project -%}
+{%- if facts.period or facts.team %}
+<p class="project-card-period">{{ facts.period }}{% if facts.period and facts.team %} · {% endif %}{{ facts.team }}</p>
+{%- endif -%}
+{%- if facts.role %}
+<p class="project-card-role"><span>맡은 일</span> {{ facts.role }}</p>
+{%- endif -%}
+{%- if facts.stack and facts.stack.size > 0 %}
+<ul class="project-card-stack" aria-label="사용한 기술">
+  {%- for tech in facts.stack %}
+  <li>{{ tech }}</li>
+  {%- endfor %}
+</ul>
+{%- endif -%}

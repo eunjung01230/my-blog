@@ -1,0 +1,33 @@
+{%- comment -%}
+  검색 결과 설명과 링크 미리보기(Open Graph). (_layouts/default.html 의 head)
+  - 설명: front matter description → 글 본문 앞부분 → _config.yml description
+  - 이미지: front matter image → 프로젝트 대표 화면(_data/projects.yml) → 공통 이미지
+{%- endcomment -%}
+{%- assign meta_title = page.title | default: site.title -%}
+{%- if page.description -%}
+  {%- assign meta_description = page.description -%}
+{%- elsif page.date -%}
+  {%- assign meta_description = page.excerpt | strip_html | normalize_whitespace | strip -%}
+  {%- if meta_description.size < 40 -%}
+    {%- assign meta_description = page.content | strip_html | normalize_whitespace | strip -%}
+  {%- endif -%}
+{%- endif -%}
+{%- if page.project -%}
+  {%- assign meta_project = site.data.projects | where: "slug", page.project | first -%}
+{%- endif -%}
+{%- unless page.date -%}
+  {%- if meta_project.summary -%}{%- assign meta_description = meta_project.summary -%}{%- endif -%}
+{%- endunless -%}
+{%- assign meta_description = meta_description | default: site.description | truncate: 150 | escape_once -%}
+{%- assign meta_image = page.image | default: meta_project.image | default: "/assets/images/og-default.png" %}
+  <meta name="description" content="{{ meta_description }}">
+  <link rel="canonical" href="{{ page.url | replace: 'index.html', '' | absolute_url }}">
+  <meta property="og:site_name" content="{{ site.brand | default: site.title | escape_once }}">
+  <meta property="og:type" content="{% if page.date %}article{% else %}website{% endif %}">
+  <meta property="og:title" content="{{ meta_title | escape_once }}">
+  <meta property="og:description" content="{{ meta_description }}">
+  <meta property="og:url" content="{{ page.url | replace: 'index.html', '' | absolute_url }}">
+  <meta property="og:image" content="{{ meta_image | absolute_url }}">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="alternate" type="application/rss+xml" title="{{ site.brand | default: site.title | escape_once }}" href="{{ '/feed.xml' | relative_url }}">

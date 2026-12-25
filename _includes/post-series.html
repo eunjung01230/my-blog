@@ -1,0 +1,20 @@
+{%- comment -%}
+  프로젝트 글 아래 시리즈 목록. 같은 프로젝트의 글을 learningOrder 순서로 보여 준다. (_layouts/post.html)
+  지금 글의 위치(3/21)는 접힌 상태에서도 보인다.
+{%- endcomment -%}
+{%- if page.project -%}
+{%- assign series_posts = site.project_posts | where: "project", page.project | sort: "learningOrder" -%}
+{%- if series_posts.size > 1 -%}
+{%- for entry in series_posts -%}
+  {%- if entry.url == page.url -%}{%- assign series_index = forloop.index -%}{%- endif -%}
+{%- endfor %}
+<details class="post-series">
+  <summary>{{ post_project.label | default: page.project }} 시리즈 <span>{{ series_index }}/{{ series_posts.size }}</span></summary>
+  <ol>
+    {%- for entry in series_posts %}
+    <li{% if entry.url == page.url %} aria-current="page"{% endif %}><a href="{{ entry.url | relative_url }}">{{ entry.title }}</a></li>
+    {%- endfor %}
+  </ol>
+</details>
+{%- endif -%}
+{%- endif -%}

@@ -1,0 +1,21 @@
+{%- comment -%}
+  프로젝트 카드. 홈의 대표 프로젝트와 Projects 페이지 공용. 값은 모두 _data/projects.yml 에서 온다.
+    {% include project-card.html project=project %}
+{%- endcomment -%}
+{%- assign card = include.project %}
+<article class="project-card">
+  {%- if card.image %}
+  <div class="project-card-media"><img src="{{ card.image | relative_url }}" alt="{{ card.image_alt }}" loading="lazy"></div>
+  {%- else %}
+  <div class="project-card-media is-placeholder" aria-hidden="true">{{ card.title }}</div>
+  {%- endif %}
+  <div class="project-card-body">
+    <h3 class="project-card-title">
+      <a href="{{ '/projects/' | append: card.slug | append: '/' | relative_url }}">{{ card.label }}</a>
+    </h3>
+    {%- if card.summary %}
+    <p class="project-card-summary">{{ card.summary }}</p>
+    {%- endif %}
+    {% include project-facts.html project=card %}
+  </div>
+</article>

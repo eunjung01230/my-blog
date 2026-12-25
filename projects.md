@@ -7,7 +7,7 @@ permalink: /projects/
 {%- comment -%}
   프로젝트 목록은 _data/projects.yml 하나만 보고 만든다.
   프로젝트를 추가할 때는 projects.yml 에 항목(Git 저장소 주소 repo 포함)을 넣고
-  projects/<slug>.md 를 하나 만들면 된다.
+  projects/<slug>.md 를 하나 만들면 된다. 카드 모양은 _includes/project-card.html.
 {%- endcomment -%}
 
 <div class="page-center">
@@ -27,14 +27,7 @@ permalink: /projects/
 {%- if site.data.projects and site.data.projects.size > 0 -%}
 <div class="project-list">
   {%- for project in site.data.projects -%}
-  <article class="project-card">
-    <h2 class="project-card-title">
-      <a href="{{ '/projects/' | append: project.slug | append: '/' | relative_url }}">{{ project.label }}</a>
-    </h2>
-    <p class="project-card-summary">
-      <a href="{{ '/projects/' | append: project.slug | append: '/' | relative_url }}">프로젝트 기록 보기 &rarr;</a>
-    </p>
-  </article>
+  {% include project-card.html project=project %}
   {%- endfor -%}
 </div>
 {%- else -%}

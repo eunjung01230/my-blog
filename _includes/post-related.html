@@ -1,0 +1,33 @@
+{%- comment -%}
+  글 아래 "함께 보면 좋은 글". 태그가 많이 겹치는 글부터 3편. (_layouts/post.html)
+  너무 넓은 태그(broad_tags)는 관련을 따질 때 뺀다. 겹치는 글이 없으면 아무것도 보이지 않는다.
+{%- endcomment -%}
+{%- assign broad_tags = "project,blog,retrospective,ai" | split: "," -%}
+{%- assign related_all = site.posts | concat: site.project_posts -%}
+{%- assign related_pool = "" | split: "" -%}
+{%- for tag in page.tags -%}
+  {%- if broad_tags contains tag -%}{%- continue -%}{%- endif -%}
+  {%- assign tag_matches = related_all | where_exp: "entry", "entry.tags contains tag" -%}
+  {%- assign related_pool = related_pool | concat: tag_matches -%}
+{%- endfor -%}
+{%- assign related_groups = related_pool | group_by: "url" | sort: "size" | reverse -%}
+{%- assign related_count = 0 -%}
+{%- capture related_items -%}
+  {%- for group in related_groups -%}
+    {%- if group.name == page.url -%}{%- continue -%}{%- endif -%}
+    {%- assign related_post = group.items | first -%}
+    {%- assign related_count = related_count | plus: 1 %}
+    <li>
+      <a href="{{ related_post.url | relative_url }}">{{ related_post.title }}</a>
+      <time datetime="{{ related_post.date | date_to_xmlschema }}">{{ related_post.date | date: "%Y.%m.%d" }}</time>
+    </li>
+    {%- if related_count == 3 -%}{%- break -%}{%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- if related_count > 0 %}
+<section class="post-related" aria-labelledby="post-related-title">
+  <h2 class="post-related-title" id="post-related-title">함께 보면 좋은 글</h2>
+  <ul>{{ related_items }}
+  </ul>
+</section>
+{%- endif -%}
