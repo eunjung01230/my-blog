@@ -99,10 +99,10 @@ flowchart LR
 ```mermaid
 flowchart TD
     A{"① commit이 만들어졌는가?"} -->|예| B{"②③ push가 성공해<br/>GitHub에 최신 commit이 있는가?"}
-    A -->|아니오| A1["commit부터 확인"]
-    B -->|아니오| B1["push 과정 확인"]
+    A -->|아니요| A1["commit부터 확인"]
+    B -->|아니요| B1["push 과정 확인"]
     B -->|예| C{"④ 배포 대상 브랜치가<br/>맞는가?"}
-    C -->|아니오| C1["운영 브랜치에 반영"]
+    C -->|아니요| C1["운영 브랜치에 반영"]
     C -->|예| D{"⑤ Pages / Actions 상태"}
     D -->|진행 중| D1[기다린다]
     D -->|실패| E["⑥ 빌드 로그 확인"]
