@@ -65,10 +65,12 @@ layout: default
   </div>
 
   <div class="quick-track" id="quick-track" data-quick-track>
-  {%- comment -%} 순서는 _data/categories.yml (사이드바와 같다), 보여 줄 카드와 설명은 _data/home.yml quick_menu {%- endcomment -%}
+  {%- comment -%} 순서는 _data/categories.yml (사이드바와 같다), 보여 줄 카드와 설명은 _data/home.yml quick_menu. 글이 없는 카테고리는 숨긴다 {%- endcomment -%}
   {%- for quick_category in site.data.categories -%}
     {%- assign item = home.quick_menu | where: "slug", quick_category.slug | first -%}
-    {%- if item -%}
+    {%- assign quick_slug = quick_category.slug -%}
+    {%- assign quick_posts = all_entries | where_exp: "entry", "entry.categories contains quick_slug" -%}
+    {%- if item and quick_posts.size > 0 -%}
   <a class="quick-card" href="{{ '/categories/' | append: quick_category.slug | append: '/' | relative_url }}">
     <span class="quick-card-head">
       {% include category-icon.html slug=quick_category.slug %}

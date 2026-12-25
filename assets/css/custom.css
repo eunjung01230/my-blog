@@ -1282,6 +1282,46 @@ a.post-pager-item:focus-visible {
   grid-row: 2;
 }
 
+/* 프로젝트별로 골라 보는 버튼 줄 (_includes/project-filter.html) */
+.project-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.project-filter a {
+  padding: 4px 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--text);
+  font-size: 14px;
+}
+
+.project-filter a span {
+  color: var(--muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.project-filter a:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.project-filter a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.project-filter a[aria-current] {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 600;
+}
+
 /* 정렬 드롭다운 — 박스 없이 글자만 */
 .post-sort {
   display: flex;
@@ -2692,7 +2732,6 @@ a.post-pager-item:focus-visible {
 
 /* =========================================================
    첫 방문 안내 팝업 (_includes/welcome-popup.html)
-   Dev Setup 글 상단 안내 카드 (_includes/welcome-note.html)
    ========================================================= */
 
 .welcome-popup {
@@ -2785,48 +2824,6 @@ a.post-pager-item:focus-visible {
   margin-top: 4px;
 }
 
-/* Dev Setup 글 상단 카드: 팝업과 같은 문구·글자 스타일을 쓰고,
-   대화 두 줄은 말풍선 대신 들여쓰기 + 왼쪽 선으로 나눈다. */
-.welcome-note {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  margin: 0 0 32px;
-  padding: 18px 20px;
-  background: var(--bg);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-}
-
-.welcome-note .welcome-popup-title {
-  padding-right: 0;
-}
-
-.welcome-note .welcome-popup-talk {
-  gap: 4px;
-}
-
-.welcome-note .welcome-popup-bubble {
-  align-self: stretch;
-  max-width: none;
-  padding: 2px 0 2px 12px;
-  background: none;
-  border: 0;
-  border-left: 2px solid;
-  border-radius: 0;
-}
-
-.welcome-note .welcome-popup-bubble.is-other {
-  border-left-color: var(--border-strong);
-  color: var(--muted);
-}
-
-.welcome-note .welcome-popup-bubble.is-me {
-  margin-left: 20px;
-  border-left-color: var(--accent);
-  color: var(--accent);
-}
-
 @media (max-width: 480px) {
 
   .welcome-popup {
@@ -2835,10 +2832,6 @@ a.post-pager-item:focus-visible {
 
   .welcome-popup-form {
     padding: 20px 16px 16px;
-  }
-
-  .welcome-note {
-    padding: 16px;
   }
 
 }

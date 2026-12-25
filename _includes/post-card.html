@@ -13,6 +13,11 @@
   {%- assign card_slug = card_post.category -%}
 {%- endif -%}
 {%- assign card_category = site.data.categories | where: "slug", card_slug | first -%}
+{%- comment -%} 프로젝트 글은 "Project · 차곡"처럼 어느 프로젝트인지 함께 보이고, 누르면 그 프로젝트 페이지로 간다 {%- endcomment -%}
+{%- assign card_project = nil -%}
+{%- if card_post.project -%}
+  {%- assign card_project = site.data.projects | where: "slug", card_post.project | first -%}
+{%- endif -%}
 {%- comment -%}
   학습순에서 이 글의 카테고리가 몇 번째인지. 순서는 _data/learning_order.yml 한 곳에서 정한다.
   거기 없는 카테고리는 목록 뒤에 _data/categories.yml 순서로 붙는다. (둘 다 없으면 빈 값 → 맨 뒤)
@@ -55,7 +60,12 @@
          data-order="{{ card_post.order }}">
 
   <div class="post-card-meta">
-    {%- if card_category -%}
+    {%- if card_project -%}
+    <a class="post-card-category"
+       href="{{ '/projects/' | append: card_project.slug | append: '/' | relative_url }}">
+      {{ card_category.label }} · {{ card_project.label }}
+    </a>
+    {%- elsif card_category -%}
     <a class="post-card-category"
        href="{{ '/categories/' | append: card_category.slug | append: '/' | relative_url }}">
       {{ card_category.label }}

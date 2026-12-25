@@ -1,0 +1,14 @@
+{%- comment -%}
+  프로젝트별로 골라 보는 버튼 줄. Project 카테고리(_layouts/category.html)와 프로젝트 페이지(_layouts/project.html) 공용.
+    {% include project-filter.html current="chagok" %}   current 를 비우면 "전체"가 선택된 상태
+  이름과 순서는 _data/projects.yml 한 곳을 따른다. 글이 없는 프로젝트는 보이지 않는다.
+{%- endcomment %}
+<nav class="project-filter" aria-label="프로젝트별로 보기">
+  <a href="{{ '/categories/project/' | relative_url }}"{% unless include.current %} aria-current="page"{% endunless %}>전체 <span>{{ site.project_posts | size }}</span></a>
+  {%- for project in site.data.projects -%}
+  {%- assign filter_entries = site.project_posts | where: "project", project.slug -%}
+  {%- if filter_entries.size > 0 %}
+  <a href="{{ '/projects/' | append: project.slug | append: '/' | relative_url }}"{% if include.current == project.slug %} aria-current="page"{% endif %}>{{ project.label }} <span>{{ filter_entries.size }}</span></a>
+  {%- endif -%}
+  {%- endfor %}
+</nav>
