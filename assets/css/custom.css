@@ -2105,9 +2105,9 @@ a.post-pager-item:focus-visible {
   padding-top: 12px;
 }
 
-/* 홈 대표 프로젝트 · 먼저 읽으면 좋은 글 */
-.featured-projects,
-.home-picks {
+/* 홈 섹션 간격: 대표 프로젝트 → 먼저 읽으면 좋은 글 → 최근 기록 */
+.home-picks,
+.post-list-section {
   margin-top: 48px;
 }
 
