@@ -23,9 +23,28 @@ permalink: /about/
     로컬에서 글을 쓰고 GitHub에는 모아서 올리기 때문에, 커밋 날짜와 다를 수 있습니다.
   </p>
 
-  <p class="page-note">
-    상세 소개는 추후 작성할 예정입니다.
-  </p>
+  {%- comment -%} 프로젝트와 맡은 일은 _data/projects.yml, 연락처는 _data/profile.yml 에서 온다 {%- endcomment %}
+  <h2 class="about-heading">프로젝트와 맡은 일</h2>
+
+  <ul class="about-projects">
+    {%- for project in site.data.projects %}
+    <li>
+      <a href="{{ '/projects/' | append: project.slug | append: '/' | relative_url }}">{{ project.label }}</a>
+      <span>{{ project.summary }}</span>
+      <span class="about-project-role">{{ project.team }}{% if project.team and project.role %} · {% endif %}{{ project.role }}</span>
+    </li>
+    {%- endfor %}
+  </ul>
+
+  {%- assign profile = site.data.profile %}
+  <h2 class="about-heading">연락처</h2>
+
+  <ul class="about-links">
+    <li><a href="{{ profile.github_url }}" target="_blank" rel="noopener">GitHub @{{ profile.github_username }}</a></li>
+    {%- if profile.email and profile.email != "" %}
+    <li><a href="mailto:{{ profile.email }}">{{ profile.email }}</a></li>
+    {%- endif %}
+  </ul>
 
 </div>
 

@@ -3,36 +3,92 @@
 # title : 원어 표기
 # label : 화면에 표시되는 이름
 # repo  : 프로젝트 Git 저장소 주소 (필수). 이 프로젝트의 모든 글 상단에 자동으로 표시된다. (_layouts/post.html)
+# 아래는 선택 값이다. 있으면 홈·Projects·About·프로젝트 페이지에 보이고, 없으면 그 줄만 빠진다.
+# summary : 한 줄 소개      period : 기간      team : 인원      role : 내가 맡은 일
+# stack   : 기술 목록       demo : 배포 주소   image / image_alt : 대표 화면과 설명
 - slug: tanchunrun
   title: TanchunRun
   label: 탄천런
   repo: https://github.com/NextComm1T/tanchunrun
+  summary: "탄천을 달린 기록을 남기는 러닝 웹 서비스"
+  period: "2026.09.08 ~ 2026.09.21"
+  team: "4인 팀"
+  role: "인증·세션 백엔드와 화면"
+  stack: [Next.js, TypeScript, PostgreSQL, Drizzle]
+  demo: https://tanchunrun.vercel.app
 # 차곡은 문서·프론트·백엔드 저장소가 나뉘어 있어 문서 저장소를 대표로 적는다. 나머지 두 곳은 소개 글(00)에서 연결한다.
 - slug: chagok
   title: ChaGok
   label: 차곡
   repo: https://github.com/OneMonthproJect/chagok-docs
+  summary: "정비 이력을 쌓아 다음 정비할 때를 알려 주는 정비소 예약 CRM"
+  period: "2026.11.19 ~ 2026.12.09"
+  team: "5인 팀"
+  role: "기획부터 프론트·백엔드·DB·보안·검증까지 참여"
+  stack: [React, Spring Boot, JPA, MySQL, Flyway]
+  image: /assets/images/chagok/home-week.png
+  image_alt: "차곡 예약 현황 화면. 주간 예약 캘린더와 오늘 연락할 고객 수가 보인다"
 - slug: nolibang
   title: Nolibang
   label: 놀이방
   repo: https://github.com/Bug-girllim/Nolibang
+  summary: "강의 영상, 과제 평가, 작품 공유를 하나로 이은 취미 LMS"
+  period: "2026.11.09 ~ 2026.11.12"
+  team: "4인 팀"
+  role: "수강·과제·영상 기능과 성능·검증"
+  stack: [Spring Boot, JPA, Spring Security, Thymeleaf, MySQL]
+  image: /assets/images/nolibang/lesson-video.png
+  image_alt: "놀이방 차시 영상 학습 화면. 영상 플레이어와 차시별 진도가 보인다"
 - slug: boothub
   title: BootHub
   label: 부트허브
   repo: https://github.com/eunjung01230/BootHub
+  summary: "날짜별 학습 자료와 공지를 한곳에 모은 학습 허브"
+  period: "2026.11.19"
+  team: "개인"
+  role: "기획·화면·백엔드·보안·검증"
+  stack: [Spring Boot, JPA, Spring Security, Thymeleaf]
 - slug: nospo
   title: NoSpo
   label: 노스포
   repo: https://github.com/eunjung01230/NoSpo
+  summary: "내가 본 만큼만 열리는, 스포일러 없는 감상 커뮤니티"
+  period: "2026.09.23"
+  team: "개인"
+  role: "기획·화면·서버·DB·배포"
+  stack: [Next.js, TypeScript, PostgreSQL]
+  demo: https://nospo.vercel.app
+  image: /assets/images/nospo/home.png
+  image_alt: "노스포 홈 화면. 다 본 사람 말고, 나만큼 본 사람들과라는 문구가 보인다"
 - slug: cuppick
   title: CupPick
   label: 컵픽
   repo: https://github.com/eunjung01230/CupPick
+  summary: "카페 스탬프와 쿠폰을 모아 지금 갈 카페를 고르도록 돕는 서비스 (일부 화면은 표본 데이터)"
+  period: "2026.09.16 ~ 2026.09.23"
+  team: "개인"
+  role: "기획·디자인·DB·인증·화면"
+  stack: [Next.js, TypeScript, PostgreSQL, Drizzle]
+  demo: https://cup-pick.vercel.app
+  image: /assets/images/cuppick/screens.png
+  image_alt: "컵픽의 스플래시, 시작 화면, 둘러보기 홈"
 - slug: studyroom
   title: StudyRoom
   label: 스터디룸
   repo: https://github.com/Bug-girllim/StudyRoom
+  summary: "방과 날짜, 시간대를 골라 예약하는 콘솔 프로그램"
+  period: "2026.10.20"
+  team: "4인 팀"
+  role: "프로젝트 구조, DB 스키마, 타임슬롯"
+  stack: [Java, JDBC, MySQL]
+  image: /assets/images/studyroom/logical-erd.png
+  image_alt: "회원, 스터디룸, 타임슬롯이 예약과 연결된 논리 ERD"
 - slug: food-calculator
   title: Food Calculator
   label: 칼로리 계산기
   repo: https://github.com/Bug-girllim/team1-food-calculator
+  summary: "하루 칼로리와 배달비 더치페이를 계산하는 콘솔 프로그램"
+  period: "2026.09.29 ~ 2026.09.30"
+  team: "4인 팀"
+  role: "팀장, 하루 칼로리 합계"
+  stack: [Java]

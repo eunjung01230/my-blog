@@ -30,6 +30,19 @@ layout: default
 
   {% include project-filter.html current=project_slug %}
 
+  {%- if project_meta.summary %}
+  <div class="project-intro">
+    <p class="project-intro-summary">{{ project_meta.summary }}</p>
+    {% include project-facts.html project=project_meta %}
+    <p class="project-intro-links">
+      {%- if project_meta.demo %}
+      <a href="{{ project_meta.demo }}" target="_blank" rel="noopener">배포한 사이트 &#8599;</a>
+      {%- endif %}
+      <a href="{{ project_meta.repo }}" target="_blank" rel="noopener">Git 저장소 &#8599;</a>
+    </p>
+  </div>
+  {%- endif %}
+
 </section>
 
 

@@ -1,0 +1,26 @@
+---
+layout: null
+permalink: /feed.xml
+sitemap: false
+---
+<?xml version="1.0" encoding="UTF-8"?>
+{%- comment -%} RSS 구독용. 일반 글과 프로젝트 글을 합쳐 최근 20편을 담는다. {%- endcomment -%}
+{%- assign feed_entries = site.posts | concat: site.project_posts | sort: "date" | reverse %}
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>{{ site.brand | default: site.title | xml_escape }}</title>
+    <link>{{ '/' | absolute_url }}</link>
+    <description>{{ site.description | xml_escape }}</description>
+    <language>ko</language>
+    <atom:link href="{{ '/feed.xml' | absolute_url }}" rel="self" type="application/rss+xml"/>
+    {%- for entry in feed_entries limit: 20 %}
+    <item>
+      <title>{{ entry.title | xml_escape }}</title>
+      <link>{{ entry.url | absolute_url }}</link>
+      <guid>{{ entry.url | absolute_url }}</guid>
+      <pubDate>{{ entry.date | date_to_rfc822 }}</pubDate>
+      <description>{{ entry.content | strip_html | normalize_whitespace | strip | truncate: 200 | escape_once }}</description>
+    </item>
+    {%- endfor %}
+  </channel>
+</rss>

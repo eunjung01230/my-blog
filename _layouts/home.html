@@ -109,4 +109,49 @@ layout: default
 </section>
 
 
+{%- if home.featured_projects and home.featured_projects.size > 0 %}
+<section class="featured-projects" aria-labelledby="featured-projects-title">
+
+  <div class="section-head">
+    <h2 class="section-title" id="featured-projects-title">대표 프로젝트</h2>
+    <p class="section-more">
+      <a href="{{ '/projects/' | relative_url }}">전체 프로젝트 보기 &rarr;</a>
+    </p>
+  </div>
+
+  <div class="project-list">
+    {%- for featured_slug in home.featured_projects -%}
+      {%- assign featured = site.data.projects | where: "slug", featured_slug | first -%}
+      {%- if featured -%}{% include project-card.html project=featured %}{%- endif -%}
+    {%- endfor -%}
+  </div>
+
+</section>
+{%- endif %}
+
+
+{%- if home.picks and home.picks.size > 0 %}
+<section class="home-picks" aria-labelledby="home-picks-title">
+
+  <div class="section-head">
+    <h2 class="section-title" id="home-picks-title">먼저 읽으면 좋은 글</h2>
+  </div>
+
+  <ol class="pick-list">
+    {%- for pick_path in home.picks -%}
+      {%- assign pick = all_entries | where: "path", pick_path | first -%}
+      {%- if pick %}
+      {%- assign pick_project = site.data.projects | where: "slug", pick.project | first %}
+    <li>
+      <a href="{{ pick.url | relative_url }}">{{ pick.title }}</a>
+      {%- if pick.project and pick_project %}<span>{{ pick_project.label }}</span>{% endif %}
+    </li>
+      {%- endif -%}
+    {%- endfor %}
+  </ol>
+
+</section>
+{%- endif %}
+
+
 {% include welcome-popup.html %}
