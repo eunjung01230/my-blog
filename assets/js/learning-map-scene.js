@@ -127,6 +127,7 @@
 
     options[mode].input.checked = true;
     current.textContent = options[mode].label;
+    button.setAttribute('aria-label', '배경: ' + options[mode].label); // 보이는 글자는 선택값뿐이라 무엇인지 함께 읽어 준다.
     now.textContent = '지금 ' + options[timed].label;
 
     if (scene === wanted) return;
