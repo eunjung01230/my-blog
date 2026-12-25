@@ -2,10 +2,14 @@
 layout: post
 title: "Git push-pull"
 description: "수정한 파일이 로컬과 원격 사이에서 어디로 이동하는지 따라가며 push, pull, PR의 역할을 구분했다."
-date: 2026-08-31
+date: 2026-08-31 14:50:35 +0900
 categories: git
 learningOrder: 20
 mermaid: true
+tags:
+  - git
+  - github
+  - pull-request
 ---
 
 Git으로 커밋까지는 익숙해졌는데, `push`, `pull`, `pull request(PR)`이 각각 무엇을 하는 명령이고 왜 필요한지는 헷갈렸다. 그래서 수정한 파일이 어디로 이동하는지를 따라가며 오늘 정리해봤다.

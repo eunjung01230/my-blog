@@ -2,10 +2,15 @@
 layout: post
 title: "브랜치는 언제 나누고 언제 합칠까? — Git 브랜치 전략 비교"
 description: "Git Flow, GitHub Flow, Trunk-Based Development를 병합 빈도와 배포 환경으로 비교해 상황별 선택 기준을 세웠다."
-date: 2026-08-31
+date: 2026-08-31 14:50:35 +0900
 categories: git
 learningOrder: 40
 mermaid: true
+tags:
+  - git
+  - branch
+  - git-flow
+  - github-flow
 ---
 
 아직 혼자 공부하는 단계라 실제로 팀과 협업해본 적은 없다. 하지만 곧 여러 사람과 함께 코드를 다룰 일이 생길 걸 대비해서, 미리 브랜치 전략을 알아보기로 했다. 지금까지는 `git branch`, `git checkout`으로 브랜치를 만들고 이동하는 법만 배웠지, **언제 나누고 언제 합쳐야 하는지**에 대한 기준은 없는 상태였다.

@@ -131,4 +131,4 @@ flowchart LR
 - 스캔이 안 되면 어노테이션보다 **패키지 위치**를 먼저 본다.
 - 주입은 생성자 + `final`을 기본으로 둔다.
 
-다음 날에는 이 Bean의 메서드 호출을 중간에서 가로채는 [AOP]({{ site.baseurl }}{% post_url 2026-10-27-spring-aop-proxy-advice-order %})를 배웠다.
+다음 날에는 이 Bean의 메서드 호출을 중간에서 가로채는 [AOP]({{ site.baseurl }}{% post_url 2026-10-27-spring-aop-proxy-advice-order %})를 배운다.

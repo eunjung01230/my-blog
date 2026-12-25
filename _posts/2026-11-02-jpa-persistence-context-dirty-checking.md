@@ -97,7 +97,7 @@ detachMenu (준영속)  ──값만 복사──▶  mergedMenu (영속, 새로
 
 DB에는 번호가 새로 매겨져 들어갔지만, 객체는 그 번호를 모른다. 엔티티에 "번호는 DB가 만든다"고 알려 준 적이 없기 때문이다.
 
-이 문제는 다음 날 배운 `@GeneratedValue`로 풀린다. → [엔티티를 고치면 테이블이 바뀐다고?]({{ site.baseurl }}{% post_url 2026-11-03-jpa-entity-mapping-ddl %})
+이 문제는 다음 날 배우는 `@GeneratedValue`로 풀린다. → [엔티티를 고치면 테이블이 바뀐다고?]({{ site.baseurl }}{% post_url 2026-11-03-jpa-entity-mapping-ddl %})
 
 ## 정리
 

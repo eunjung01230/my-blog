@@ -92,7 +92,7 @@ flowchart LR
 | 예약 시각은 0분이나 30분 | 초도 0이어야 한다는 조건 추가 |
 | 번호만 가리키는 외래 키 | 정비소까지 함께 가리키는 외래 키 |
 
-세 번째가 가장 컸다. 번호만 확인하면 다른 정비소의 고객이 연결될 수 있었다. 이 과정은 [첫 DB 스키마와 복합 외래 키]({{ site.baseurl }}{% link _project_posts/chagok/10-first-schema.md %})에 따로 적었다.
+세 번째가 가장 컸다. 번호만 확인하면 다른 정비소의 고객이 연결될 수 있었다. 이 과정은 [첫 DB 스키마와 복합 외래 키]({{ site.baseurl }}{% link _project_posts/chagok/10-first-schema.md %})에 따로 정리한다.
 
 ## 정리
 
