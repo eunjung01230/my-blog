@@ -53,7 +53,7 @@ HTTP 메서드가 다르기 때문이다. `/menu/regist`를 GET으로 부르면 
 ```java
 @RequestMapping("/menu/regist")                                    // GET, POST 전부 받는다
 @RequestMapping(value = "/menu/regist", method = RequestMethod.POST) // POST만
-@PostMapping("/menu/modify")                                       // 위와 같은 뜻, 더 짧다
+@PostMapping("/menu/modify")                                       // POST만 받는 짧은 표기
 ```
 
 | Servlet에서 | Spring MVC에서 |
@@ -76,7 +76,7 @@ public String pathVariable(Model model, @PathVariable("orderNo") int no) { ... }
 
 ## Q4. 입력값이 열 개면 열 줄을 써야 할까?
 
-메뉴 등록 폼을 세 번 바꿔 가며 받아 봤다.
+메뉴 등록·수정·검색 폼을 서로 다른 방법으로 받아 봤다.
 
 ![WebRequest는 하나씩 꺼내고 직접 변환, @RequestParam은 변수로 바로 받고, @ModelAttribute는 DTO 하나로 묶어 받는다]({{ site.baseurl }}/assets/images/lecture/spring-mvc/fig-param.png)
 

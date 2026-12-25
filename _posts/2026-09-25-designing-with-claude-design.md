@@ -136,7 +136,7 @@ flowchart LR
 
 프로토타입에서는 로그인 버튼을 누르면 Home으로 이동하기만 하면 된다. 실제 서비스에는 OAuth, 세션, DB, 오류 처리, 권한 확인, 보안, 로딩 상태가 있다. 디자인이 실제처럼 움직이기 때문에 오히려 이 차이를 잊기 쉽다.
 
-대신 개발로 이어가기는 편해졌다. 2026년 현재 디자인을 Claude Code로 넘기거나 Claude Code에서 `/design`으로 가져와 작업을 이어갈 수 있다. 화면 캡처 한 장을 다시 전달하면서 "이거 비슷하게 만들어줘"라고 처음부터 설명하지 않아도 된다. [공식 도움말](https://support.claude.com/en/articles/14604416-get-started-with-claude-design) 기준으로 ZIP, PDF, PPTX, standalone HTML로 내보낼 수도 있어서 공유는 PDF, 프로토타입 전달은 HTML처럼 나눌 수 있다.
+대신 개발로 이어가기는 편해졌다. 2026년 9월 기준으로 디자인을 Claude Code로 넘기거나 Claude Code에서 `/design`으로 가져와 작업을 이어갈 수 있다. 화면 캡처 한 장을 다시 전달하면서 "이거 비슷하게 만들어줘"라고 처음부터 설명하지 않아도 된다. 같은 시점의 [공식 도움말](https://support.claude.com/en/articles/14604416-get-started-with-claude-design) 기준으로 ZIP, PDF, PPTX, standalone HTML로 내보낼 수도 있어서 공유는 PDF, 프로토타입 전달은 HTML처럼 나눌 수 있다.
 
 ## Q10. 그럼 이제 Figma는 필요 없을까?
 
