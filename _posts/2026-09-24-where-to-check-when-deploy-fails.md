@@ -61,7 +61,7 @@ push 직후 블로그가 바뀌지 않는다고 바로 오류라고 생각할 �
 ---
 title: "글 제목"
 date: 2026-09-24
-categories: [blog]
+categories: my-blog
 ---
 ```
 
