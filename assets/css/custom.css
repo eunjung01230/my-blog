@@ -13,6 +13,21 @@
   --accent: #3b6ea5;
   --accent-soft: #eef3f9;
 
+  --text-soft: #4b5563;     /* 사이드바 카테고리 */
+  --hover: #eef0f3;
+  --accent-hover: #e2eaf4;
+  --accent-border: #c9d8ea;
+  --solid: #1f2328;         /* 홈의 "전체 글 보기" 버튼 */
+  --solid-hover: #374151;
+  --solid-text: #ffffff;
+  --primary: #3b6ea5;       /* 글쓰기 화면의 주 버튼 (글자는 항상 흰색) */
+  --primary-hover: #325f8f;
+  --placeholder: #f1f3f6;
+  --danger: #9b1c1c;
+  --danger-soft: #fdf2f2;
+  --danger-border: #f3c7c7;
+  --warning: #8a5a00;
+
   --sidebar-width: 232px;
   --content-width: 760px;
   --list-width: 860px;
@@ -28,6 +43,39 @@
                "Apple SD Gothic Neo", "Malgun Gothic", Roboto, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Consolas,
                "Liberation Mono", Menlo, monospace;
+}
+
+/* 다크 모드. data-theme 은 _layouts/default.html 과 assets/js/theme.js 가 정한다. 인쇄할 때는 라이트 색을 쓴다.
+   홈 그림(낮·노을·밤)은 따로 고르는 것이라 여기서 바꾸지 않는다. */
+@media screen {
+
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+
+    --bg: #16181d;
+    --surface: #20232a;
+    --surface-soft: #1c1f25;
+    --text: #e4e6eb;
+    --muted: #9ba4b1;
+    --border: #2d323b;
+    --border-strong: #464d59;
+    --accent: #85b4e6;
+    --accent-soft: #1f2d3f;
+
+    --text-soft: #b9c0ca;
+    --hover: #272b33;
+    --accent-hover: #283a50;
+    --accent-border: #3a5474;
+    --solid: #e4e6eb;
+    --solid-hover: #ffffff;
+    --solid-text: #16181d;
+    --placeholder: #20232a;
+    --danger: #f2a3a3;
+    --danger-soft: #331f22;
+    --danger-border: #5f3338;
+    --warning: #e3b566;
+  }
+
 }
 
 
@@ -406,7 +454,7 @@ h1, h2, h3, h4 {
 
 .profile-edit-link:hover {
   background: var(--accent-soft);
-  border-color: #c9d8ea;
+  border-color: var(--accent-border);
   color: var(--accent);
   text-decoration: none;
 }
@@ -697,11 +745,11 @@ h1, h2, h3, h4 {
   border-radius: var(--radius);
 
   font-size: 14px;
-  color: #4b5563;
+  color: var(--text-soft);
 }
 
 .category-link:hover {
-  background: #eef0f3;
+  background: var(--hover);
   color: var(--text);
 }
 
@@ -790,6 +838,10 @@ h1, h2, h3, h4 {
 .sidebar-foot {
   position: sticky;
   bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
   margin: auto 0 0;
   padding: 14px 8px 20px;
   background: var(--surface-soft);
@@ -799,6 +851,29 @@ h1, h2, h3, h4 {
   font-weight: 650;
   letter-spacing: -0.01em;
   color: var(--muted);
+}
+
+/* 라이트·다크 모드 전환 (assets/js/theme.js). 위아래 여백을 줄여 이 줄의 높이는 글자만 있을 때와 같다. */
+.theme-toggle {
+  position: relative;
+  margin: -6px -8px -6px 0;
+}
+
+/* 보이는 크기(32px)보다 넓게 44px 까지 눌린다. */
+.theme-toggle::after {
+  content: "";
+  position: absolute;
+  inset: -7px;
+}
+
+.no-js .theme-toggle,
+.theme-icon-sun,
+[data-theme="dark"] .theme-icon-moon {
+  display: none;
+}
+
+[data-theme="dark"] .theme-icon-sun {
+  display: block;
 }
 
 /* 데스크톱 접힘: 사이드바가 레이아웃에서 빠지고 main 이 넓어진다. */
@@ -871,16 +946,16 @@ h1, h2, h3, h4 {
   align-self: flex-start;
   padding: 8px 14px;
 
-  background: var(--text);
+  background: var(--solid);
   border-radius: var(--radius);
-  color: #ffffff;
+  color: var(--solid-text);
   font-size: 14px;
   font-weight: 600;
 }
 
 .hero-link:hover {
-  background: #374151;
-  color: #ffffff;
+  background: var(--solid-hover);
+  color: var(--solid-text);
 }
 
 .hero-media {
@@ -902,7 +977,7 @@ h1, h2, h3, h4 {
 
 /* 이미지가 정해지기 전까지 보이는 자리. _data/home.yml 의 hero.image 를 채우면 대체된다. */
 .hero-media.is-placeholder {
-  background-color: #f1f3f6;
+  background-color: var(--placeholder);
   background-image:
     linear-gradient(var(--border) 1px, transparent 1px),
     linear-gradient(90deg, var(--border) 1px, transparent 1px);
@@ -1131,14 +1206,14 @@ h1, h2, h3, h4 {
 .map-picker-button > span {
   padding: 1px 8px;
 
-  background: rgba(255, 255, 255, 0.88);
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
   border: 1px solid var(--border);
   border-radius: 999px;
   font-size: 11.5px;
 }
 
 .map-picker-button:hover > span {
-  background: #ffffff;
+  background: var(--bg);
 }
 
 .map-picker-button:focus-visible {
@@ -1517,7 +1592,7 @@ h1, h2, h3, h4 {
 
 .post-grid .post-card-category:hover {
   text-decoration: none;
-  background: #e2eaf4;
+  background: var(--accent-hover);
 }
 
 .post-grid .post-card-title {
@@ -1628,7 +1703,7 @@ h1, h2, h3, h4 {
 
 .page-action:hover {
   background: var(--accent-soft);
-  border-color: #c9d8ea;
+  border-color: var(--accent-border);
   color: var(--accent);
   text-decoration: none;
 }
@@ -3100,6 +3175,7 @@ a.post-pager-item:focus-visible {
   padding: 20px;
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
+  background: var(--bg);
   color: var(--text);
   box-shadow: 0 8px 28px rgba(0, 0, 0, 0.12);
 }
@@ -3137,7 +3213,7 @@ a.post-pager-item:focus-visible {
 .write-gate-error {
   margin: -4px 0 0;
   font-size: 13px;
-  color: #9b1c1c;
+  color: var(--danger);
 }
 
 .write-gate-remember {
@@ -3297,15 +3373,15 @@ a.post-pager-item:focus-visible {
 .write-errors {
   margin: 0;
   padding: 12px 16px 12px 32px;
-  background: #fdf2f2;
-  border: 1px solid #f3c7c7;
+  background: var(--danger-soft);
+  border: 1px solid var(--danger-border);
   border-radius: var(--radius);
   font-size: 13px;
-  color: #9b1c1c;
+  color: var(--danger);
 }
 
 .write-errors .is-warning {
-  color: #8a5a00;
+  color: var(--warning);
 }
 
 .write-preview summary {
@@ -3362,13 +3438,13 @@ a.post-pager-item:focus-visible {
 }
 
 .write-button-primary {
-  background: var(--accent);
-  border-color: var(--accent);
+  background: var(--primary);
+  border-color: var(--primary);
   color: #fff;
 }
 
 .write-button-primary:hover {
-  background: #325f8f;
+  background: var(--primary-hover);
   color: #fff;
 }
 
@@ -3493,7 +3569,7 @@ a.post-pager-item:focus-visible {
     width: 100%;
   }
 
-  /* drawer 배경(흰색)에 맞춘다 */
+  /* drawer 배경에 맞춘다 */
   .sidebar-foot {
     background: var(--bg);
   }

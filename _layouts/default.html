@@ -16,18 +16,24 @@
   {%- endif %}
 
   {%- comment -%}
-    첫 페인트 전에 사이드바 접힘 상태를 복원해 깜빡임을 막는다.
-    (데스크톱에서만 의미가 있고, 좁은 화면은 CSS에서 drawer로 처리한다)
+    첫 페인트 전에 라이트·다크 모드와 사이드바 접힘 상태를 복원해 깜빡임을 막는다. (모드 전환: assets/js/theme.js)
+    (사이드바 접힘은 데스크톱에서만 의미가 있고, 좁은 화면은 CSS에서 drawer로 처리한다)
   {%- endcomment -%}
   <script>
     (function () {
       var root = document.documentElement;
+      var theme = null;
       root.classList.remove('no-js');
       try {
+        theme = localStorage.getItem('theme');
         if (localStorage.getItem('sidebar') === 'collapsed') {
           root.classList.add('sidebar-collapsed');
         }
       } catch (e) {}
+      if (theme !== 'light' && theme !== 'dark') {
+        theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      root.dataset.theme = theme;
     })();
   </script>
 
@@ -64,6 +70,7 @@
   </div>
 
   <script src="{{ '/assets/js/sidebar.js' | relative_url }}?v={{ asset_version }}" defer></script>
+  <script src="{{ '/assets/js/theme.js' | relative_url }}?v={{ asset_version }}" defer></script>
   <script src="{{ '/assets/js/profile.js' | relative_url }}?v={{ asset_version }}" defer></script>
   <script src="{{ '/assets/js/quick-menu.js' | relative_url }}?v={{ asset_version }}" defer></script>
   <script src="{{ '/assets/js/scroll-quiet.js' | relative_url }}?v={{ asset_version }}" defer></script>
