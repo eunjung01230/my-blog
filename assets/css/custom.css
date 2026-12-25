@@ -1210,6 +1210,64 @@ h1, h2, h3, h4 {
   flex-direction: column;
 }
 
+.post-list:focus {
+  outline: none;
+}
+
+/* 쪽을 나누는 스크립트가 돌기 전까지 11번째 글부터 숨긴다. (_includes/post-list.html) */
+.post-card[hidden],
+.post-list.is-first-page > .post-card:nth-of-type(n + 11) {
+  display: none;
+}
+
+/* 목록 아래 쪽 번호 (assets/js/post-pager.js) */
+.post-pager {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  margin-top: 32px;
+}
+
+.post-pager[hidden] {
+  display: none;
+}
+
+.post-pager-item {
+  min-width: 36px;
+  padding: 0 6px;
+  border-radius: var(--radius);
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 36px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.post-pager-item.is-step {
+  font-size: 18px;
+}
+
+span.post-pager-item.is-step {
+  opacity: 0.35;
+}
+
+a.post-pager-item:hover {
+  background: var(--accent-soft);
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a.post-pager-item:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.post-pager-item[aria-current] {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+}
+
 /* 목록 페이지 제목 아래 안내 줄: 왼쪽 "N개", 오른쪽 정렬 드롭다운 (_includes/post-sort.html) */
 .page-meta-row {
   display: flex;
@@ -2545,6 +2603,10 @@ h1, h2, h3, h4 {
   .post-nav {
     flex-direction: column;
     gap: 20px;
+  }
+
+  .post-pager {
+    gap: 0;
   }
 
   .post-nav-next {

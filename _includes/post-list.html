@@ -4,8 +4,14 @@
   - entries 는 최신순으로 넘긴다. (정렬 드롭다운의 기본값과 같은 순서)
   - 정렬 드롭다운은 제목 영역에 따로 둔다. (_includes/post-sort.html) 정렬 로직은 assets/js/post-sort.js 한 곳에 있다.
   - 정렬에 쓰는 값(date · learningOrder · seriesOrder · order)은 카드의 data-* 속성에 들어 있다. (_includes/post-card.html)
+  - 글이 10개를 넘으면 아래에 쪽 번호가 생긴다. (assets/js/post-pager.js · 한 쪽 개수는 per_page 한 곳에서 정한다)
+    목록 안의 짧은 스크립트는 쪽을 나누기 전에 전체 목록이 잠깐 보이는 것을 막는다.
 {%- endcomment %}
-<div class="post-list" id="post-list">
+{%- assign per_page = 10 %}
+<div class="post-list" id="post-list" data-per-page="{{ per_page }}" tabindex="-1">
+  {%- if include.entries.size > per_page %}
+  <script>document.getElementById('post-list').classList.add('is-first-page');</script>
+  {%- endif %}
   {%- if include.entries.size > 0 -%}
     {%- for post in include.entries -%}
       {% include post-card.html post=post %}
@@ -14,3 +20,7 @@
   <p class="empty-message">{{ include.empty }}</p>
   {%- endif -%}
 </div>
+{%- if include.entries.size > per_page %}
+<nav class="post-pager" data-post-pager aria-label="글 목록 쪽 번호" hidden></nav>
+<script src="{{ '/assets/js/post-pager.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+{%- endif %}
