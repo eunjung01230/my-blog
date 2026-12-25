@@ -910,6 +910,277 @@ h1, h2, h3, h4 {
   background-position: -1px -1px;
 }
 
+/* 학습 지도 (_includes/learning-map.html · assets/js/learning-map.js) */
+
+/* 상세 정보가 배너 밖(모바일은 그림 아래)까지 나올 수 있게 하고, 모서리는 그림 쪽에서 자른다. */
+.hero:has(.learning-map) {
+  overflow: visible;
+}
+
+.learning-map-canvas {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  container-type: size;
+
+  background: #4a82d8; /* 그림 맨 위 하늘색. 세로로 긴 화면에서 그림 위 여백을 하늘로 잇는다. */
+  border-radius: 0 calc(var(--radius-lg) - 1px) calc(var(--radius-lg) - 1px) 0;
+}
+
+/* 그림과 SVG 가 함께 쓰는 좌표 상자(3:2). 영역을 채우되, 노트의 낙서와 종이비행기가
+   함께 보이도록 가로는 그림의 5/6 이상을 항상 남긴다. */
+.learning-map-stage,
+.learning-map-canvas::before {
+  --stage-width: min(max(100cqw, 150cqh), 120cqw);
+  --stage-spare: calc(100cqh - var(--stage-width) / 1.5);
+}
+
+/* 세로로 긴 화면에서 그림 위에 남는 자리. 그림의 빈 하늘 부분을 뒤집어 이어 종이 질감을 맞춘다. */
+.learning-map-canvas::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: calc(max(var(--stage-spare), 0px) + 3cqw);
+  background: url("../images/learning-map-bg.webp") -109cqw 0 / 334cqw auto no-repeat;
+  transform: scaleY(-1);
+}
+
+.learning-map-stage {
+  position: absolute;
+  top: calc(min(var(--stage-spare) * 0.3, 0px) + max(var(--stage-spare), 0px));
+  left: calc((100cqw - var(--stage-width)) * 0.58);
+  width: var(--stage-width);
+  aspect-ratio: 3 / 2;
+}
+
+.learning-map-stage img {
+  object-fit: fill;
+  -webkit-mask-image: linear-gradient(transparent, #000 9%);
+  mask-image: linear-gradient(transparent, #000 9%);
+}
+
+.learning-map-svg {
+  --map-unit: 2.6; /* 화면 1px 의 SVG 길이. JS 가 실제 크기로 바꾼다. */
+
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.learning-map-lines path {
+  fill: none;
+  stroke: #525866;
+  stroke-width: calc(var(--map-unit) * 1.25px);
+  stroke-linecap: round;
+}
+
+.learning-map-lines .learning-map-highlight {
+  stroke: #2b303b;
+  stroke-width: calc(var(--map-unit) * 2px);
+  stroke-linecap: butt;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.learning-map-lines .learning-map-highlight.is-on {
+  opacity: 1;
+}
+
+.learning-map-lines .learning-map-branch {
+  stroke-dasharray: var(--map-length);
+  animation: learning-map-grow 0.35s ease-out;
+}
+
+@keyframes learning-map-grow {
+  from { stroke-dashoffset: var(--map-length); }
+}
+
+.learning-map-node {
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.learning-map-hit {
+  fill: transparent;
+}
+
+.learning-map-dot {
+  fill: #fbf6ec;
+  stroke: #525866;
+  stroke-width: 1.5px;
+  transition: transform 0.15s ease;
+}
+
+.learning-map-node.is-topic .learning-map-dot,
+.learning-map-node.is-project .learning-map-dot {
+  fill: #525866;
+  stroke: none;
+}
+
+.learning-map-node.is-recent .learning-map-dot {
+  fill: var(--accent);
+  stroke: #fbf6ec;
+  stroke-width: 1.25px;
+}
+
+/* 자리가 좁아 최근 주제를 접었을 때는 그 카테고리의 테두리만 파란색으로 바꾼다. */
+.learning-map-node.is-category.is-recent .learning-map-dot {
+  fill: #fbf6ec;
+  stroke: var(--accent);
+  stroke-width: 2.5px;
+}
+
+.learning-map-node.is-project {
+  animation: learning-map-appear 0.2s ease-out 0.2s backwards;
+}
+
+@keyframes learning-map-appear {
+  from { opacity: 0; }
+}
+
+.learning-map-node.is-active .learning-map-dot,
+.is-expanded .learning-map-node[aria-expanded="true"] .learning-map-dot {
+  transform: scale(1.35);
+}
+
+.learning-map-node:focus-visible .learning-map-hit {
+  stroke: #ffffff;
+  stroke-width: 2px;
+}
+
+.learning-map-plus {
+  fill: none;
+  stroke: #525866;
+  stroke-width: 1.5px;
+  pointer-events: none;
+}
+
+.learning-map-popover {
+  position: absolute;
+  z-index: 5;
+  width: 236px;
+  max-width: calc(100% - 16px);
+  padding: 12px 14px;
+
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.1);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.learning-map-popover p {
+  margin: 0;
+}
+
+.learning-map-popover a:focus-visible,
+.learning-map-popover button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.learning-map-title {
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.learning-map-desc,
+.learning-map-fact {
+  color: var(--muted);
+}
+
+.learning-map-popover .learning-map-desc {
+  margin-bottom: 6px;
+}
+
+.learning-map-fact strong {
+  color: var(--text);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.learning-map-popover .learning-map-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 6px 0;
+}
+
+/* +N 을 눌러 다 펼쳤을 때 상세 정보가 그림보다 길어지지 않게 그 안에서 스크롤한다. */
+.learning-map-tags.is-open {
+  max-height: 84px;
+  overflow-y: auto;
+}
+
+.learning-map-tags > * {
+  padding: 1px 6px;
+
+  background: var(--surface-soft);
+  border: 0;
+  border-radius: 4px;
+  color: var(--muted);
+  font: inherit;
+  font-size: 12px;
+}
+
+.learning-map-tags > a:hover,
+.learning-map-tags > button:hover {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.learning-map-tags > button {
+  cursor: pointer;
+}
+
+.learning-map-latest span {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.learning-map-latest a {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+.learning-map-more {
+  display: inline-block;
+  margin-top: 6px;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.learning-map-more:hover {
+  text-decoration: underline;
+}
+
+.learning-map-list {
+  max-height: 180px;
+  margin: 6px 0 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.learning-map-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 3px 0;
+}
+
+.learning-map-list span {
+  color: var(--muted);
+}
+
 /* Quick category menu — 사이드바를 접었을 때만 표시 */
 
 .quick-menu {
@@ -3183,6 +3454,10 @@ a.post-pager-item:focus-visible {
     border-top: 1px solid var(--border);
   }
 
+  .learning-map-canvas {
+    border-radius: 0 0 calc(var(--radius-lg) - 1px) calc(var(--radius-lg) - 1px);
+  }
+
   .hero-media.is-placeholder {
     display: none;
   }
@@ -3278,8 +3553,15 @@ a.post-pager-item:focus-visible {
 
   .sidebar,
   .sidebar-collapsed .sidebar,
-  .sidebar-open .sidebar {
+  .sidebar-open .sidebar,
+  .learning-map-dot,
+  .learning-map-lines .learning-map-highlight {
     transition: none;
+  }
+
+  .learning-map-lines .learning-map-branch,
+  .learning-map-node.is-project {
+    animation: none;
   }
 
 }
