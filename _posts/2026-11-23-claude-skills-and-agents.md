@@ -81,7 +81,7 @@ AI에게 일을 맡길 때마다 같은 말을 반복했다. "먼저 이슈를 �
 
 오타 하나를 고칠 때도 에이전트를 부르면 시간과 비용만 든다. 그래서 하루 만에 [작업 등급](https://github.com/OneMonthproJect/chagok-docs/issues/61)을 나눠, 위험한 작업에서만 꼭 부르도록 바꿨다.
 
-만드는 것보다 **언제 쓰지 않을지 정하는 것**이 어려웠다. 등급을 나눈 기준과 그 뒤에 규칙을 줄인 과정은 [작업 등급, 명령 차단, 규칙 줄이기]({{ site.baseurl }}{% link _project_posts/chagok/16-ai-work-rules.md %})에 이어진다.
+만드는 것보다 **언제 쓰지 않을지 정하는 것**이 어려웠다. 등급을 나눈 기준과 규칙을 관리하는 이야기는 [작업 등급, 명령 차단, 규칙 줄이기]({{ site.baseurl }}{% link _project_posts/chagok/16-ai-work-rules.md %})에 이어진다.
 
 ## 정리
 

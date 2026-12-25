@@ -81,4 +81,4 @@ if (typeof test2 === 'string') {
 
 TypeScript는 코드를 대신 고쳐 주지 않는다. 대신 **틀린 순간을 앞당겨 알려 준다.** `any`를 쓰는 만큼 그 효과는 줄어든다.
 
-실제로 다음 수업의 Next.js 프로젝트에서 이 검사가 빌드를 멈춰 세웠다. [Next.js 글]({{ site.baseurl }}{% post_url 2026-12-01-nextjs-csr-ssr-file-routing %})에 적었다.
+이 검사가 빌드를 멈춰 세우는 모습은 [Next.js 글]({{ site.baseurl }}{% post_url 2026-12-01-nextjs-csr-ssr-file-routing %})에서 이어진다.

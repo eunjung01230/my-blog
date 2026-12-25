@@ -20,7 +20,7 @@ tags:
 >
 > 다만 07편 Tomcat은 다른 글과 달리 기존 환경을 다시 확인한 것이 아니라, 새로 구축하며 정리한 내용이다.
 
-개발 공부를 처음 시작하면 생각보다 코드보다 먼저 해야 할 일이 많다. 강의에서는 VS Code, IntelliJ IDEA, Git, GitHub, SourceTree, Node.js, npm, JDK, Tomcat 같은 이름이 갑자기 등장한다. 처음 보면 이런 생각이 든다.
+개발 공부를 처음 시작하면 코드보다 먼저 해야 할 일이 생각보다 많다. 강의에서는 VS Code, IntelliJ IDEA, Git, GitHub, SourceTree, Node.js, npm, JDK, Tomcat 같은 이름이 갑자기 등장한다. 처음 보면 이런 생각이 든다.
 
 > 그래서 이걸 전부 설치해야 하는 건가?
 >
