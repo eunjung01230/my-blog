@@ -2188,11 +2188,35 @@ a.post-pager-item:focus-visible {
   }
 
   .home-columns {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1fr) clamp(290px, 34%, 410px);
+    gap: 32px;
+  }
+
+  /* 넓은 쪽에 프로젝트 카드 3개를 나란히 둔다. (그림이 위, 설명이 아래) */
+  .home .project-rows {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .home .project-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    height: 100%;
+    padding: 0;
+    overflow: hidden;
   }
 
   .home .project-row img {
-    width: clamp(80px, 14vh, 190px);
+    width: 100%;
+    height: clamp(104px, 19vh, 220px);
+    aspect-ratio: auto;
+    border-width: 0 0 1px;
+    border-radius: 0;
+  }
+
+  .home .project-row-body {
+    padding: 12px 14px 14px;
   }
 
   .home .pick-list li {
@@ -2251,20 +2275,17 @@ a.post-pager-item:focus-visible {
     margin-bottom: 8px;
   }
 
-  .home .project-rows {
-    gap: 6px;
-  }
-
-  .home .project-row {
-    padding: 5px 10px;
-  }
-
   .home .project-row img {
-    width: 84px;
+    height: clamp(104px, 15vh, 124px);
   }
 
   .home .project-row-body {
     gap: 0;
+    padding: 6px 12px 8px;
+  }
+
+  .home .project-row-summary {
+    font-size: 13px;
   }
 
   .home .project-row-title {
