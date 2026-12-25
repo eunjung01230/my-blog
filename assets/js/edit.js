@@ -2,10 +2,11 @@
   게시물 수정 폼. (edit.html)
   - /edit/?path=_posts/....md 로 들어오면 저장 코드를 먼저 확인한 뒤, GitHub 에서 원본 파일을 불러와 폼에 채운다.
     (정적 사이트라 원본 Markdown 을 가진 곳은 저장소뿐이다. 공개 저장소라 토큰 없이 읽을 수 있다)
-  - 제목·작성일·카테고리·태그·요약(description)·본문만 고친다. 나머지 머리말(layout, mermaid, project 등)은
+  - 제목·작성일·카테고리·태그·요약(description)·본문·숨김(published)만 고친다. 나머지 머리말(layout, mermaid, project 등)은
     원래 줄 그대로 두고, 값이 바뀌지 않은 항목도 원래 줄을 그대로 둔다. (따옴표·목록 형식이 바뀌지 않게)
   - 저장: 수정본 전체를 클립보드에 복사하고 GitHub 편집 화면을 연다. 거기서 전체 선택 → 붙여넣기 → Commit.
     GitHub 기존 파일 편집 화면은 새 파일 화면(?value=)처럼 주소로 내용을 채울 수 없다.
+  - 숨긴 글(published: false)은 빌드에 없으므로, 저장소 파일 목록에서 사이트에 없는 글을 찾아 보여 준다.
   - 저장 코드 확인은 assets/js/save-gate.js 가 맡는다. 실제로 저장을 막는 것은 GitHub 저장소 쓰기 권한이다.
 */
 (function () {
@@ -21,11 +22,16 @@
     category: form.elements.category,
     tags: form.elements.tags,
     description: form.elements.description,
-    body: form.elements.body
+    body: form.elements.body,
+    unpublished: form.elements.unpublished
   };
 
   var el = {
     list: document.querySelector('[data-edit-list]'),
+    hidden: document.querySelector('[data-edit-hidden]'),
+    hiddenOpen: document.querySelector('[data-edit-hidden-open]'),
+    hiddenStatus: document.querySelector('[data-edit-hidden-status]'),
+    hiddenList: document.querySelector('[data-edit-hidden-list]'),
     message: document.querySelector('[data-edit-message]'),
     locked: document.querySelector('[data-edit-locked]'),
     path: form.querySelector('[data-edit-path]'),
@@ -42,6 +48,7 @@
   try { path = new URLSearchParams(location.search).get('path') || ''; } catch (e) {}
   var entry = entries.filter(function (item) { return item.path === path; })[0];
   var isProject = path.indexOf('_project_posts/') === 0;
+  var POST_PATH = /^(_posts\/[\w.-]+|_project_posts\/[\w-]+\/[\w.-]+)\.md$/;
 
   // 불러온 원본: { original: 파일 전체, front: 머리말 항목 목록, body: 본문 }
   var source = null;
@@ -142,7 +149,12 @@
     };
   }
 
+  function wasHidden() {
+    return scalar('published') === 'false';
+  }
+
   function fill() {
+    fields.unpublished.checked = wasHidden();
     fields.title.value = scalar('title');
     fields.date.value = scalar('date').slice(0, 10);
     fields.tags.value = list('tags').join(', ');
@@ -196,6 +208,9 @@
     }
     if (description !== scalar('description')) changes.description = description ? ['description: ' + yamlString(description)] : null;
 
+    var hidden = fields.unpublished.checked;
+    if (hidden !== wasHidden()) changes.published = hidden ? ['published: false'] : null;
+
     var lines = ['---'];
     source.front.forEach(function (item) {
       if (item.key && changes.hasOwnProperty(item.key)) {
@@ -218,9 +233,24 @@
       title: title,
       date: date,
       category: category,
+      hiding: hidden && !wasHidden(),
+      showing: !hidden && wasHidden(),
       dateChanged: date !== oldDate.slice(0, 10),
       content: lines.join('\n')
     };
+  }
+
+  // 본문의 post_url · link 태그 가운데 지금 사이트에 없는 글을 가리키는 것
+  function missingLinks(body) {
+    var shown = {};
+    entries.forEach(function (item) { shown[item.path] = true; });
+    var missing = [];
+    body.replace(/\{%-?\s*(post_url|link)\s+([^\s%]+)\s*-?%\}/g, function (tag, kind, target) {
+      var file = kind === 'post_url' ? '_posts/' + target + '.md' : target;
+      if (POST_PATH.test(file) && !shown[file] && missing.indexOf(file) < 0) missing.push(file);
+      return tag;
+    });
+    return missing;
   }
 
   function check(post) {
@@ -230,6 +260,17 @@
     if (!/^\d{4}-\d{2}-\d{2}$/.test(post.date)) errors.push('작성일을 선택하세요.');
     if (!post.category) errors.push('카테고리를 선택하세요.');
     if (!fields.body.value.trim()) errors.push('본문을 입력하세요.');
+    // 링크된 글이 빌드에서 빠지면 post_url · link 태그가 대상을 찾지 못해 사이트 배포 전체가 실패한다.
+    var linkedBy = post.hiding && entry ? entry.linkedBy.filter(function (title) { return title !== entry.title; }) : [];
+    if (linkedBy.length) {
+      errors.push('다른 글이 이 글을 링크하고 있어 숨기면 블로그 배포가 실패합니다. 먼저 이 글들에서 링크를 빼세요: ' + linkedBy.join(' / '));
+    } else if (post.hiding) {
+      warnings.push('숨기면 이 글의 주소가 열리지 않습니다. 다시 보이게 하려면 /edit/ 화면의 "숨긴 글 보기"에서 엽니다.');
+    }
+    if (post.showing) {
+      var missing = missingLinks(fields.body.value);
+      if (missing.length) warnings.push('사이트에 없는 글로 가는 링크가 있습니다. 그대로 저장하면 블로그 배포가 실패할 수 있습니다: ' + missing.join(' / '));
+    }
     if (post.date > nowKst()) warnings.push('미래 날짜는 그날이 되기 전까지 블로그에 보이지 않습니다.');
     if (post.dateChanged) warnings.push('작성일을 바꾸면 글 주소가 바뀝니다. (주소에 날짜가 들어갑니다)');
     return { errors: errors, warnings: warnings };
@@ -283,6 +324,67 @@
       });
   }
 
+  /* ---------- 숨긴 글 목록 ---------- */
+
+  function getJson(url) {
+    return fetch(url, { cache: 'no-store' }).then(function (response) {
+      if (!response.ok) throw new Error(response.status);
+      return response.json();
+    });
+  }
+
+  function getText(url) {
+    return fetch(url, { cache: 'no-store' }).then(function (response) {
+      if (!response.ok) throw new Error(response.status);
+      return response.text();
+    });
+  }
+
+  function showHidden() {
+    var shown = {};
+    entries.forEach(function (item) { shown[item.path] = true; });
+    el.hiddenOpen.disabled = true;
+    el.hiddenStatus.textContent = '숨긴 글을 찾는 중입니다...';
+    getJson('https://api.github.com/repos/' + repo + '/git/trees/' + encodeURIComponent(branch) + '?recursive=1')
+      .then(function (data) {
+        var paths = data.tree
+          .map(function (item) { return item.path; })
+          .filter(function (item) { return POST_PATH.test(item) && !shown[item]; });
+        return Promise.all(paths.map(function (item) {
+          return getText('https://raw.githubusercontent.com/' + repo + '/' + encodeURIComponent(branch) + '/' + item)
+            .then(function (text) { return { path: item, file: parseFile(text) }; });
+        }));
+      })
+      .then(function (files) {
+        // 미래 날짜라 아직 안 보이는 글 등은 빼고, 직접 숨긴 글만 남긴다.
+        var hidden = files.filter(function (item) {
+          return item.file && item.file.front.some(function (line) { return line.key === 'published' && line.value === 'false'; });
+        });
+        hidden.reverse().forEach(function (item) {
+          var titleLine = item.file.front.filter(function (line) { return line.key === 'title'; })[0];
+          var li = document.createElement('li');
+          li.className = 'edit-list-item';
+          var title = document.createElement('span');
+          title.className = 'edit-list-title';
+          title.textContent = titleLine ? unquote(titleLine.value) : item.path;
+          var link = document.createElement('a');
+          link.className = 'page-action';
+          link.href = location.pathname + '?path=' + encodeURIComponent(item.path);
+          link.textContent = '수정';
+          li.appendChild(title);
+          li.appendChild(link);
+          el.hiddenList.appendChild(li);
+        });
+        el.hiddenList.hidden = !hidden.length;
+        el.hiddenOpen.hidden = true;
+        el.hiddenStatus.textContent = hidden.length ? '숨긴 글 ' + hidden.length + '편' : '숨긴 글이 없습니다.';
+      })
+      .catch(function () {
+        el.hiddenOpen.disabled = false;
+        el.hiddenStatus.textContent = '숨긴 글을 불러오지 못했습니다. 잠시 후 다시 눌러 주세요. (GitHub 조회 한도에 걸렸을 수 있습니다)';
+      });
+  }
+
   function requireCode(action, cancelMessage) {
     if (!window.SaveGate) {
       el.message.textContent = '저장 코드 확인 기능을 불러오지 못했습니다. 새로고침해 주세요.';
@@ -290,7 +392,9 @@
     }
     window.SaveGate.require(action, {
       notify: function (message) {
-        if (form.hidden) {
+        if (!path) {
+          el.hiddenStatus.textContent = message;
+        } else if (form.hidden) {
           el.message.textContent = message;
           el.locked.hidden = !window.SaveGate.configured;
         } else {
@@ -323,6 +427,15 @@
 
   form.addEventListener('input', refresh);
 
+  // 숨길 수 있는 글인지 체크하는 순간 알려 준다.
+  fields.unpublished.addEventListener('change', function () {
+    showMessages(check(build()));
+  });
+
+  el.hiddenOpen.addEventListener('click', function () {
+    requireCode(showHidden, '저장 코드를 입력해야 숨긴 글을 볼 수 있습니다.');
+  });
+
   form.addEventListener('submit', function (event) {
     event.preventDefault();
     var post = refresh();
@@ -337,7 +450,7 @@
   });
 
   form.querySelector('[data-edit-cancel]').addEventListener('click', function () {
-    location.href = entry.url;
+    location.href = entry ? entry.url : location.pathname;
   });
 
   document.querySelector('[data-edit-unlock]').addEventListener('click', function () {
@@ -348,7 +461,8 @@
 
   if (!path) {
     el.list.hidden = false;
-  } else if (!entry) {
+    el.hidden.hidden = false;
+  } else if (!entry && !POST_PATH.test(path)) {
     el.message.textContent = '수정할 글을 찾지 못했습니다: ' + path;
   } else {
     requireCode(load, '저장 코드를 입력해야 수정할 수 있습니다.');
