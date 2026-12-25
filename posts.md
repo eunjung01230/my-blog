@@ -19,6 +19,7 @@ permalink: /posts/
       <p class="page-meta">전체 기록 {{ all_entries | size }}개</p>
       {% include post-sort.html count=all_entries.size options="latest,oldest,learning" %}
     </div>
+    {% include topic-filter.html entries=all_entries %}
   </div>
 
   <a class="page-action" href="{{ '/write/' | relative_url }}?type=post">포스트 추가 +</a>

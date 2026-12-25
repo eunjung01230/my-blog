@@ -1,7 +1,7 @@
 /*
   글 목록 쪽 넘김. (_includes/post-list.html 의 #post-list 와 바로 아래 [data-post-pager])
   - 한 쪽에 보일 개수는 목록의 data-per-page 에서 읽는다.
-  - 정렬(post-sort.js)이 바꾼 카드 순서를 그대로 나눈다. 정렬이 바뀌면 1쪽부터 다시 보여 준다. (postlist:sorted)
+  - 정렬(post-sort.js)이 바꾼 카드 순서를 그대로 나눈다. 정렬이 바뀌면 1쪽부터 다시 보여 준다. 태그를 고를 때도 같다. (postlist:sorted)
   - 지금 쪽은 주소의 ?page= 에 남긴다. 글을 읽고 뒤로 가면 보던 쪽이 나온다. (1쪽은 주소에 남기지 않는다)
   - JS 가 없으면 모든 글이 한 번에 보인다.
 */
@@ -16,12 +16,18 @@
     return Array.prototype.slice.call(list.querySelectorAll(':scope > .post-card'));
   }
 
-  var total = Math.ceil(cards().length / perPage);
-  if (total < 2) return;
+  // 태그 선택(post-filter.js)에서 빠진 글은 data-filtered 가 붙어 있다. 쪽은 남은 글만으로 나눈다.
+  function kept() {
+    return cards().filter(function (card) { return !card.hasAttribute('data-filtered'); });
+  }
+
+  if (cards().length <= perPage) return;
+  var total = Math.ceil(kept().length / perPage);
 
   function pageFromUrl() {
+    total = Math.ceil(kept().length / perPage);
     var page = parseInt(new URLSearchParams(location.search).get('page'), 10) || 1;
-    return Math.min(Math.max(page, 1), total);
+    return Math.max(Math.min(page, total), 1);
   }
 
   function urlFor(page) {
@@ -64,7 +70,10 @@
   }
 
   function render(current) {
-    cards().forEach(function (card, index) {
+    cards().forEach(function (card) { card.hidden = true; });
+    var shown = kept();
+    total = Math.ceil(shown.length / perPage);
+    shown.forEach(function (card, index) {
       card.hidden = Math.floor(index / perPage) !== current - 1;
     });
     list.classList.remove('is-first-page');
@@ -75,7 +84,7 @@
       nav.appendChild(item(page ? String(page) : '…', page, { label: page + '쪽', current: page === current }));
     });
     nav.appendChild(item('›', current + 1, { step: true, label: '다음 쪽' }));
-    nav.hidden = false;
+    nav.hidden = total < 2;
   }
 
   nav.addEventListener('click', function (event) {
