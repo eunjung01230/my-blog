@@ -26,6 +26,7 @@
   var TIGHT_GAP = 15;        // 주제 점까지 다 접은 좁은 화면(모바일)의 최소 거리. 터치는 가장 가까운 점을 고르므로 더 좁혀도 된다.
   var TOUCH_REACH = 24;      // 터치는 이 거리(px) 안에서 가장 가까운 점을 고른다.
   var MAX_HIT = 12;          // 누를 수 있는 영역의 최대 반지름(px)
+  var EDGE = 8;              // 상세 정보와 그림 가장자리 사이(px)
   var RECENT_TOPICS = 3;
   var TAG_LIMIT = 3;
   var RADIUS = { category: 5.25, topic: 2.75, recent: 3.5, project: 3.25, group: 6.5 };
@@ -466,7 +467,9 @@
         rest.forEach(add);
         row.classList.add('is-open');
         if (toLink) row.childNodes[next].focus({ preventScroll: true });
-        placePopover();
+        // 누르던 자리에서 창이 튀지 않게, 늘어난 만큼만 위로 올린다.
+        var maxTop = root.offsetHeight - popover.offsetHeight - EDGE;
+        if (popover.offsetTop < root.offsetHeight) popover.style.top = Math.max(EDGE, Math.min(popover.offsetTop, maxTop)) + 'px';
       });
       row.appendChild(more);
     }
@@ -477,16 +480,24 @@
     return list.map(function (item) { return item.tag; });
   }
 
-  function fact(name, value) {
-    var row = createElement('p', 'learning-map-fact', name + ' ');
-    row.appendChild(createElement('strong', '', value));
+  // 맨 아래 한 줄: 숫자·날짜와 이동 링크
+  function footer(facts, text, href) {
+    var row = createElement('p', 'learning-map-foot');
+    facts.forEach(function (item) {
+      var fact = createElement('span', '', item[0] + ' ');
+      fact.appendChild(createElement('strong', '', item[1]));
+      row.appendChild(fact);
+    });
+    row.appendChild(link('learning-map-more', text, href));
     return row;
   }
 
   function latestPost(posts) {
     var box = createElement('p', 'learning-map-latest');
-    box.appendChild(createElement('span', '', '최근 기록 · ' + posts[0].date));
-    box.appendChild(link('', posts[0].title, posts[0].url));
+    box.appendChild(createElement('span', '', '최근 기록'));
+    var title = link('', posts[0].title, posts[0].url);
+    title.title = posts[0].title;
+    box.appendChild(title);
     return box;
   }
 
@@ -512,19 +523,17 @@
 
     if (node.kind === 'topic') {
       add(createElement('p', 'learning-map-desc', item.category.label));
-      add(fact('관련 글', item.posts.length + '개'));
       if (item.related.length) add(tagRow(tagNames(item.related), true));
       add(latestPost(item.posts));
-      add(link('learning-map-more', '관련 글 보기 →', tagUrl(item.tag)));
+      add(footer([['관련 글', item.posts.length + '개'], ['최근', item.posts[0].date]], '글 보기 →', tagUrl(item.tag)));
       return;
     }
 
     if (node.kind === 'project') {
       if (item.summary) add(createElement('p', 'learning-map-desc', item.summary));
       if (item.stack && item.stack.length) add(tagRow(item.stack, false));
-      add(fact('관련 글', item.posts.length + '개'));
       add(latestPost(item.posts));
-      add(link('learning-map-more', '프로젝트 보기 →', item.url));
+      add(footer([['관련 글', item.posts.length + '개'], ['최근', item.posts[0].date]], '상세 보기 →', item.url));
       return;
     }
 
@@ -532,41 +541,54 @@
     if (isProjectRoot(node)) {
       var latest = item.posts[0];
       var project = data.projects.filter(function (entry) { return entry.slug === latest.project; })[0];
-      add(fact('프로젝트', data.projects.length + '개'));
-      if (project) add(fact('최근 프로젝트', project.label + ' · ' + latest.date));
+      var facts = [['프로젝트', data.projects.length + '개']];
+      if (project) facts.push(['최근', project.label]);
       if (item.tags.length) add(tagRow(tagNames(item.tags), true));
-      add(link('learning-map-more', '전체 프로젝트 보기 →', data.projectsUrl));
+      add(footer(facts, '전체 프로젝트 →', data.projectsUrl));
       return;
     }
-    add(fact('학습 기록', item.posts.length + '개'));
-    add(fact('최근 학습', item.posts[0].date));
     if (item.tags.length) add(tagRow(tagNames(item.tags), true));
-    add(link('learning-map-more', '관련 글 보기 →', item.url));
+    add(footer([['학습 기록', item.posts.length + '개'], ['최근', item.posts[0].date]], '글 보기 →', item.url));
   }
 
-  // 그림 안에서 점을 가리지 않는 쪽(오른쪽 → 왼쪽 → 아래 → 위)을 고른다. 그림이 낮아 들어가지 않으면(모바일) 그림 바로 아래에 띄운다.
+  // 그림 안에서 다른 점을 가장 적게 가리는 자리를 찾고, 그중 지금 점에서 가까운 곳에 띄운다.
+  // 옆 점을 덮으면 선을 따라 마우스를 옮길 때 다음 점을 고를 수 없다. 그림이 낮아 점을 피할 수 없으면(모바일) 그림 바로 아래에 띄운다.
   function placePopover() {
     if (!active) return;
     var box = root.getBoundingClientRect();
-    var dot = active.element.querySelector('.learning-map-dot').getBoundingClientRect();
-    var x = dot.left + dot.width / 2 - box.left;
-    var y = dot.top + dot.height / 2 - box.top;
     var w = popover.offsetWidth;
     var h = popover.offsetHeight;
-    var edge = 8;
-    var gap = 14;
-    function clamp(value, max) { return Math.max(edge, Math.min(value, max)); }
-    var maxX = box.width - w - edge;
-    var maxY = box.height - h - edge;
-    var left;
-    var top;
-    if (maxY >= edge && x + gap <= maxX) { left = x + gap; top = clamp(y - h / 2, maxY); }
-    else if (maxY >= edge && x - gap - w >= edge) { left = x - gap - w; top = clamp(y - h / 2, maxY); }
-    else if (y + gap <= maxY) { left = clamp(x - w / 2, maxX); top = y + gap; }
-    else if (y - gap - h >= edge) { left = clamp(x - w / 2, maxX); top = y - gap - h; }
-    else { left = clamp(x - w / 2, maxX); top = maxY >= edge ? y + gap : box.height + edge; }
-    popover.style.left = Math.round(left) + 'px';
-    popover.style.top = Math.round(top) + 'px';
+    var maxX = Math.max(EDGE, box.width - w - EDGE);
+    var maxY = box.height - h - EDGE;
+    var roomy = maxY >= h; // 그림 높이의 절반을 넘게 차지하면 점을 피할 수 없다.
+    var spots = nodes.map(function (node) {
+      var hit = node.hit.getBoundingClientRect();
+      return {
+        x: hit.left + hit.width / 2 - box.left,
+        y: hit.top + hit.height / 2 - box.top,
+        // 펼친 프로젝트를 보는 중이면 다른 프로젝트를 가리지 않는 것이 먼저다.
+        cost: node === active ? 100000 : (active.child && node.child ? 5000 : 1000),
+        reach: hit.width / 2 + 3
+      };
+    });
+    var dot = spots[nodes.indexOf(active)];
+    // 점에서 사각형까지의 거리
+    function distance(spot, left, top) {
+      return Math.hypot(Math.max(left - spot.x, 0, spot.x - left - w), Math.max(top - spot.y, 0, spot.y - top - h));
+    }
+
+    var best = { left: Math.max(EDGE, Math.min(dot.x - w / 2, maxX)), top: box.height + EDGE, cost: Infinity };
+    for (var top = maxY; roomy && top >= EDGE; top -= 6) {
+      for (var left = maxX; left >= EDGE; left -= 6) {
+        var cost = distance(dot, left, top);
+        for (var i = 0; i < spots.length && cost < best.cost; i++) {
+          if (distance(spots[i], left, top) < spots[i].reach) cost += spots[i].cost;
+        }
+        if (cost < best.cost) best = { left: left, top: top, cost: cost };
+      }
+    }
+    popover.style.left = Math.round(best.left) + 'px';
+    popover.style.top = Math.round(best.top) + 'px';
   }
 
   // 점 양옆으로 이웃한 점까지의 선만 진하게 한다.
@@ -608,7 +630,7 @@
     clearTimeout(timer);
     timer = setTimeout(function () {
       if (!popover.contains(document.activeElement)) hide();
-    }, 220);
+    }, 320);
   }
 
   function focusQuietly(element) {
