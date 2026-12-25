@@ -1,5 +1,6 @@
 ---
 title: "할 수 있다가 아니라 막는 것을 보여 주기 — Playwright로 만든 시연"
+description: "클릭은 도구가 하고 다음 장면은 Enter로 넘기는 시연 도구를 만들었다. 학습자와 강사 창을 나란히 두고 정책이 막는 순간을 보여 줬다."
 date: 2026-11-13 21:00:00 +0900
 project: nolibang
 learningOrder: 60

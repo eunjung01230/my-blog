@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "예외는 잡으면 끝일까? — try-catch, 사용자 정의 예외, 파일 입출력"
+description: "배열 범위를 넘은 오류에서 시작해 예외를 잡고, 던지고, 직접 만들어 봤다. flush 전에는 파일 크기가 0인 것도 확인했다."
 date: 2026-10-08 21:30:00 +0900
 categories: backend
 learningOrder: 100

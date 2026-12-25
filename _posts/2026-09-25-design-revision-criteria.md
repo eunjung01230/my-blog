@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "디자인 수정 기준 만들기 — 어디까지 고치고 언제 멈춰야 할까?"
+description: "더 좋아질 수 있다는 말만으로는 고치지 않는다. 문제를 한 문장으로 적고, 영향과 비용을 따져 고칠 것과 미룰 것을 나눴다."
 date: 2026-09-25 21:17:00 +0900
 categories: design
 learningOrder: 210

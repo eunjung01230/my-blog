@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Java 반복문 — for, while, do-while"
+description: "벤치프레스 횟수를 세는 예제로 세 반복문이 조건을 언제 확인하는지, 반복이 끝나지 않을 때 어디를 볼지 정리했다."
 date: 2026-09-29 15:31:00 +0900
 categories: backend
 learningOrder: 40

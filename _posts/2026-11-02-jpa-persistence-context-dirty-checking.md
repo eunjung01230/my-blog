@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "update()가 없는데 어떻게 수정될까? — 영속성 컨텍스트와 변경 감지"
+description: "값만 바꿔도 commit할 때 UPDATE가 나가는 과정을 SQL 로그로 보고, 관리 중인 엔티티만 감지된다는 것을 확인했다."
 date: 2026-11-02 21:30:00 +0900
 categories: backend
 learningOrder: 275

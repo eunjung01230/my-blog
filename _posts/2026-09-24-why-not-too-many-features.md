@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "블로그에 기능을 너무 많이 넣지 않기로 한 이유"
+description: "기능 하나에도 관리할 상태와 화면이 늘어난다. 있으면 좋은지보다 없어서 실제로 불편한지를 먼저 묻는 기준을 세웠다."
 date: 2026-09-24 21:10:00 +0900
 categories: my-blog
 seriesOrder: 29

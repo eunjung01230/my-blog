@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "CI에서 무엇을 자동으로 막을까?"
+description: "일부러 첫 화면 용량을 늘려 보니 테스트는 통과했다. 그래서 CI에 용량 한도를 넣고, 취약점과 예외는 무엇을 실패로 볼지 기준을 나눠 정했다."
 date: 2026-12-08 23:30:00 +0900
 categories: deployment
 learningOrder: 50

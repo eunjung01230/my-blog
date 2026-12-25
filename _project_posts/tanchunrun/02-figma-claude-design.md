@@ -1,5 +1,6 @@
 ---
 title: "Figma에서 Claude Design으로 디자인 전달하기"
+description: "예쁘게 해 달라는 요청 대신 자료마다 무엇의 기준인지 알리고, 유지할 것과 수정할 것, 하지 않을 것을 나눠 적었다."
 date: 2026-09-21 14:30:00 +0900
 project: tanchunrun
 learningOrder: 30

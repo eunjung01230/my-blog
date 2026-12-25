@@ -1,5 +1,6 @@
 ---
 title: "지도 API와 소셜 로그인 API 연동"
+description: "키만 넣으면 끝날 줄 알았던 Google·Kakao 로그인과 NAVER 지도가 주소 등록, 세션, 거리 계산까지 이어지는 과정을 정리했다."
 date: 2026-09-21 14:40:00 +0900
 project: tanchunrun
 learningOrder: 80

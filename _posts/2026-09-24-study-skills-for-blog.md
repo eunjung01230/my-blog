@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "공부용 Skill 만들기"
+description: "내가 겪지 않은 과정을 AI가 지어내지 않도록, 먼저 질문하는 learn과 정리하는 note, 다듬는 design으로 단계를 나눴다."
 date: 2026-09-24 20:22:00 +0900
 categories: my-blog
 seriesOrder: 7

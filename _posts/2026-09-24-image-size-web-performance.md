@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "이미지 용량과 웹 성능 최적화하기"
+description: "아직 본문에 이미지가 없는 블로그에 캡처를 넣기 전, 원본 보관부터 자르기와 WebP 변환까지 관리 기준을 먼저 세웠다."
 date: 2026-09-24 21:22:00 +0900
 categories: my-blog
 seriesOrder: 34

@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "SQL을 직접 쓰면 되는데 왜 JPA일까? — JDBC의 네 가지 불편과 해결"
+description: "같은 메뉴 조회를 JDBC와 JPA로 만들어 비교했다. 같은 행을 두 번 꺼내면 JDBC는 다른 객체, JPA는 같은 객체를 돌려줬다."
 date: 2026-11-02 19:30:00 +0900
 categories: backend
 learningOrder: 270

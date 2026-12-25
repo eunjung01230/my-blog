@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "배열이 있는데 왜 List를 쓸까? — 컬렉션과 제네릭"
+description: "크기가 고정된 배열의 불편에서 출발해 상황별로 컬렉션을 고르는 기준과 제네릭, 와일드카드를 쓰는 이유를 정리했다."
 date: 2026-10-08 20:00:00 +0900
 categories: backend
 learningOrder: 90

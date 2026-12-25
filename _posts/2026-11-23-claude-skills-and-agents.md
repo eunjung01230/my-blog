@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "같은 설명을 매번 다시 해야 할까? — Claude Code 스킬과 에이전트 만들기"
+description: "반복하던 지시를 스킬로 옮기고 리뷰는 별도 대화의 에이전트에 맡겼다. 순서만큼 중요한 것은 멈추는 조건이었다."
 date: 2026-11-23 23:00:00 +0900
 categories: ai-tools
 learningOrder: 20

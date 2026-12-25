@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "WHERE와 HAVING은 둘 다 거르는데 왜 나뉘어 있을까? — SQL 조회의 순서"
+description: "WHERE는 묶기 전, HAVING은 묶은 뒤에 거른다. 따로 보이던 오류 두 개를 SQL 처리 순서 하나로 설명했다."
 date: 2026-10-12 20:00:00 +0900
 categories: database
 learningOrder: 30

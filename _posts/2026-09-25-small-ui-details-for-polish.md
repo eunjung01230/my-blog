@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "서비스 완성도를 높이는 작은 UI 디테일 — 기능은 다 되는데 왜 아직 어설퍼 보일까?"
+description: "Hover, Focus, Loading, 오류 문구, 긴 데이터처럼 놓치기 쉬운 상태를 모으고 무엇부터 고칠지 순위를 나눴다."
 date: 2026-09-25 10:58:00 +0900
 categories: design
 learningOrder: 200

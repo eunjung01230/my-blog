@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "프로필과 GitHub 연결하기"
+description: "작성자를 알 수 있는 최소한의 정보만 보여 주고, 만든 결과가 있는 GitHub와 과정을 적은 블로그를 서로 이었다."
 date: 2026-09-24 20:50:00 +0900
 categories: my-blog
 seriesOrder: 20

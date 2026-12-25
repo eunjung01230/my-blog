@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "버튼과 정보의 우선순위 — 모든 것을 강조하면 아무것도 강조되지 않는다"
+description: "정보는 놓쳤을 때의 영향으로 순위를 매기고, 버튼은 한 화면에 Primary 하나를 기준으로 역할을 나눴다."
 date: 2026-09-25 10:32:00 +0900
 categories: design
 learningOrder: 130

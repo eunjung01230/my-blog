@@ -1,5 +1,6 @@
 ---
 title: "차곡 — 정비소 예약 CRM 소개와 내가 맡은 일"
+description: "작은 정비소가 정비 이력을 쌓아 재점검 시기를 챙기는 예약 CRM이다. 5인 팀에서 기획부터 프론트, 백엔드, DB, 검증까지 참여했다."
 date: 2026-12-09 21:00:00 +0900
 project: chagok
 learningOrder: 10

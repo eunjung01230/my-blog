@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "작은 디테일이 블로그 완성도를 바꾼다"
+description: "큰 구조를 정리한 뒤에도 남은 어색함을 여백, 링크 상태, 아이콘, favicon에서 찾았다. 직접 쓰면서 거슬리는 곳부터 고친다."
 date: 2026-09-24 20:56:00 +0900
 categories: my-blog
 seriesOrder: 22

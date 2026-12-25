@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "개발 공부를 시작하기 전에 — 개발환경 구축 전체 가이드"
+description: "VS Code, Node.js, JDK, Git, Tomcat 등이 맡는 역할과 서로의 관계를 먼저 이해하고 설치 순서를 정했다."
 date: 2026-09-24 22:24:00 +0900
 categories: dev-setup
 learningOrder: 10

@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "충돌은 풀었는데 왜 표식이 남았을까? — 충돌과 되돌리기"
+description: "병합 커밋 104개를 다시 합쳐 충돌이 몰린 파일을 찾고, 커밋을 누가 가지고 있는지에 따라 되돌리는 방법을 나눴다."
 date: 2026-12-11 21:00:00 +0900
 categories: git
 learningOrder: 90

@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "규칙은 어디에 써야 할까? — 메뉴 관리 미니 프로젝트로 나눈 Entity, Policy, Service"
+description: "판단하려면 무엇을 봐야 하는가를 기준으로, 메뉴 삭제와 등록의 규칙을 DTO, Entity, Policy로 나누고 Service에는 순서만 남겼다."
 date: 2026-11-05 20:00:00 +0900
 categories: backend
 learningOrder: 285

@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "같은 \"java\"인데 왜 false일까? — 문자열, 배열, 그리고 참조"
+description: "==는 글자가 아니라 변수에 든 주소를 비교한다. 문자열과 배열을 출력해 보며 기본 자료형과 참조 자료형의 차이를 확인했다."
 date: 2026-10-01 21:00:00 +0900
 categories: backend
 learningOrder: 60

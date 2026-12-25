@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "개발 공부를 블로그 글로 남기는 나만의 기준"
+description: "주제의 크기나 전문성보다 나중의 내가 다시 찾을 내용인지, 내 말로 설명할 수 있는지를 먼저 묻기로 했다."
 date: 2026-09-24 20:30:00 +0900
 categories: my-blog
 seriesOrder: 11

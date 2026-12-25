@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "화면에 보이는데 왜 서버로 안 갈까? — HTML 폼과 name, method"
+description: "서버는 화면의 글자가 아니라 name으로 값을 받는다. get과 post의 차이, 라디오 버튼 묶음, label 연결까지 폼을 중심으로 정리했다."
 date: 2026-09-02 20:30:00 +0900
 categories: frontend
 learningOrder: 12

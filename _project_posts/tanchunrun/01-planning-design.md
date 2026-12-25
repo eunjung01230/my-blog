@@ -1,5 +1,6 @@
 ---
 title: "기획과 디자인"
+description: "친구, 크루, 피드까지 늘어난 기획을 처음부터 다시 잡아, 러닝 기록과 누적 탄천 거리 랭킹 하나로 줄였다."
 date: 2026-09-21 14:26:00 +0900
 project: tanchunrun
 learningOrder: 20

@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "머지했는데 이슈는 왜 안 닫힐까? — 저장소 세 개를 함께 관리하기"
+description: "develop으로 머지하면 이슈가 닫히지 않아, 사람이 완료를 확인한 라벨까지 있어야 닫아 주는 GitHub Actions를 두었다."
 date: 2026-11-24 21:00:00 +0900
 categories: git
 learningOrder: 70

@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Git & GitHub 개발환경 구축하기"
+description: "Windows에 Git을 설치하고 사용자 정보를 설정한 뒤, 연습용 저장소에 첫 push를 하기까지의 과정을 정리했다."
 date: 2026-09-24 22:27:00 +0900
 categories: dev-setup
 learningOrder: 20

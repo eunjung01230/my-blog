@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "첫 바이브 코딩에서 배운 Claude Code·Claude Design 사용법"
+description: "확인만 부탁했는데 파일이 고쳐져 있던 일을 겪고, AI에게 맡길 범위와 금지할 일, 완료 기준을 먼저 적는 원칙을 정리했다."
 date: 2026-09-21 16:23:00 +0900
 categories: ai-tools
 learningOrder: 10

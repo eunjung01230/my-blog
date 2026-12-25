@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "짝이 없는 데이터는 어디로 갈까? — JOIN과 외래키"
+description: "짝이 없는 회원까지 보려면 LEFT JOIN을 쓴다. 없는 회원의 강의 등록처럼 잘못된 데이터를 외래키가 막는 것도 확인했다."
 date: 2026-10-13 19:00:00 +0900
 categories: database
 learningOrder: 40

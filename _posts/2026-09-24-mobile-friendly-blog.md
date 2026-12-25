@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "모바일에서도 읽기 좋은 블로그 만들기"
+description: "모든 요소를 작게 줄여 넣는 대신 본문을 먼저 보여주고, 메뉴와 사이드바는 필요할 때 여는 방향으로 기준을 잡았다."
 date: 2026-09-24 20:47:00 +0900
 categories: my-blog
 seriesOrder: 19

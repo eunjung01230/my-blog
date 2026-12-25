@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Claude Agent 구성하기"
+description: "공통 규칙은 CLAUDE.md에 두고, 반복해서 나오면서 판단하는 관점이 다른 작업만 Agent로 나누는 기준을 세웠다."
 date: 2026-09-24 20:20:00 +0900
 categories: my-blog
 seriesOrder: 6

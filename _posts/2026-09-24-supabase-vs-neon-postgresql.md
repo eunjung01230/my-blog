@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Supabase와 Neon은 뭐가 다를까? 둘 다 PostgreSQL인데 다른 이유"
+description: "Neon은 써 본 경험으로, Supabase는 공식 문서로 비교했다. 같은 DB라도 함께 제공하는 기능과 개발 방식이 다르다."
 date: 2026-09-24 22:18:00 +0900
 categories: database
 learningOrder: 20

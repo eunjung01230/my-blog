@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "로그 한 줄 바꾸려고 메서드 네 개를 고친다고? — AOP와 프록시의 실행 순서"
+description: "회원 서비스에 반복되던 로그와 시간 측정을 Aspect로 떼어 내고, 프록시가 호출을 먼저 받는 것과 Advice의 실행 순서를 확인했다."
 date: 2026-10-27 20:30:00 +0900
 categories: backend
 learningOrder: 220

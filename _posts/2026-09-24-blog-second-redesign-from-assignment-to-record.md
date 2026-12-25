@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "블로그 2차 수정 — 과제로 시작한 블로그를 내 기록 공간으로 바꾸기"
+description: "첫 번째 사용자를 나로 두고 기능을 다시 골랐다. 서버 인증과 DB가 필요한 관리자 시스템은 만들지 않았다."
 date: 2026-09-24 21:56:00 +0900
 categories: my-blog
 seriesOrder: 43

@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "먼저 적은 코드가 왜 나중에 실행될까? — 콜백에서 async/await까지"
+description: "타이머 실습에서 시작해 콜백, Promise, async/await로 코드가 바뀌는 과정과 fetch에 await가 두 번 필요한 이유를 정리했다."
 date: 2026-11-20 20:00:00 +0900
 categories: frontend
 learningOrder: 40

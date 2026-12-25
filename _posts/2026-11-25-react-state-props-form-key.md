@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "변수는 바뀌었는데 화면은 왜 그대로일까? — React state"
+description: "setCount는 값을 바로 바꾸지 않고 다음 렌더링에 쓸 값을 예약한다. 객체와 배열을 새로 만들어 넘겨야 하는 이유도 실습으로 확인했다."
 date: 2026-11-25 20:00:00 +0900
 categories: frontend
 learningOrder: 60

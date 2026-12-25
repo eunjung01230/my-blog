@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Java 조건문 — 조건의 순서가 왜 중요할까? (if, switch, 단축 평가)"
+description: "앞 조건에서 결과가 정해지면 뒤는 실행되지 않는다. 회원가입 검사를 예로 무엇을 먼저 확인할지 따져 봤다."
 date: 2026-09-29 15:29:00 +0900
 categories: backend
 learningOrder: 30

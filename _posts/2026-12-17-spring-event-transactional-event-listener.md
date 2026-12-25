@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "알림이 실패했는데 왜 결제가 취소될까? — 직접 호출에서 이벤트, 커밋 이후까지"
+description: "이벤트로 코드 의존을 끊어도 결제는 여전히 롤백됐다. 리스너를 커밋 이후에 실행해 알림이 실패해도 결제가 남게 했다."
 date: 2026-12-17 21:30:00 +0900
 categories: backend
 learningOrder: 294

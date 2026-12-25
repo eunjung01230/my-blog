@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Figma → Claude로 구현하기 — 디자인을 코드로 옮길 때 AI에게 어디까지 맡길까?"
+description: "확정한 디자인을 기준으로 두고 작업 범위와 변경 금지 영역을 적어, 한 화면씩 구현하고 비교하는 방식을 정리했다."
 date: 2026-09-25 10:11:00 +0900
 categories: design
 learningOrder: 70

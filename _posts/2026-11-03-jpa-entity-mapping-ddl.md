@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "엔티티를 고치면 테이블이 바뀐다고? — 엔티티 매핑과 자동 생성된 DDL"
+description: "어노테이션이 어떤 DDL로 바뀌는지 확인했다. 조회 결과에서 아이디와 비밀번호가 뒤바뀐 원인은 생성자 인자 순서였다."
 date: 2026-11-03 20:00:00 +0900
 categories: backend
 learningOrder: 280

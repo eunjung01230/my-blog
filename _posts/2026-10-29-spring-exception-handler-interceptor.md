@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "try-catch를 메서드마다 써야 할까? — 예외 처리기의 우선순위와 인터셉터"
+description: "예외는 가까운 처리기, 구체적인 처리기가 먼저 받는다. 요청 시간을 재는 인터셉터에서는 정적 파일 요청 때 나는 예외도 찾았다."
 date: 2026-10-29 21:30:00 +0900
 categories: backend
 learningOrder: 250

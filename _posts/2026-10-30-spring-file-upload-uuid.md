@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "같은 이름의 파일을 올리면 덮어써질까? — 파일 업로드와 UUID 파일명"
+description: "UUID로 새 이름을 지어 파일이 덮어써지지 않게 하고, 여러 개 중 일부만 저장되면 앞서 저장한 파일을 직접 지우게 했다."
 date: 2026-10-30 20:00:00 +0900
 categories: backend
 learningOrder: 260

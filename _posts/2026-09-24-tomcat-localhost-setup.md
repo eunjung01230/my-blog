@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Tomcat 설치하고 localhost에서 실행하기"
+description: "수업에서 배우기 전에 공식 문서를 보며 Tomcat 11을 ZIP으로 설치하고 JDK 21과 연결한 기록이다. Servlet 개발은 다음으로 미뤘다."
 date: 2026-09-24 23:08:00 +0900
 categories: dev-setup
 learningOrder: 80

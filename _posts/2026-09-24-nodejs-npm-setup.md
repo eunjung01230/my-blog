@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Node.js와 npm 개발환경 구축하기"
+description: "최신 버전 대신 Node.js 24 LTS를 고른 이유를 적고, VS Code에서 만든 JavaScript 파일을 터미널에서 실행하는 데까지 정리했다."
 date: 2026-09-24 22:46:00 +0900
 categories: dev-setup
 learningOrder: 50

@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "3306, 5432, 8080은 누가 정했을까? — 자주 만난 포트 번호 모아 보기"
+description: "프로젝트와 실습에서 만난 포트를 누가 쓰는지 표로 모으고, 3306에 웹 요청을 보내 번호만 맞아서는 안 된다는 것을 확인했다."
 date: 2026-12-25 23:10:00 +0900
 categories: terminal
 learningOrder: 15

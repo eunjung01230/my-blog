@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "글 작성 시스템"
+description: "공부하며 남긴 거친 메모를 재료로 모으고, 부족한 부분은 AI의 질문으로 채운 뒤 초안과 사실 확인으로 잇는 흐름을 만들었다."
 date: 2026-09-24 20:27:00 +0900
 categories: my-blog
 seriesOrder: 10

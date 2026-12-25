@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "GitHub 블로그에도 댓글을 만들 수 있을까? Giscus 알아보기"
+description: "서버와 DB 없이 GitHub Discussions에 댓글을 저장하는 구조와, 주소나 제목이 바뀌면 연결이 끊기는 조건을 정리했다."
 date: 2026-09-24 22:07:00 +0900
 categories: my-blog
 seriesOrder: 27.5

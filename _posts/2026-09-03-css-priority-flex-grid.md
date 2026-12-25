@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "분명히 색을 바꿨는데 왜 그대로일까? — CSS 우선순위와 flex, grid"
+description: "id와 class, 인라인, !important가 겹칠 때 무엇이 이기는지 실습으로 확인하고, 카드 배치로 flex와 grid의 쓰임을 비교했다."
 date: 2026-09-03 20:30:00 +0900
 categories: frontend
 learningOrder: 14

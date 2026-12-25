@@ -1,5 +1,6 @@
 ---
 title: "영상을 중간부터 보려면 무엇이 필요할까? — Range 요청과 진도"
+description: "없는 범위를 요청하면 416과 함께 약 6MB 본문이 오던 버그, 영상을 바꾸면 진도가 100%인데 미완료로 남던 버그를 고쳤다."
 date: 2026-11-11 20:00:00 +0900
 project: nolibang
 learningOrder: 30

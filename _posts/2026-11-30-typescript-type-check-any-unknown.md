@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "10 + '20'이 왜 1020일까? — TypeScript가 막아 주는 것과 못 막는 것"
+description: "주석으로 막아 둔 틀린 코드를 tsc로 한 번에 검사했다. any를 쓰거나 API가 약속과 다른 값을 보내면 막지 못한다는 한계도 적었다."
 date: 2026-11-30 20:00:00 +0900
 categories: frontend
 learningOrder: 80

@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "프론트엔드에서 화면이 실제 기능이 되기까지"
+description: "버튼 클릭이 저장으로 이어지려면 이벤트, State, API 요청, 로딩과 오류 화면이 모두 필요하다는 점을 개념별로 정리했다."
 date: 2026-09-21 16:09:00 +0900
 categories: frontend
 learningOrder: 10

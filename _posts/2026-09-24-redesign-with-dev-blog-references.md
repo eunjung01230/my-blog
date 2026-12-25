@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "여러 개발 블로그를 참고해 디자인 개편하기"
+description: "마음에 드는 블로그를 따라 만들지 않고 편하게 느낀 이유를 찾아, 여백과 본문 폭 같은 구체적인 기준으로 바꿨다."
 date: 2026-09-24 20:42:00 +0900
 categories: my-blog
 seriesOrder: 17

@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "new를 왜 Spring에게 맡길까? — 결제사 교체로 따라간 IoC 컨테이너와 Bean 스코프"
+description: "결제사를 바꿀 때 고칠 곳을 설정 클래스 한 곳으로 모으고, 싱글톤 Bean의 필드에 주문 번호가 남는 것을 실행으로 확인했다."
 date: 2026-10-26 20:00:00 +0900
 categories: backend
 learningOrder: 200

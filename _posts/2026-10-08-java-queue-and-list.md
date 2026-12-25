@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "List에도 add가 있는데 Queue는 뭐가 다를까?"
+description: "둘의 차이는 넣는 방법이 아니라 꺼내는 기준이었다. 한 칸짜리 큐를 실행해 add와 offer가 실패를 알리는 방식도 비교했다."
 date: 2026-10-08 22:30:00 +0900
 categories: backend
 learningOrder: 95

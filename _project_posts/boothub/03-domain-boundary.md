@@ -1,5 +1,6 @@
 ---
 title: "순환이 0개라는 말을 믿어도 될까? — 도메인 경계 측정과 ArchUnit"
+description: "순환 계산에서 빠져 있던 공통 패키지가 회원 도메인을 import하고 있었다. 의존 방향을 뒤집고 ArchUnit 규칙 8개로 고정했다."
 date: 2026-11-20 21:30:00 +0900
 project: boothub
 learningOrder: 40

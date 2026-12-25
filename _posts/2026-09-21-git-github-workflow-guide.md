@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Git과 GitHub 협업 흐름 한 번에 정리하기"
+description: "commit, push, merge를 했는데도 코드가 보이지 않던 이유를, 변경사항이 저장소와 브랜치 사이를 이동하는 흐름으로 풀었다."
 date: 2026-09-21 16:02:00 +0900
 categories: git
 learningOrder: 50

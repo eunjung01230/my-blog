@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "백업이 성공했다는데 믿어도 될까? — 복원까지 해 본 백업과 롤백"
+description: "종료 코드 0만 믿지 않고 빈 컨테이너에 복원해 표 22개의 체크섬까지 비교했다. 옛 앱으로만 되돌릴 때의 위험도 확인했다."
 date: 2026-12-08 21:00:00 +0900
 categories: deployment
 learningOrder: 40

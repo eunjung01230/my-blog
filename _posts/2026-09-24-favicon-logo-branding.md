@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "favicon·로고·브랜딩 변경 과정"
+description: "작게 줄여도 형태를 알아볼 수 있는지를 기준으로 삼고, 실제 브라우저 탭과 화면에 적용해 보며 판단하기로 했다."
 date: 2026-09-24 20:53:00 +0900
 categories: my-blog
 seriesOrder: 21

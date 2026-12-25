@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Java는 어떻게 MySQL과 대화할까? — JDBC 연결부터 DTO까지"
+description: "드라이버 연결부터 조회 결과를 DTO에 담기까지 따라갔다. 파일로 옮긴 DB 비밀번호가 콘솔에 다시 찍히는 문제도 발견했다."
 date: 2026-10-15 20:00:00 +0900
 categories: backend
 learningOrder: 110

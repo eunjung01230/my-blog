@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "개발 블로그 포스트 템플릿 만들기"
+description: "개념, 오류 해결, 프로젝트, 회고로 글의 흐름을 나누고, 템플릿은 채울 빈칸이 아니라 빠진 것을 묻는 질문지로 삼았다."
 date: 2026-09-24 20:32:00 +0900
 categories: my-blog
 seriesOrder: 12

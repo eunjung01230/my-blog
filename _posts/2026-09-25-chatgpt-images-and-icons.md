@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "ChatGPT로 이미지·아이콘 만들기 — AI가 만들어준 첫 이미지를 그대로 쓰지 않는 이유"
+description: "첫 결과는 방향을 보는 시안으로 두고, 용도와 제외할 요소를 정해 수정한 뒤 16px까지 줄여 확인하는 과정을 정리했다."
 date: 2026-09-25 10:17:00 +0900
 categories: design
 learningOrder: 90

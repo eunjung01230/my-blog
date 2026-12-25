@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "카테고리 접기·펼치기 기능 만들기"
+description: "길어진 카테고리를 없애는 대신 사이드바 전체를 접고 펼치게 만들어, 필요한 정보를 필요할 때만 꺼내 보게 했다."
 date: 2026-09-24 21:05:00 +0900
 categories: my-blog
 seriesOrder: 26

@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Bean이 100개라면? — 컴포넌트 스캔 범위와 의존성 주입 세 가지"
+description: "스캔 범위를 지우면 Bean을 못 찾는 것을 확인하고, 생성자 주입에 final을 붙이면 실수가 컴파일에서 막히는 이유를 정리했다."
 date: 2026-10-26 21:30:00 +0900
 categories: backend
 learningOrder: 210

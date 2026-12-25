@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "포스트 추가·수정 기능 발전 과정"
+description: "버튼 몇 개면 될 줄 알았던 일이 원본 저장과 인증 문제로 이어졌다. 파일 기반은 유지하고 단계를 나눠 개선하기로 했다."
 date: 2026-09-24 20:59:00 +0900
 categories: my-blog
 seriesOrder: 24

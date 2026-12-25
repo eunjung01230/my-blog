@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "404 페이지와 깨진 링크 챙기기"
+description: "공개한 주소는 되도록 유지하고, 없는 주소로 들어온 사람은 홈으로 돌아갈 수 있게 커스텀 404 페이지를 추가했다."
 date: 2026-09-24 21:24:00 +0900
 categories: my-blog
 seriesOrder: 35

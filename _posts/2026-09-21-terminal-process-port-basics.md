@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "개발할 때 자주 쓰는 터미널과 프로세스 기초 정리"
+description: "명령어를 외우는 대신 지금 어느 폴더에 있는지, 어떤 프로세스가 돌고 어떤 포트를 쓰는지부터 확인하는 순서를 정리했다."
 date: 2026-09-21 16:15:00 +0900
 categories: terminal
 learningOrder: 10

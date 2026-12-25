@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "체력이 -5500인 몬스터를 어떻게 막을까? — 클래스, 생성자, 캡슐화"
+description: "검사 메서드를 만들어도 필드가 열려 있으면 소용없었다. private으로 막고, 풍선 싸움 게임에서 객체마다 책임을 나눴다."
 date: 2026-10-02 21:30:00 +0900
 categories: backend
 learningOrder: 70

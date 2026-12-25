@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "코드를 쓰기 전에 무엇부터 준비할까? — AI와 독학하기 위한 노트북 세팅"
+description: "Git과 GitHub 연동부터 VS Code, Claude, 터미널까지 노트북에 준비한 순서와 각각이 필요한 이유를 적었다."
 date: 2026-08-31
 categories: dev-setup
 learningOrder: 5

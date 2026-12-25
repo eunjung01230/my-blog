@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "JDK를 설치하면서 이해한 JDK·JRE·JVM과 PATH·JAVA_HOME"
+description: "java를 입력하면 Windows가 실행 파일을 찾는 과정을 따라가며, 폴더 목록인 PATH와 JDK 위치 하나를 담는 JAVA_HOME을 구분했다."
 date: 2026-09-28 15:29:00 +0900
 categories: dev-setup
 learningOrder: 65

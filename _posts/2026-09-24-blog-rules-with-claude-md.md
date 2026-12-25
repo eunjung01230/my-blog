@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "CLAUDE.md로 블로그 규칙 만들기"
+description: "요청할 때마다 반복하던 설명을 계속 지킬 규칙과 이번 작업 지시로 나누고, 규칙만 프로젝트 안의 문서에 남겼다."
 date: 2026-09-24 20:17:00 +0900
 categories: my-blog
 seriesOrder: 5

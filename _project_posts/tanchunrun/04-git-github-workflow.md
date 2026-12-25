@@ -1,5 +1,6 @@
 ---
 title: "Git / GitHub 협업 과정"
+description: "commit, push, PR, merge가 각각 어디에서 일어나는지 구분하고 나서야, 내 코드가 지금 어느 단계에 있는지 보이기 시작했다."
 date: 2026-09-21 14:34:00 +0900
 project: tanchunrun
 learningOrder: 50

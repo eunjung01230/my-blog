@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "MY-BLOG 첫 한 달 회고"
+description: "공부를 기록하려던 블로그에서 글보다 기능에 시간을 더 쓰고 있었다. 흔들린 기준을 돌아보고 우선순위를 다시 정했다."
 date: 2026-09-24 21:47:00 +0900
 categories: my-blog
 seriesOrder: 41

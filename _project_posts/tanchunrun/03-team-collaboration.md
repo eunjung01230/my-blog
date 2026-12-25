@@ -1,5 +1,6 @@
 ---
 title: "4인 팀 협업 과정"
+description: "기능을 사람 수대로 나눠도 작업은 서로 이어져 있었다. 끝났다는 말의 기준과 다음 사람에게 넘기는 방법을 고민한 기록이다."
 date: 2026-09-21 14:32:00 +0900
 project: tanchunrun
 learningOrder: 40

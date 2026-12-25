@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "내 PC에서는 되는데 왜 팀원은 안 될까? — 팀 개발환경 맞추기"
+description: "다섯 명이 저장소 세 개를 함께 쓰도록 버전, 줄바꿈, 환경변수를 맞추고, 팀원 파일을 지울 수 있던 복사 스크립트를 다시 만들었다."
 date: 2026-11-29 21:00:00 +0900
 categories: dev-setup
 learningOrder: 100

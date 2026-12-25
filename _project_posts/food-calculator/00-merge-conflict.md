@@ -1,5 +1,6 @@
 ---
 title: "충돌을 풀었는데 왜 실행이 안 될까? — 네 명이 한 파일을 고친 날"
+description: "팀장으로 네 사람의 PR을 합친 뒤 중복된 변수와 빠진 break를 정리했다. 충돌 표시가 사라져도 직접 실행해 봐야 했다."
 date: 2026-09-30 21:00:00 +0900
 project: food-calculator
 learningOrder: 10

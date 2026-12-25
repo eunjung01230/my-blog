@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "예쁜 화면보다 사용하기 쉬운 화면 — 보기 좋은 UI가 항상 좋은 UI는 아니었다"
+description: "설명을 계속 덧붙이던 실수를 돌아보고, 사용자가 다음 행동을 고민하지 않도록 정보와 문구를 고르는 기준을 세웠다."
 date: 2026-09-25 10:25:00 +0900
 categories: design
 learningOrder: 120

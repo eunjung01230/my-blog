@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "새로고침했더니 회원가입이 또 된다면? — forward와 redirect, 그리고 사라지는 값"
+description: "저장 요청의 결과를 바로 화면으로 돌려주면 새로고침 때 다시 실행된다. redirect로 막고, 사라지는 메시지는 flash로 넘겼다."
 date: 2026-10-29 19:30:00 +0900
 categories: backend
 learningOrder: 240

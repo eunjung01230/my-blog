@@ -1,5 +1,6 @@
 ---
 title: "놀이방 — 취미 LMS 소개와 내가 맡은 일"
+description: "4인 팀이 나흘 동안 만든 취미 LMS다. 수강, 과제, 영상 기능과 성능, 검증을 맡아 PR 31개를 올렸고 29개가 머지됐다."
 date: 2026-11-12 21:00:00 +0900
 project: nolibang
 learningOrder: 10

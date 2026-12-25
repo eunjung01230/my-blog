@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "서버는 빠른데 왜 결제만 느릴까? — Actuator, 메트릭, k6로 근거 모으기"
+description: "k6로 동시 사용자를 40명까지 늘려 보니 결제 목표를 지킨 것은 5명까지였다. 원인은 느린 코드가 아니라 스레드 4개의 좁은 통로였다."
 date: 2026-12-23 21:30:00 +0900
 categories: backend
 learningOrder: 310

@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "블로그 디자인 개편"
+description: "더 화려하게 꾸미기보다 글을 읽고 찾기 편한 화면을 목표로 잡고, 불편한 곳을 하나씩 고쳐 가기로 했다."
 date: 2026-09-24 20:39:00 +0900
 categories: my-blog
 seriesOrder: 16

@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "긴 개발 글에 TOC를 추가한 이유"
+description: "과정까지 남기느라 길어진 글을 무조건 줄이는 대신, 필요한 부분을 바로 찾도록 소제목을 따라가는 자동 목차를 넣었다."
 date: 2026-09-24 20:36:00 +0900
 categories: my-blog
 seriesOrder: 14

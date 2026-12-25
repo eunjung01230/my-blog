@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "방문자 코멘트 기능 고민하기"
+description: "작은 방명록에도 저장소와 인증이 필요했다. DB를 직접 만드는 대신 Giscus를 연결하고, 사용자 구분은 뒤로 미뤘다."
 date: 2026-09-24 21:07:00 +0900
 categories: my-blog
 seriesOrder: 27

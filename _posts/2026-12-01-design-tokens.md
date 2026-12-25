@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "색 하나 바꾸는데 왜 파일을 여러 개 고칠까? — 디자인 토큰을 한곳에 모으고 지키기"
+description: "색 이름을 맡은 일에 맞춰 짓고, CSS를 검사하는 테스트를 더해 직접 쓴 색을 8곳에서 0곳으로 줄였다."
 date: 2026-12-01 22:00:00 +0900
 categories: design
 learningOrder: 215

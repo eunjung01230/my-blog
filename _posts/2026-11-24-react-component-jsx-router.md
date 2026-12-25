@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "화면을 왜 조각낼까? — React 컴포넌트와 라우팅"
+description: "다시 쓰거나 따로 바뀌는 조각을 컴포넌트로 나누고, 메뉴는 그대로 둔 채 주소에 따라 가운데 화면만 바꾸는 구조를 정리했다."
 date: 2026-11-24 20:00:00 +0900
 categories: frontend
 learningOrder: 50

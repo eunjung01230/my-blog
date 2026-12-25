@@ -1,5 +1,6 @@
 ---
 title: "마이그레이션이 실패하면 서버는 왜 안 켜질까? — V11 실패와 복구 순서"
+description: "겹친 번호 때문에 멈춘 V11을 임시 MySQL에서 재현했다. 데이터를 먼저 고치고 repair로 실패 기록을 지워야 다시 적용됐다."
 date: 2026-12-08 20:20:00 +0900
 project: chagok
 learningOrder: 72

@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "이벤트를 지웠는데 왜 계속 실행될까? — DOM과 이벤트"
+description: "똑같이 적은 화살표 함수도 매번 새로 만들어져 removeEventListener로 지워지지 않는다. 함수에 따라 달라지는 this도 함께 정리했다."
 date: 2026-11-18 21:00:00 +0900
 categories: frontend
 learningOrder: 30

@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "질문을 저장해 둘 수 있을까? — 서브쿼리와 뷰"
+description: "뷰가 저장하는 것은 결과가 아니라 쿼리다. EXPLAIN으로 확인해 뷰를 쓰면 빨라진다는 필기를 고쳐 이해했다."
 date: 2026-10-13 20:00:00 +0900
 categories: database
 learningOrder: 45
