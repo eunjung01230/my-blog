@@ -35,7 +35,7 @@ tags:
 flowchart LR
     A["10:24<br/>한 작품으로<br/>전체 흐름"] --> B["11:00<br/>게시판 4종<br/>작품 10개"]
     B --> C["12:09<br/>디자인<br/>카테고리"]
-    C --> D["14:36<br/>댓글·신고<br/>AI 검토"]
+    C --> D["14:36<br/>댓글·신고<br/>AI 검토 코드"]
     D --> E["15:19<br/>검색<br/>작품 등록"]
     E --> F["17:05<br/>빈틈 보완"]
 ```
@@ -60,7 +60,7 @@ flowchart LR
 | 기획 | 공개 규칙과 하루 범위 결정, 규칙 문서 작성 | 이 글의 Q1, Q3 |
 | 화면 | 디자인 기준, 게시판마다 다른 목록 형식, 카테고리 탐색 | [디자인 커밋](https://github.com/eunjung01230/NoSpo/commit/cd465f0) |
 | 서버 | 진도에 따른 공개 판정, 글·댓글 권한 확인 | [공개 규칙 글]({{ site.baseurl }}{% link _project_posts/nospo/01-progress-rule.md %}) |
-| 운영 장치 | 신고, 경고 누적, 관리자 화면, AI 사전 검토 | [AI 검토 글]({{ site.baseurl }}{% link _project_posts/nospo/02-ai-screening.md %}) |
+| 운영 장치 | 신고, 경고 누적, 관리자 화면, AI 사전 검토 코드(실제 응답 미확인) | [AI 검토 글]({{ site.baseurl }}{% link _project_posts/nospo/02-ai-screening.md %}) |
 | 외부 API | TMDB와 Open Library에서 포스터·연도·제작자 찾기 | [외부 API 글]({{ site.baseurl }}{% link _project_posts/nospo/03-artwork-api.md %}) |
 | DB·배포 | Neon PostgreSQL 테이블 설계, Vercel 배포 | [첫 구현 커밋](https://github.com/eunjung01230/NoSpo/commit/8753054) |
 
@@ -84,7 +84,7 @@ flowchart LR
 | 기능을 많이 넣어야 완성도가 높다 | 한 흐름이 끝까지 되는 것이 먼저다 |
 | 글만 가리면 스포일러를 막을 수 있다 | 댓글과 게시판 규칙으로도 새어 나간다 |
 
-아직 시연용 프로토타입이다. 실제 로그인이 없고, 여러 사람이 함께 쓰는 상황도 아직 확인하지 못했다.
+아직 시연용 프로토타입이다. 실제 로그인이 없고, 여러 사람이 함께 쓰는 상황도 아직 확인하지 못했다. AI 사전 검토는 코드만 붙였고 실제 응답은 확인하지 못했다.
 
 ## 기술 스택
 
@@ -92,7 +92,7 @@ flowchart LR
 |---|---|
 | 프레임워크 | Next.js (App Router), TypeScript |
 | 데이터베이스 | Neon PostgreSQL |
-| 외부 API | Claude API, TMDB, Open Library |
+| 외부 API | TMDB, Open Library (Claude API는 코드만 붙이고 실제 응답은 미확인) |
 | 배포 | Vercel |
 
 ## 이 시리즈에서 다루는 것
