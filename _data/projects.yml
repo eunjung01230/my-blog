@@ -20,6 +20,14 @@
   title: BootHub
   label: 부트허브
   repo: https://github.com/eunjung01230/BootHub
+- slug: nospo
+  title: NoSpo
+  label: 노스포
+  repo: https://github.com/eunjung01230/NoSpo
+- slug: cuppick
+  title: CupPick
+  label: 컵픽
+  repo: https://github.com/eunjung01230/CupPick
 - slug: studyroom
   title: StudyRoom
   label: 스터디룸
