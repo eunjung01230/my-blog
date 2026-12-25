@@ -109,4 +109,4 @@ public CompletableFuture<Boolean> approve(Long paymentId, int amount) { ... }
 | 응답이 없으면? | 실패가 아니라 "모름"으로 남긴다 |
 | 재시도의 조건은? | 멱등 키, 횟수, 간격 |
 
-"느린 곳이 어디인지"를 감이 아니라 숫자로 찾는 방법은 며칠 뒤 수업에서 이어졌다. → [5명까지는 괜찮았다]({{ site.baseurl }}{% post_url 2026-12-23-actuator-metrics-k6-slo %})
+"느린 곳이 어디인지"를 감이 아니라 숫자로 찾는 방법은 며칠 뒤 수업에서 이어진다. → [5명까지는 괜찮았다]({{ site.baseurl }}{% post_url 2026-12-23-actuator-metrics-k6-slo %})

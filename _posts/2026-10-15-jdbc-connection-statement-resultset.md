@@ -80,4 +80,4 @@ while (rset.next()) {
 
 ## 정리
 
-연결하고, 묻고, 받고, 옮겨 담고, 닫는다. 이 다섯 단계가 조회의 기본이다. 하지만 이름을 `'" + menuName + "'`로 이어 붙이는 부분이 계속 불편했다. 불편한 데서 그치지 않고 위험하기까지 하다는 것은 [PreparedStatement 글]({{ site.baseurl }}{% post_url 2026-10-19-jdbc-preparedstatement-service-transaction %})에서 확인했다.
+연결하고, 묻고, 받고, 옮겨 담고, 닫는다. 이 다섯 단계가 조회의 기본이다. 하지만 이름을 `'" + menuName + "'`로 이어 붙이는 부분이 계속 불편했다. 불편한 데서 그치지 않고 위험하기까지 하다는 것은 [PreparedStatement 글]({{ site.baseurl }}{% post_url 2026-10-19-jdbc-preparedstatement-service-transaction %})에서 확인한다.

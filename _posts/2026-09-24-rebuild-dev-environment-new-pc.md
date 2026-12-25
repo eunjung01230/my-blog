@@ -333,7 +333,7 @@ netstat -ano | findstr :8080
 
 처음 개발환경을 만들 때는 "Next 버튼은 뭘 눌러야 하지?", "PATH가 뭔데?", "JAVA_HOME은 왜 만드는 거지?" 하나하나가 어렵다. VS Code, Git, Node.js, JDK, Tomcat도 모두 별개의 프로그램처럼 보였다. 하지만 지금은 VS Code와 IntelliJ로 작성하고, Node.js와 JDK로 실행하고, Git으로 기록해 GitHub에 올리고, Tomcat에서 Java 웹을 실행하는 흐름으로 연결해서 볼 수 있다. 다시 구축할 수 있다는 것은 설치 방법을 외웠다는 의미보다 **내 코드가 어떤 환경 위에서 실행되는지 이해하기 시작했다는 뜻**이기도 하다.
 
-이 글을 마지막으로 00편 전체 가이드부터 Git & GitHub, SourceTree, VS Code, Node.js와 npm, JDK 21, JDK·JRE·JVM 이해, IntelliJ IDEA, Tomcat까지 이어진 기본 Dev Setup 시리즈를 마친다. 어떤 버튼을 눌렀는지 외우는 것보다 왜 이 프로그램을 설치하고 다른 프로그램과 어떻게 연결되는지를 이해하는 것이 가장 중요하다고 생각한다.
+이 글은 00편 전체 가이드부터 Git & GitHub, SourceTree, VS Code, Node.js와 npm, JDK 21, JDK·JRE·JVM 이해, IntelliJ IDEA, Tomcat까지 이어지는 기본 Dev Setup 시리즈의 마지막 편이다. 어떤 버튼을 눌렀는지 외우는 것보다 왜 이 프로그램을 설치하고 다른 프로그램과 어떻게 연결되는지를 이해하는 것이 가장 중요하다고 생각한다.
 
 앞으로 Docker나 Spring Boot 같은 도구가 추가되더라도 이것은 무엇인지, 왜 필요한지, 다른 도구와 어떻게 연결되는지, 어떤 명령어로 확인하는지를 같은 방식으로 물어보면 된다. 그리고 언젠가 다시 새로운 PC를 쓰게 되면 이 글을 열고 위에서부터 하나씩 체크하면 된다.
 

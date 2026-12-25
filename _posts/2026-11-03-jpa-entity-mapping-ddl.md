@@ -112,4 +112,4 @@ new MemberRegistDTO(foundMember.getMemberId(), foundMember.getMemberPwd(), ...)
 - enum은 이름으로 저장한다.
 - 변환 코드는 컴파일이 돼도 **결과를 눈으로 확인**해야 한다.
 
-다음 이틀 동안에는 이 구조로 [메뉴 관리 미니 프로젝트]({{ site.baseurl }}{% post_url 2026-11-05-jpa-mini-project-entity-policy-service %})를 만들었다.
+다음 이틀 동안에는 이 구조로 [메뉴 관리 미니 프로젝트]({{ site.baseurl }}{% post_url 2026-11-05-jpa-mini-project-entity-policy-service %})를 만든다.

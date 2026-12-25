@@ -2,7 +2,7 @@
 layout: post
 title: "\"이거 해줘\"는 왜 잘 안 통할까? — 좋은 프롬프트 작성법과 Claude 데스크탑 사용기"
 description: "프롬프트를 맥락, 역할, 제약, 예시로 나눠 쓰고, 웹에서 썼던 글을 데스크탑 앱의 Claude로 다시 작성해 비교했다."
-date: 2026-08-31
+date: 2026-08-31 14:50:35 +0900
 categories: ai-tools
 learningOrder: 3
 tags:

@@ -2,10 +2,14 @@
 layout: post
 title: "Git 기초부터 브랜치까지, 버전 관리의 큰 그림 잡기"
 description: "따로 외우던 add, commit, push를 작업 폴더에서 GitHub까지 이어지는 하나의 흐름으로 묶고, 브랜치를 나누는 이유를 정리했다."
-date: 2026-08-31
+date: 2026-08-31 14:46:42 +0900
 categories: git
 learningOrder: 10
 mermaid: true
+tags:
+  - git
+  - github
+  - branch
 ---
 
 지금까지 `git add`, `git commit`, `git push` 같은 명령어는 하나씩 따로 배웠지만, 이게 전체적으로 어떤 그림 안에서 움직이는 건지 정리한 적은 없었다. 특히 브랜치(branch)는 명령어는 써봤어도 "왜 나누는지", "언제 합치는지"에 대한 개념이 명확하지 않았다.
