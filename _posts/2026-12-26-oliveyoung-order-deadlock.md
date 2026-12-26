@@ -6,6 +6,7 @@ date: 2026-12-26 10:42:00 +0900
 categories: case-studies
 kind: 기업 사례 분석
 learningOrder: 20
+mermaid: true
 tags: [oliveyoung, transaction, deadlock, inventory]
 ---
 
@@ -24,6 +25,12 @@ tags: [oliveyoung, transaction, deadlock, inventory]
 | 3 | 린스가 있어야 작업을 끝낸다 | 샴푸가 있어야 작업을 끝낸다 |
 
 한쪽이 작업을 끝낼 수 있다면 다른 쪽은 기다렸다가 진행하면 된다. 여기서는 양쪽 모두 작업을 끝내기 위해 상대가 먼저 잠금을 풀어야 한다. 이 고리가 교착 상태다.
+
+```mermaid
+flowchart LR
+    A["주문 1<br/>샴푸를 잠금"] -->|린스를 기다림| B["주문 2<br/>린스를 잠금"]
+    B -->|샴푸를 기다림| A
+```
 
 ## Q3. 주문 전체를 묶는 방법과 상품별로 나누는 방법은 무엇이 다를까?
 

@@ -6,6 +6,7 @@ date: 2026-12-26 10:49:00 +0900
 categories: case-studies
 kind: 기업 사례 분석
 learningOrder: 90
+mermaid: true
 tags: [kakao, monitoring, alert, observability]
 ---
 
@@ -33,6 +34,14 @@ tags: [kakao, monitoring, alert, observability]
 ## 알리지 않은 문제는 버릴까?
 
 버리지 않는다. 발생과 해소 이력은 모두 Elasticsearch에 남긴다. 나중에 어느 클러스터에서 무엇이 자주 생기는지 보고 기준값을 고친다.
+
+```mermaid
+flowchart LR
+    A["문제 검출"] --> B["Elasticsearch에<br/>이력 저장"]
+    A --> C{"일정 시간<br/>이어지는가?"}
+    C -->|예| D["채팅방에 알림"]
+    C -->|아니요| E["알리지 않음"]
+```
 
 알림과 기록은 읽는 때가 다르다.
 

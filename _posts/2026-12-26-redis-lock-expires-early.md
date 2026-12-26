@@ -22,6 +22,19 @@ tags: [redis, distributed-lock, concurrency, fencing-token]
 
 A의 락이 만료돼 B가 새로 잡았는데, 뒤늦게 끝난 A가 `DEL`을 보내면 **B의 락**이 지워진다.
 
+```mermaid
+sequenceDiagram
+    participant A as 작업 A
+    participant R as Redis
+    participant B as 작업 B
+    A->>R: 락 획득
+    Note over R: A의 유효시간 끝
+    B->>R: 락 획득
+    A->>R: DEL
+    Note over R: B의 락이 지워짐
+    Note over B: 아직 작업 중
+```
+
 그래서 락을 잡을 때 무작위 값을 함께 넣고, 풀 때 그 값이 내 것인지 확인한다. 공식 문서가 권하는 방법이다. 확인과 삭제 사이에 끼어들 수 없도록 스크립트 하나로 묶는다.
 
 이것으로 남의 락을 지우는 일은 막는다. 하지만 A와 B가 **동시에 일하고 있었다는 사실**은 그대로다.

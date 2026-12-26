@@ -6,6 +6,7 @@ date: 2026-12-26 11:03:00 +0900
 categories: case-studies
 kind: 비교 분석
 learningOrder: 32
+mermaid: true
 tags: [woowahan, hyperconnect, distributed-lock, mysql, redis]
 ---
 
@@ -28,6 +29,19 @@ tags: [woowahan, hyperconnect, distributed-lock, mysql, redis]
 두 글 모두 처음 만든 코드가 그대로 쓰이지 않았다. 막힌 지점은 도구의 성격을 그대로 보여 준다.
 
 **MySQL은 연결에서 막혔다.** `GET_LOCK`으로 얻은 락은 그 DB 연결에 묶인다. 커밋해도 풀리지 않는다. 그런데 `JdbcTemplate`은 쿼리가 끝나면 연결을 풀에 돌려준다. 풀 때 다른 연결을 받으면 락을 풀지 못한다. 결국 연결을 직접 쥐고 있는 코드로 바꿨고, 락에 쓰는 연결 풀과 업무에 쓰는 연결 풀도 나눴다.
+
+```mermaid
+sequenceDiagram
+    participant A as 애플리케이션
+    participant P as 연결 풀
+    participant DB as MySQL
+    A->>P: 연결 1을 받음
+    A->>DB: 연결 1로 GET_LOCK
+    A->>P: 쿼리가 끝나 연결 1을 돌려줌
+    A->>P: 풀 때 연결 2를 받음
+    A->>DB: 연결 2로 락 풀기 시도
+    Note over DB: 락은 연결 1에 묶여 있어<br/>풀리지 않음
+```
 
 **Redis는 기다리는 방법에서 막혔다.** 락을 얻을 때까지 50ms마다 다시 물어보면, 300ms짜리 작업에 요청 100개가 몰릴 때 나머지 99개가 594번을 묻는다. 간격을 늘리면 이번에는 금방 끝나는 작업을 쓸데없이 오래 기다린다. 글은 Redisson이 이 문제를 어떻게 피하는지 소개한다. 락이 풀리면 **알림**을 보내 그때 다시 시도하게 한다.
 
