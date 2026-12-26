@@ -27,6 +27,11 @@ layout: default
     <span class="post-category">{{ post_slug }}</span>
     {%- endif -%}
 
+    {%- comment -%} 글의 성격 (선택 front matter kind). 예: 꼬리 질문 {%- endcomment -%}
+    {%- if page.kind %}
+    <span class="post-kind">{{ page.kind }}</span>
+    {%- endif %}
+
     <h1 class="post-title">{{ page.title }}</h1>
 
     {%- comment -%} 한 줄 요약. front matter 에 description 이 있는 글만 보인다. (/edit/ 의 "요약" 칸) {%- endcomment -%}

@@ -3,6 +3,7 @@ layout: post
 title: "네이버페이 × NAVER D2 - 같은 결제 안에서 잔액과 가격을 같은 시점으로 봐야 할까?"
 date: 2026-12-26 10:44:00 +0900
 categories: case-studies
+kind: 설계 및 의사결정
 learningOrder: 40
 tags: [naverpay, transaction, isolation-level, mysql]
 ---

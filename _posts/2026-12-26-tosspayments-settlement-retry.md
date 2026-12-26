@@ -3,6 +3,7 @@ layout: post
 title: "토스페이먼츠 - 정산이 중간에 멈추면 어디서 다시 시작해야 할까?"
 date: 2026-12-26 10:46:00 +0900
 categories: case-studies
+kind: 설계 및 의사결정
 learningOrder: 60
 tags: [tosspayments, settlement, batch, retry]
 ---

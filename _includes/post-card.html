@@ -74,6 +74,10 @@
     {%- elsif card_slug -%}
     <span class="post-card-category">{{ card_slug }}</span>
     {%- endif -%}
+    {%- comment -%} 글의 성격 (선택 front matter kind). Case Studies 글이 쓴다. 예: 꼬리 질문 {%- endcomment -%}
+    {%- if card_post.kind %}
+    <span class="post-kind">{{ card_post.kind }}</span>
+    {%- endif %}
     <time class="post-card-date" datetime="{{ card_post.date | date_to_xmlschema }}">
       {{ card_post.date | date: "%Y.%m.%d" }}
     </time>

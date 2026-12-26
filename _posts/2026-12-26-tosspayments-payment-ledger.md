@@ -3,6 +3,7 @@ layout: post
 title: "토스페이먼츠 - 결제를 취소하면 원래 승인 내역을 고쳐도 될까?"
 date: 2026-12-26 10:45:00 +0900
 categories: case-studies
+kind: 설계 및 의사결정
 learningOrder: 50
 tags: [tosspayments, payment, ledger]
 ---

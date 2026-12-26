@@ -3,6 +3,7 @@ layout: post
 title: "포트원 - 고객이 가상계좌에 입금했는데 쇼핑몰이 응답하지 않으면?"
 date: 2026-12-26 10:47:00 +0900
 categories: case-studies
+kind: 설계 및 의사결정
 learningOrder: 70
 tags: [portone, webhook, retry]
 ---

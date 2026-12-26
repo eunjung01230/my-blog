@@ -25,10 +25,12 @@ layout: default
 
   <div class="page-meta-row">
     <p class="page-meta">{{ category_posts | size }} posts</p>
-    {% include post-sort.html count=category_posts.size %}
+    {%- comment -%} Case Studies 는 learningOrder 로 순서를 적으므로 학습순도 그 값을 쓴다 {%- endcomment %}
+    {% if cat_slug == "case-studies" %}{% include post-sort.html count=category_posts.size options="latest,oldest,learning" %}{% else %}{% include post-sort.html count=category_posts.size %}{% endif %}
   </div>
 
   {% if cat_slug == "project" %}{% include project-filter.html %}{% endif %}
+  {% if cat_slug == "case-studies" %}{% include topic-filter.html entries=category_posts topics=site.data.case_topics %}{% endif %}
 
 </section>
 

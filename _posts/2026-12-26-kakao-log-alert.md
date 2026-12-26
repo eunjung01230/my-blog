@@ -3,6 +3,7 @@ layout: post
 title: "카카오 - 느려진 요청 한 건 때문에 새벽에 담당자를 깨워야 할까?"
 date: 2026-12-26 10:49:00 +0900
 categories: case-studies
+kind: 설계 및 의사결정
 learningOrder: 90
 tags: [kakao, monitoring, alert, observability]
 ---
