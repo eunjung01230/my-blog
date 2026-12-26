@@ -149,7 +149,18 @@ java -version
 javac -version
 ```
 
-헷갈렸던 `JAVA_HOME`의 답도 여기서 나온다. 값은 `bin`이 빠진 JDK Root 경로여야 한다. 마지막으로 `C:\dev\java-test`에 `Hello.java`를 만들어 실행한다.
+헷갈렸던 `JAVA_HOME`의 답도 여기서 나온다. 값은 `bin`이 빠진 JDK Root 경로여야 한다.
+
+```text
+C:\Program Files\Eclipse Adoptium
+└─ jdk-21...      ← JAVA_HOME은 여기까지
+   ├─ bin         ← java.exe, javac.exe
+   ├─ conf
+   ├─ include
+   └─ lib
+```
+
+마지막으로 `C:\dev\java-test`에 `Hello.java`를 만들어 실행한다.
 
 ```java
 public class Hello {
@@ -204,6 +215,19 @@ echo %CATALINA_HOME%
 ## Q7. 도구를 다 설치했으니 프로젝트도 바로 돌아갈까?
 
 아직 아니다. 개발환경에는 **PC 전체 환경**과 **프로젝트별 환경**이 있다고 생각하면 이해하기 쉽다. 지금까지 설치한 Git, VS Code, Node.js, JDK는 앞쪽이고, 프로젝트가 요구하는 Node·JDK 버전, npm Package, Database URL, OAuth Secret은 뒤쪽이다. PC에 프로그램만 설치하면 끝이 아닌 이유다.
+
+```mermaid
+flowchart TD
+    subgraph PC["PC 전체 환경"]
+        A["Git · VS Code<br/>Node.js · JDK"]
+    end
+    subgraph PJ["프로젝트별 환경"]
+        B["Node·JDK 버전<br/>npm Package"]
+        C["Database URL<br/>OAuth Secret"]
+    end
+    PC --> PJ
+    PJ --> R[프로젝트 실행]
+```
 
 계속 개발할 프로젝트는 `Download ZIP`보다 Clone으로 가져온다. 그래야 파일과 함께 Commit 기록과 Remote 연결도 따라온다. GitHub에서 HTTPS 주소를 복사해 Git Bash에서 실행한다.
 
@@ -284,6 +308,25 @@ where javac
 
 `where java` 결과에 JDK 21 말고 `C:\어딘가\old-java\java.exe` 같은 경로가 함께 나올 수도 있다. 이때는 PATH에서 어떤 것이 먼저 선택되는지 본다. Node도 과거 설치본이나 Version Manager가 섞여 여러 개가 나올 수 있다. 무조건 삭제하지 말고 지금 무엇이 실행되는지, 왜 여러 개가 있는지를 먼저 확인한다.
 
+아래는 2026년 12월 26일에 내 PC에서 실행한 결과에서 필요한 줄만 옮긴 것이다. `java`와 `javac`가 같은 JDK 21의 `bin`에서 나온다.
+
+```text
+> node -v
+v24.20.0
+
+> javac -version
+javac 21.0.12.1
+
+> echo %JAVA_HOME%
+C:\Program Files\Eclipse Adoptium\jdk-21.0.12.101-hotspot
+
+> where java
+C:\Program Files\Eclipse Adoptium\jdk-21.0.12.101-hotspot\bin\java.exe
+
+> where javac
+C:\Program Files\Eclipse Adoptium\jdk-21.0.12.101-hotspot\bin\javac.exe
+```
+
 | 증상 | 확인할 것 |
 |---|---|
 | GitHub에는 있는데 내 PC에 없다 | 정상이다. Remote만 있고 Local Repository가 없으니 Clone한다 |
@@ -332,6 +375,14 @@ netstat -ano | findstr :8080
 - **Secret과 환경변수** — Clone했다고 100% 복구되지 않으므로 따로 챙긴다.
 
 처음 개발환경을 만들 때는 "Next 버튼은 뭘 눌러야 하지?", "PATH가 뭔데?", "JAVA_HOME은 왜 만드는 거지?" 하나하나가 어렵다. VS Code, Git, Node.js, JDK, Tomcat도 모두 별개의 프로그램처럼 보였다. 하지만 지금은 VS Code와 IntelliJ로 작성하고, Node.js와 JDK로 실행하고, Git으로 기록해 GitHub에 올리고, Tomcat에서 Java 웹을 실행하는 흐름으로 연결해서 볼 수 있다. 다시 구축할 수 있다는 것은 설치 방법을 외웠다는 의미보다 **내 코드가 어떤 환경 위에서 실행되는지 이해하기 시작했다는 뜻**이기도 하다.
+
+```mermaid
+flowchart LR
+    W["작성<br/>VS Code · IntelliJ"] --> R["실행<br/>Node.js · JDK"]
+    W --> G["기록<br/>Git"]
+    G --> H["업로드<br/>GitHub"]
+    R --> T["Java 웹 실행<br/>Tomcat"]
+```
 
 이 글은 00편 전체 가이드부터 Git & GitHub, SourceTree, VS Code, Node.js와 npm, JDK 21, JDK·JRE·JVM 이해, IntelliJ IDEA, Tomcat까지 이어지는 기본 Dev Setup 시리즈의 마지막 편이다. 어떤 버튼을 눌렀는지 외우는 것보다 왜 이 프로그램을 설치하고 다른 프로그램과 어떻게 연결되는지를 이해하는 것이 가장 중요하다고 생각한다.
 
