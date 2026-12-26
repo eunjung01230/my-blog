@@ -80,6 +80,21 @@ UNIQUE (room_id, reservation_date, slot_id)
 
 코드에서 먼저 조회해 확인하더라도, 두 사람이 동시에 확인하면 둘 다 "비어 있다"는 답을 받을 수 있다. 이 제약이 있으면 그때도 DB가 한 건만 저장한다.
 
+```mermaid
+sequenceDiagram
+    participant A as 이용자 A
+    participant DB as DB
+    participant B as 이용자 B
+    A->>DB: 비어 있는가?
+    B->>DB: 비어 있는가?
+    DB-->>A: 비어 있음
+    DB-->>B: 비어 있음
+    A->>DB: 예약 저장
+    DB-->>A: 저장
+    B->>DB: 같은 방·날짜·시간대로 저장
+    DB-->>B: UNIQUE 제약으로 거절
+```
+
 ## Q5. 네 명 중 나는 무엇을 맡았을까?
 
 기능은 회원, 방, 예약, 타임슬롯으로 나눴고 나는 타임슬롯을 맡았다. 그 전에 네 명이 같은 구조 위에서 시작할 수 있도록 **공통 부분을 먼저 만들었다.**
