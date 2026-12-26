@@ -389,6 +389,13 @@ h1, h2, h3, h4 {
   font-size: 15px;
   font-weight: 650;
   line-height: 1.4;
+  white-space: nowrap;
+}
+
+.profile-name-sub {
+  margin-left: 2px;
+  font-size: 14px;
+  font-weight: 500;
 }
 
 .profile-username {
@@ -2464,6 +2471,7 @@ a.post-pager-item:focus-visible {
 .post-author a {
   color: var(--text);
   font-weight: 600;
+  white-space: nowrap;
 }
 
 .post-author a:hover {

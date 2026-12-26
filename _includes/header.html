@@ -62,7 +62,9 @@
             {%- endif -%}
 
             <div class="profile-id">
-              <p class="profile-name" id="profile-name">{{ profile.name }}</p>
+              {%- assign name_main = profile.name | split: " " | first -%}
+              {%- assign name_sub = profile.name | remove_first: name_main | strip %}
+              <p class="profile-name" id="profile-name">{{ name_main }}{% if name_sub != "" %} <span class="profile-name-sub">{{ name_sub }}</span>{% endif %}</p>
               {%- if profile.github_username and profile.github_url -%}
               <a class="profile-username" href="{{ profile.github_url }}" target="_blank" rel="noopener">@{{ profile.github_username }}</a>
               {%- endif -%}

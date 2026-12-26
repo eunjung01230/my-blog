@@ -161,7 +161,7 @@ Activity Bar의 블록 모양 아이콘이나 `Ctrl + Shift + X`로 열고 이�
 
 - **[Korean Language Pack for Visual Studio Code](https://marketplace.visualstudio.com/items?itemName=MS-CEINTL.vscode-language-pack-ko)**: Microsoft의 한국어 언어 팩이다. 설치 후 표시 언어를 바꾼다. 한국어 UI가 이해하기 편할 수 있지만, 검색 결과나 공식 문서는 영어 메뉴 이름을 쓰는 경우가 많다. 개인적으로는 탐색기(Explorer), 확장(Extensions), 소스 제어(Source Control)처럼 영어 이름도 함께 알아두는 것이 좋다고 생각한다.
 - **[Live Server](https://marketplace.visualstudio.com/items?itemName=ritwickdey.LiveServer)** (Ritwick Dey): 로컬 개발 서버와 자동 새로고침을 제공한다. HTML/CSS를 처음 공부할 때 편리하다.
-- **[Prettier - Code formatter](https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode)** (`esbenp.prettier-vscode`): `const name="Purum";console.log(name);`처럼 한 줄에 붙여 쓴 코드를 설정에 따라 줄을 나누고 띄어쓰기를 맞춰 정리한다. 코드 기능을 만드는 것이 아니라 코드 모양을 일정하게 하는 도구(Formatter)다. 첫 HTML 단계에서는 없어도 충분하고, 팀 프로젝트에서는 프로젝트의 설정을 따르는 경우가 많다.
+- **[Prettier - Code formatter](https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode)** (`esbenp.prettier-vscode`): `const name="Aven";console.log(name);`처럼 한 줄에 붙여 쓴 코드를 설정에 따라 줄을 나누고 띄어쓰기를 맞춰 정리한다. 코드 기능을 만드는 것이 아니라 코드 모양을 일정하게 하는 도구(Formatter)다. 첫 HTML 단계에서는 없어도 충분하고, 팀 프로젝트에서는 프로젝트의 설정을 따르는 경우가 많다.
 
 확장을 설치했다고 모든 설정이 끝나는 것은 아니다. Prettier를 항상 기본 Formatter로 쓰려면 별도 설정이 필요할 수 있다.
 

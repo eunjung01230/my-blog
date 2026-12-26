@@ -1,6 +1,7 @@
 {%- comment -%}
   검색 결과 설명과 링크 미리보기(Open Graph). (_layouts/default.html 의 head)
   - 설명: front matter description → 글 본문 앞부분 → _config.yml description
+  - 작성자: _data/profile.yml 의 name
   - 이미지: front matter image → 프로젝트 대표 화면(_data/projects.yml) → 공통 이미지
 {%- endcomment -%}
 {%- assign meta_title = page.title | default: site.title -%}
@@ -21,6 +22,9 @@
 {%- assign meta_description = meta_description | default: site.description | truncate: 150 | escape_once -%}
 {%- assign meta_image = page.image | default: meta_project.image | default: "/assets/images/og-default.png" %}
   <meta name="description" content="{{ meta_description }}">
+  {%- if site.data.profile.name %}
+  <meta name="author" content="{{ site.data.profile.name | escape_once }}">
+  {%- endif %}
   <link rel="canonical" href="{{ page.url | replace: 'index.html', '' | absolute_url }}">
   <meta property="og:site_name" content="{{ site.brand | default: site.title | escape_once }}">
   <meta property="og:type" content="{% if page.date %}article{% else %}website{% endif %}">
