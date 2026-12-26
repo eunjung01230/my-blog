@@ -1927,6 +1927,20 @@ a.post-pager-item:focus-visible {
   font-variant-numeric: tabular-nums;
 }
 
+/* 상단 고정 배지 (_includes/post-card.html 의 pinned) */
+.post-pin {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 8px;
+  border: 1px solid var(--accent-border);
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
 .post-card-title {
   margin: 0 0 6px;
   font-size: 17px;
