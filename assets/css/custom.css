@@ -2416,6 +2416,13 @@ a.post-pager-item:focus-visible {
   border: 1px solid var(--border);
   text-align: left;
   vertical-align: top;
+  /* body 의 anywhere 는 칸을 좁히려고 단어 중간을 끊는다. 표에서는 가장 긴 단어만큼 칸 폭을 확보한다. */
+  overflow-wrap: break-word;
+}
+
+/* 첫 칸이 아닌 곳의 긴 코드·경로는 끊어서, 표가 지나치게 넓어지지 않게 한다. */
+.post-content td:not(:first-child) code {
+  overflow-wrap: anywhere;
 }
 
 .post-content th {
