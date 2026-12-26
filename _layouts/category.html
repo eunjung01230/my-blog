@@ -10,6 +10,16 @@ layout: default
 {%- assign all_entries = site.posts | concat: site.project_posts | sort: "date" | reverse -%}
 {%- assign cat_slug = page.category -%}
 {%- assign category_posts = all_entries | where_exp: "entry", "entry.categories contains cat_slug" -%}
+{%- comment -%}
+  상단 고정: Case Studies 에서만 front matter 에 pinned: true 가 있는 글을 목록 위에 따로 둔다.
+  정렬·태그 선택·쪽 넘김은 #post-list 안의 카드만 다루므로, 목록 밖에 있는 고정 글은 늘 그대로 보인다.
+{%- endcomment -%}
+{%- assign regular_posts = category_posts -%}
+{%- assign pinned_posts = nil -%}
+{%- if cat_slug == "case-studies" -%}
+  {%- assign pinned_posts = category_posts | where_exp: "entry", "entry.pinned == true" -%}
+  {%- assign regular_posts = category_posts | where_exp: "entry", "entry.pinned != true" -%}
+{%- endif -%}
 {%- assign category_meta = site.data.categories | where: "slug", cat_slug | first -%}
 {%- if category_meta -%}
   {%- assign category_label = category_meta.label -%}
@@ -26,15 +36,23 @@ layout: default
   <div class="page-meta-row">
     <p class="page-meta">{{ category_posts | size }} posts</p>
     {%- comment -%} Case Studies 는 learningOrder 로 순서를 적으므로 학습순도 그 값을 쓴다 {%- endcomment %}
-    {% if cat_slug == "case-studies" %}{% include post-sort.html count=category_posts.size options="latest,oldest,learning" %}{% else %}{% include post-sort.html count=category_posts.size %}{% endif %}
+    {% if cat_slug == "case-studies" %}{% include post-sort.html count=regular_posts.size options="latest,oldest,learning" %}{% else %}{% include post-sort.html count=regular_posts.size %}{% endif %}
   </div>
 
   {% if cat_slug == "project" %}{% include project-filter.html %}{% endif %}
-  {% if cat_slug == "case-studies" %}{% include topic-filter.html entries=category_posts topics=site.data.case_topics %}{% endif %}
+  {% if cat_slug == "case-studies" %}{% include topic-filter.html entries=regular_posts topics=site.data.case_topics %}{% endif %}
 
 </section>
 
 
-{% include post-list.html entries=category_posts empty="아직 이 카테고리에 작성된 글이 없습니다." %}
+{%- if pinned_posts.size > 0 %}
+<section class="pinned-posts" aria-label="고정 게시물">
+  {%- for entry in pinned_posts -%}
+    {% include post-card.html post=entry pinned=true %}
+  {%- endfor -%}
+</section>
+{%- endif %}
+
+{% if regular_posts.size > 0 or category_posts.size == 0 %}{% include post-list.html entries=regular_posts empty="아직 이 카테고리에 작성된 글이 없습니다." %}{% endif %}
 
 </div>
