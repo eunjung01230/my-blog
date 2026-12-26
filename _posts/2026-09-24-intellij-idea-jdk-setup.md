@@ -31,6 +31,11 @@ IntelliJ IDEA는 JetBrains에서 만든 IDE이고 Java와 Kotlin 개발에 특�
 
 오류를 알려주는 시점도 다르다. 터미널에서는 `javac Hello.java`를 실행한 뒤에야 오류 메시지를 볼 수 있지만, IntelliJ는 코드를 작성하는 동안 미리 분석해서 세미콜론을 빼먹은 줄을 빨간색으로 표시한다. 그래서 빨간 글씨가 보인다고 무조건 실행 오류인 것은 아니다. 필요한 `import`를 추천하거나 자동으로 추가해주기도 한다. 다만 자동으로 만들어준 결과를 그냥 넘기기보다 "이 import는 왜 생겼지?" 정도는 확인하면서 공부하는 것이 좋다.
 
+| 하려는 일 | 단순 편집과 터미널 | IntelliJ |
+|---|---|---|
+| 변수 이름 바꾸기 | 같은 글자를 모두 바꾼다 | 코드 구조를 이해하고 관련 참조를 함께 수정한다 |
+| 오류 확인 | `javac`를 실행한 뒤에 본다 | 코드를 작성하는 동안 표시한다 |
+
 ## Q2. 둘 다 코드 쓰는 프로그램인데 왜 VS Code와 IntelliJ를 모두 설치했을까?
 
 VS Code를 이미 설치했으니 가장 궁금할 수 있는 부분이다. 둘은 역할이 상당 부분 겹치지만 성격이 다르다.
@@ -131,6 +136,13 @@ Welcome 화면에는 세 가지 선택지가 있다. `New Project`는 처음부�
 IntelliJ 안에 코드가 저장되는 것이 아니라 `C:\dev\intellij-java-test`라는 실제 Windows 폴더가 만들어진다. IntelliJ를 닫거나 제거하는 것과 이 폴더를 삭제하는 것은 별개의 작업이다. 폴더를 실제로 지우기 전에는 GitHub에 Push됐는지, Local에만 있는 변경사항은 없는지 확인하는 습관을 들이는 것이 좋다.
 
 프로젝트를 만들었다고 GitHub에 Repository가 생기는 것도 아니고, 저장했다고 Push되는 것도 아니다. Git은 별도의 버전 관리 과정이라 Commit과 Push를 따로 해야 한다.
+
+```mermaid
+flowchart TD
+    A["IntelliJ에서<br/>저장"] --> B["내 컴퓨터의<br/>프로젝트 폴더"]
+    B -->|Commit| C["Local Git 기록"]
+    C -->|Push| D["GitHub"]
+```
 
 JetBrains가 말하는 [Project](https://www.jetbrains.com/help/idea/creating-and-managing-projects.html)는 소스 코드, 테스트, 라이브러리, SDK, 설정 등을 함께 관리하는 최상위 단위다. 처음에는 하나의 개발 작업 전체를 담고 있는 큰 폴더라고 이해하면 된다.
 

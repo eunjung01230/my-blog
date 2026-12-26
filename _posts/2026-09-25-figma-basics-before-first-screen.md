@@ -77,6 +77,13 @@ Frame 자체가 많아지면 Canvas도 금방 복잡해진다. 이럴 때 관련
 
 처음에는 Section과 Frame도 둘 다 영역을 만들 수 있어서 비슷해 보였다. 나는 Section은 화면들을 정리하는 묶음, Frame은 실제 화면이나 UI 구조를 만드는 것으로 구분했다.
 
+| 이름 | 역할 |
+|---|---|
+| Rectangle | 배경, 이미지 영역, 장식에 쓰는 하나의 도형 |
+| Group | 여러 요소를 잠깐 하나처럼 묶는 것 |
+| Frame | 내부 요소를 가지는 구조적인 컨테이너 |
+| Section | 관련 있는 화면들을 정리하는 묶음 |
+
 ```text
 AUTH Section
 ├─ Login Frame

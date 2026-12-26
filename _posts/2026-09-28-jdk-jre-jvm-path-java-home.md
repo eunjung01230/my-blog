@@ -59,6 +59,14 @@ Java는 6개월 주기로 새로운 기능 릴리스가 나오고, 그중 일부
 
 JDK를 고를 때는 이름이 여러 개라는 점도 눈에 띈다. Java의 원본 소스는 OpenJDK라는 오픈소스 프로젝트를 기반으로 개발되고, 여러 회사와 프로젝트가 이를 바탕으로 배포판을 만든다. Eclipse Temurin, Oracle JDK, Amazon Corretto, Microsoft Build of OpenJDK가 그 예다. 이름은 달라도 모두 Java 개발에 사용할 수 있고, 이번 수업에서는 Eclipse Temurin을 사용했다.
 
+```mermaid
+flowchart LR
+    A["OpenJDK<br/>(오픈소스 프로젝트)"] --> B["Eclipse Temurin<br/>(수업에서 사용)"]
+    A --> C["Oracle JDK"]
+    A --> D["Amazon Corretto"]
+    A --> E["Microsoft Build<br/>of OpenJDK"]
+```
+
 ## Q4. java라고만 입력했는데 컴퓨터는 어떻게 찾을까?
 
 처음 환경 변수를 배우면서 `PATH`와 `JAVA_HOME`이 가장 헷갈렸다. 둘의 역할부터 나눠서 보기로 했다.

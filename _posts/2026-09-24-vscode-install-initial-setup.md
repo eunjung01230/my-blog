@@ -23,6 +23,14 @@ tags:
 
 VS Code는 Microsoft에서 개발하는 코드 편집기다. 문법에 따라 글자 색을 표시하고, 자동 완성, 파일과 폴더 관리, 코드 검색, 터미널, Git 연동, 디버깅, 확장 프로그램을 지원한다. 메모장이 텍스트 작성 도구라면 VS Code는 개발을 위한 코드 편집 환경이다.
 
+| 필요한 일 | VS Code가 지원하는 것 |
+|---|---|
+| 많아진 파일과 폴더 다루기 | 파일과 폴더 관리, 코드 검색 |
+| 길어진 코드 작성 | 문법 색상, 자동 완성 |
+| 명령어 실행 | 터미널 |
+| 변경 사항 확인 | Git 연동 |
+| 오류 찾기 | 디버깅 |
+
 ## Q2. Visual Studio랑 같은 건가? IntelliJ는 왜 또 설치하지?
 
 이름 때문에 자주 헷갈리지만 Visual Studio와 Visual Studio Code는 서로 다른 프로그램이다. Visual Studio는 보다 무거운 통합 개발 환경이고 C#, .NET 개발에서 많이 사용된다. 그래서 검색할 때도 `VS Code`나 `Visual Studio Code`라고 정확히 검색하는 것이 좋다.
@@ -119,6 +127,12 @@ Explorer에서 파일을 클릭하면 오른쪽 Editor에서 열린다. 웹 개�
 
 아니다. VS Code는 컴퓨터에 설치된 PowerShell, Command Prompt, Git Bash, WSL 같은 **Shell**을 내부에서 실행해준다. Terminal은 명령어를 입력하는 화면이고, Shell은 그 명령어를 해석하는 프로그램이다.
 
+```mermaid
+flowchart TD
+    A["Terminal<br/>명령어를 입력하는 화면"] --> B["Shell<br/>명령어를 해석"]
+    B --- C["PowerShell<br/>Command Prompt<br/>Git Bash<br/>WSL"]
+```
+
 `Terminal → New Terminal` 또는 `View → Terminal`로 열고, 단축키는 `` Ctrl + ` ``(숫자 1 왼쪽의 백틱 키)이다. 터미널 오른쪽의 프로필 선택 메뉴에서 Git Bash를 고를 수도 있다.
 
 그렇다면 기본 터미널을 꼭 Git Bash로 바꿔야 할까? 그럴 필요는 없다. Git이 PATH에 등록되어 있다면 PowerShell에서도 `git status`를 쓸 수 있다. 수업이나 학습 자료에서 주로 사용하는 Shell 하나를 정해서 익숙해지는 것이 좋다.
@@ -152,6 +166,11 @@ VS Code 안에서 Git 명령어가 실행된다고 해서 VS Code가 Git 자체�
 | Tab Size | 2칸이나 4칸. 취향보다 프로젝트의 기존 스타일을 따른다 |
 
 User Settings는 내 VS Code 전체에, Workspace Settings는 특정 프로젝트에만 적용된다. 그래서 글씨 크기는 User Settings에, 특정 팀 프로젝트의 formatter 설정은 Workspace Settings에 두는 식으로 나눌 수 있다. 바꾸다가 이상해졌다면 설정을 다시 검색해 되돌린다. 무엇을 바꿨는지 기억하지 못하면 이것도 어려우니 처음에는 최소한만 변경한다.
+
+| 설정 | 적용 범위 | 예 |
+|---|---|---|
+| User Settings | 내 VS Code 전체 | 글씨 크기 |
+| Workspace Settings | 특정 프로젝트 | 팀 프로젝트의 formatter 설정 |
 
 작업별로 설정과 확장을 나누는 Profile 기능도 있지만, 처음에는 기본 환경 하나로 충분하다. VS Code를 매번 관리자 권한으로 실행할 필요도 없다.
 

@@ -82,6 +82,11 @@ SourceTree를 사용한다고 해서 이 설정이 사라지는 것은 아니다
 
 SourceTree를 처음 사용하면 Atlassian 계정과 GitHub 계정이 함께 등장해서 헷갈릴 수 있다. 둘은 같은 것이 아니다. Atlassian은 SourceTree를 만든 회사이고, 초기 설정이나 Atlassian 서비스에서 그 계정을 쓸 수 있다. GitHub는 Repository를 저장하는 별도 서비스다. 지금 연결하려는 것은 `github.com/eunjung01230` 같은 **GitHub 계정**이다.
 
+| 계정 | 무엇인가 | 쓰는 곳 |
+|---|---|---|
+| Atlassian | SourceTree를 만든 회사의 계정 | 초기 설정이나 Atlassian 서비스 |
+| GitHub | Repository를 저장하는 별도 서비스의 계정 | 지금 연결하려는 것 |
+
 Git과 SourceTree만 연결했다고 GitHub Repository 목록이 자동으로 나타나지는 않는다. [Atlassian 공식 가이드](https://confluence.atlassian.com/get-started-with-sourcetree/connect-your-bitbucket-or-github-account-847359096.html)도 원격 Repository를 추가하려면 GitHub나 Bitbucket 같은 호스팅 계정을 연결하도록 안내하고 있다.
 
 1. 설정 화면에서 `Accounts`를 찾고 `Add`를 누른다.
@@ -209,6 +214,12 @@ GUI 도구의 단점 중 하나는 버튼을 쉽게 누를 수 있다는 점이�
 대부분의 Git 작업을 SourceTree로 할 수 있지만 터미널을 완전히 버릴 필요는 없다. 상태를 빠르게 확인할 때는 명령어를 쓰기도 하고, 오류가 났을 때 터미널에 출력되는 메시지가 중요한 단서가 되기도 한다. 그래서 SourceTree만 쓰기보다 Git Bash를 같이 사용하는 것이 좋다.
 
 SourceTree를 종료해도 기록은 사라지지 않는다. 기록은 Repository의 `.git`에 있고 SourceTree는 보여주는 프로그램이기 때문이다. 프로그램을 제거하는 것과 `C:\projects\git-test` 같은 프로젝트 폴더를 삭제하는 것도 일반적으로 별개의 작업이다. 다만 무언가를 삭제할 때는 항상 실제 경로와 대상을 확인한다.
+
+```mermaid
+flowchart LR
+    A["SourceTree<br/>(보여주는 프로그램)"] -->|읽어서 보여줌| B["Repository의 .git<br/>(기록이 있는 곳)"]
+    C["Git Bash"] -->|같은 기록을 봄| B
+```
 
 ## 정리
 

@@ -33,6 +33,14 @@ Tomcat을 이해하려면 브라우저와 서버의 관계부터 알아야 했�
 
 그런데 왜 뒤에 `:8080`이 붙을까? 내 컴퓨터 안에서도 데이터베이스, 개발 서버, Tomcat이 동시에 실행될 수 있다. 그러면 들어온 요청을 어떤 프로그램에 전달할지 구분해야 하고, 이때 쓰는 것이 Port다. 단순하게 비유하면 IP 주소는 건물 주소, Port는 건물 안의 방 번호다.
 
+```mermaid
+flowchart TD
+    A["브라우저의 요청<br/>localhost:8080"] --> B["내 컴퓨터"]
+    B -->|8080| C["Tomcat"]
+    B -.->|다른 Port| D["데이터베이스"]
+    B -.->|다른 Port| E["개발 서버"]
+```
+
 | 부분 | 뜻 |
 |---|---|
 | `http` | HTTP 통신 |
@@ -107,6 +115,11 @@ sequenceDiagram
 JDK 21은 세 버전의 최소 요구사항을 모두 충족한다. 그래서 Java 버전만 보면 무엇을 골라도 되지만, 패키지 이름이 갈린다. Java EE가 Eclipse Foundation으로 이전되면서 Jakarta EE로 발전했고 `javax.*`가 `jakarta.*`로 바뀌었기 때문이다. [공식 다운로드 페이지](https://tomcat.apache.org/download-11.cgi)도 Tomcat 9 이하에서 쓰던 애플리케이션은 코드 변경이 필요할 수 있다고 안내한다.
 
 강의 자료에 `import javax.servlet.http.HttpServlet;`이 나오면 Tomcat 9 기준일 가능성을, `import jakarta.servlet.http.HttpServlet;`이면 Tomcat 10 이상인지를 확인해야 한다. 그래서 수업이 정하는 버전이 중요하다.
+
+| 강의 자료의 import | 확인할 버전 |
+|---|---|
+| `javax.servlet.http.HttpServlet` | Tomcat 9 기준일 가능성 |
+| `jakarta.servlet.http.HttpServlet` | Tomcat 10 이상인지 확인 |
 
 아직 수업 버전이 지정되지 않았으므로 지금은 독학용으로 **Tomcat 11**을 골랐다. 공식 지원 중인 최신 주요 버전이고, Java 17 이상이 필요하니 JDK 21과 함께 쓸 수 있다. 다만 수업에서도 반드시 11을 쓴다는 의미는 아니다. Tomcat 9를 쓴다고 하면 아래의 다운로드 부분을 그대로 따르지 않고 지정된 버전을 설치해 `javax.servlet` 기준으로 내용을 다시 추가하면 되고, 10.1이라면 JDK 21과의 조합도 가능하니 그 버전으로 실습을 다시 기록하면 된다.
 
