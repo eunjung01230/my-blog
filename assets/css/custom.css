@@ -2412,6 +2412,17 @@ a.post-pager-item:focus-visible {
   border-radius: var(--radius);
 }
 
+/* 글의 성격 (front matter kind) — 목록 카드와 글 상단 */
+.post-kind {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.post-header .post-kind {
+  margin-left: 6px;
+}
+
 /* 본문 안의 접기 블록 (Case Studies 글의 "기업의 선택과 이어지는 질문 보기") */
 .post-content details {
   margin: 28px 0;

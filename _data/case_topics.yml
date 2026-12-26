@@ -1,0 +1,23 @@
+# Case Studies 카테고리의 주제 선택 버튼. 형식은 _data/topics.yml 과 같다. (_layouts/category.html · _includes/topic-filter.html)
+# 새 글의 태그가 아래 어디에도 없으면 "전체"에서만 보인다. 알맞은 주제의 tags 에 추가한다.
+- slug: payment
+  label: 결제·정산
+  tags: [payment, settlement, ledger, webhook, idempotency]
+- slug: concurrency
+  label: 동시성·정합성
+  tags: [concurrency, distributed-lock, deadlock, transaction, isolation-level, consistency]
+- slug: db
+  label: DB
+  tags: [mysql, postgresql, sharding, replication]
+- slug: performance
+  label: 캐시·확장
+  tags: [cache, scalability]
+- slug: operation
+  label: 장애·운영
+  tags: [incident, monitoring, observability, retry, failover]
+- slug: data
+  label: 데이터·추천
+  tags: [recommendation, feature-store, test-data, metrics]
+- slug: frontend
+  label: 프론트·UX
+  tags: [viewport, webview, css, ux]

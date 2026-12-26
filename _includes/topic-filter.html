@@ -1,11 +1,13 @@
 {%- comment -%}
-  태그로 골라 보는 버튼 줄. Posts 페이지용. 주제와 묶을 태그는 _data/topics.yml, 동작은 assets/js/post-filter.js.
-    {% include topic-filter.html entries=all_entries %}
+  태그로 골라 보는 버튼 줄. Posts 페이지와 Case Studies 카테고리용. 동작은 assets/js/post-filter.js.
+    {% include topic-filter.html entries=all_entries %}                                      주제: _data/topics.yml
+    {% include topic-filter.html entries=category_posts topics=site.data.case_topics %}      주제: _data/case_topics.yml
   JS 가 없으면 고를 수 없으므로 숨긴다. (custom.css .no-js .topic-filter)
 {%- endcomment %}
+{%- assign filter_topics = include.topics | default: site.data.topics %}
 <nav class="project-filter topic-filter" aria-label="태그로 골라 보기" data-topic-filter>
   <a href="{{ page.url | relative_url }}" data-topic="" aria-current="true">전체 <span>{{ include.entries | size }}</span></a>
-  {%- for topic in site.data.topics -%}
+  {%- for topic in filter_topics -%}
   {%- assign topic_count = 0 -%}
   {%- for entry in include.entries -%}
     {%- for tag in entry.tags -%}

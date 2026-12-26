@@ -3,6 +3,7 @@ layout: post
 title: "LINE - 캐시가 끝나는 순간 같은 값을 몇 번이나 다시 만들까?"
 date: 2026-12-26 10:50:00 +0900
 categories: case-studies
+kind: 설계 및 의사결정
 learningOrder: 100
 tags: [line, cache, redis]
 ---

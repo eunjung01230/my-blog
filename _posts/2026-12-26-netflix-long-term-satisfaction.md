@@ -3,6 +3,7 @@ layout: post
 title: "Netflix - 오늘 더 많이 보게 한 추천이 한 달 뒤에도 좋은 추천일까?"
 date: 2026-12-26 10:54:00 +0900
 categories: case-studies
+kind: 설계 및 의사결정
 learningOrder: 140
 tags: [netflix, recommendation, metrics]
 ---

@@ -3,6 +3,7 @@ layout: post
 title: "Uber - 결제가 한 번이라는 사실과 돈의 흐름이 맞다는 사실은 어떻게 확인할까?"
 date: 2026-12-26 10:48:00 +0900
 categories: case-studies
+kind: 설계 및 의사결정
 learningOrder: 80
 tags: [uber, payment, idempotency, ledger]
 ---

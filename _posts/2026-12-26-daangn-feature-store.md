@@ -3,6 +3,7 @@ layout: post
 title: "당근 - 추천 기준을 하나 바꿀 때마다 서비스 전체를 배포해야 할까?"
 date: 2026-12-26 10:53:00 +0900
 categories: case-studies
+kind: 설계 및 의사결정
 learningOrder: 130
 tags: [daangn, recommendation, feature-store]
 ---

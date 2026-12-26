@@ -1,9 +1,10 @@
 ---
 layout: post
-title: "Case Studies - 나라면 어떻게 설계했을까?"
+title: "나라면 어떻게 설계했을까?"
 description: "기업 기술 블로그로 읽는 서비스와 기술 선택"
 date: 2026-12-26 10:40:00 +0900
 categories: case-studies
+kind: 설계 및 의사결정
 learningOrder: 5
 tags: [case-study, system-design, tech-blog]
 ---
@@ -66,6 +67,15 @@ tags: [case-study, system-design, tech-blog]
 - [12 뱅크샐러드 - 그럴듯한 가상 거래 내역이면 테스트에 충분할까?]({{ site.baseurl }}{% post_url 2026-12-26-banksalad-test-data-llm %})
 - [13 당근 - 추천 기준을 하나 바꿀 때마다 서비스 전체를 배포해야 할까?]({{ site.baseurl }}{% post_url 2026-12-26-daangn-feature-store %})
 - [14 Netflix - 오늘 더 많이 보게 한 추천이 한 달 뒤에도 좋은 추천일까?]({{ site.baseurl }}{% post_url 2026-12-26-netflix-long-term-satisfaction %})
+
+## 꼬리 질문과 다른 기업 사례
+
+- [Redis - 작업보다 락이 먼저 끝나면 무슨 일이 생길까?]({{ site.baseurl }}{% post_url 2026-12-26-redis-lock-expires-early %})
+- [우아한형제들·하이퍼커넥트 - 같은 분산 락인데 왜 만드는 방법이 다를까?]({{ site.baseurl }}{% post_url 2026-12-26-distributed-lock-mysql-vs-redis %})
+- [Stripe - POST 요청도 여러 번 보내도 안전할까?]({{ site.baseurl }}{% post_url 2026-12-26-stripe-post-idempotency-key %})
+- [GitHub - 43초 끊겼는데 왜 복구에 하루가 걸렸을까?]({{ site.baseurl }}{% post_url 2026-12-26-github-43-seconds-outage %})
+- [Figma - DB 하나로 버티던 서비스는 언제 나눠야 할까?]({{ site.baseurl }}{% post_url 2026-12-26-figma-database-sharding %})
+- [카카오뱅크 - 키보드가 올라오면 왜 입력창이 사라질까?]({{ site.baseurl }}{% post_url 2026-12-26-kakaobank-virtual-keyboard %})
 
 ## 한 편을 쓰고 나서
 

@@ -3,6 +3,7 @@ layout: post
 title: "뱅크샐러드 - 그럴듯한 가상 거래 내역이면 테스트에 충분할까?"
 date: 2026-12-26 10:52:00 +0900
 categories: case-studies
+kind: 설계 및 의사결정
 learningOrder: 120
 tags: [banksalad, test-data, llm]
 ---

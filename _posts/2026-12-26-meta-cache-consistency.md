@@ -3,6 +3,7 @@ layout: post
 title: "Meta - 수정이 끝났는데 왜 예전 값이 다시 나타날까?"
 date: 2026-12-26 10:51:00 +0900
 categories: case-studies
+kind: 설계 및 의사결정
 learningOrder: 110
 tags: [meta, cache, consistency]
 ---

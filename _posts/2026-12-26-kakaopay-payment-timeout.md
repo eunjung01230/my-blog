@@ -4,6 +4,7 @@ title: "카카오페이 - 결제한 뒤 응답이 끊겼다. 다시 결제해도
 description: "응답이 없다는 사실만으로는 잔액이 차감됐는지 알 수 없다. 주문과 결제 결과가 어긋날 때 무엇을 확인해야 하는지 살펴본다."
 date: 2026-12-26 10:41:00 +0900
 categories: case-studies
+kind: 기업 사례 분석
 learningOrder: 10
 tags: [kakaopay, payment, idempotency, timeout]
 ---
