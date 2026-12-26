@@ -69,6 +69,7 @@ learning_map:
     jdk: JDK
     jpa: JPA
     jwt: JWT
+    llm: LLM
     mysql: MySQL
     nextjs: Next.js
     nodejs: Node.js
@@ -106,6 +107,8 @@ quick_menu:
     description: UI/UX를 설계하고 다듬으며 배운 것
   - slug: ai-tools
     description: Claude Code · Claude Design 사용법
+  - slug: case-studies
+    description: 기업 기술 블로그로 읽는 서비스와 기술 선택
   - slug: project
     description: 팀·개인 프로젝트 개발 기록
   - slug: my-blog

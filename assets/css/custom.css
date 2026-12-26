@@ -2412,6 +2412,23 @@ a.post-pager-item:focus-visible {
   border-radius: var(--radius);
 }
 
+/* 본문 안의 접기 블록 (Case Studies 글의 "기업의 선택과 이어지는 질문 보기") */
+.post-content details {
+  margin: 28px 0;
+  padding: 14px 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+
+.post-content details summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+
+.post-content details[open] summary {
+  margin-bottom: 12px;
+}
+
 /* 글쓴이 · 시리즈 목록 (_includes/post-series.html) */
 .post-author {
   margin: 48px 0 0;

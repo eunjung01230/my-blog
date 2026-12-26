@@ -32,6 +32,7 @@ description: 배운 것을 학습 노트로 정리해서 블로그에 올린다.
 | `deployment` | Deployment |
 | `design` | Design |
 | `ai-tools` | AI & Tools |
+| `case-studies` | Case Studies |
 | `my-blog` | MY-Blog |
 | `problem-solving` | 문제 풀이 |
 
