@@ -1,7 +1,7 @@
 ---
 layout: post
-title: "자료 모음 - 기업 기술 블로그 30곳과 새 글을 찾는 사이트"
-description: "국내외 기업 기술 블로그 30곳과 분야별 사례 글을 모았다. 여러 기업의 새 글과 주간 기술 동향을 볼 수 있는 링크도 함께 정리했다."
+title: "자료 모음 - 기업 기술 블로그 33곳과 새 글을 찾는 사이트"
+description: "국내외 기업 기술 블로그 33곳과 분야별 사례 글을 모았다. 여러 기업의 새 글과 주간 기술 동향을 볼 수 있는 링크도 함께 정리했다."
 date: 2026-12-26 10:00:00 +0900
 categories: case-studies
 tags: [tech-blog, case-studies, reading]
@@ -60,6 +60,7 @@ pinned: true
 | [오늘의집](https://www.bucketplace.com/culture/Tech/) | [DB 변경 검토와 반복 업무 자동화](https://www.bucketplace.com/post/2026-10-07-db-%EC%97%85%EB%AC%B4-%EC%96%B4%EB%94%94%EA%B9%8C%EC%A7%80-%EC%9E%90%EB%8F%99%ED%99%94%ED%95%A0%EA%B9%8C-dbre%EC%9D%98-%EB%91%90-%EA%B0%80%EC%A7%80-%EB%8B%B5/) |
 | [NHN Cloud](https://meetup.nhncloud.com/) | [MySQL과 ClickHouse의 집계 성능 비교](https://meetup.nhncloud.com/posts/414) |
 | [GitHub](https://github.blog/engineering/) | [MySQL의 기능별 분할과 이전](https://github.blog/news-insights/the-library/making-mysql-better-at-github/) (영문) |
+| [Spotify](https://engineering.atspotify.com/) | [데이터 레이크 Parquet 파일의 키 단위 조회](https://engineering.atspotify.com/2026/7/indexing-the-data-lake-for-online-point-queries) (영문) |
 
 ## 인프라·성능·장애 대응
 
@@ -70,6 +71,7 @@ pinned: true
 | [Meta](https://engineering.fb.com/) | [캐시 데이터의 일관성을 관찰하는 방법](https://engineering.fb.com/2022/06/08/core-infra/cache-made-consistent/) (영문) |
 | [쏘카](https://tech.socar.kr/) | [SPA 배포와 캐시·폴백 설계](https://tech.socar.kr/fe/2026/06/24/spa-cache-fallback-strategy-with-s3-cloudfront) |
 | [Cloudflare](https://blog.cloudflare.com/ko-kr/) | [장애 이후의 복원력 개선 계획](https://blog.cloudflare.com/ko-kr/fail-small-resilience-plan) |
+| [데브시스터즈](https://tech.devsisters.com/) | [Kafka consumer lag 기반 스케일링 설계](https://tech.devsisters.com/posts/kafka-streams-keda-scaling/) |
 
 ## 서비스 기획·추천·실험
 
@@ -79,6 +81,7 @@ pinned: true
 | [당근](https://medium.com/daangn) | [추천 시스템의 피처 스토어 구축](https://medium.com/daangn/%EC%B6%94%EC%B2%9C-%EC%8B%9C%EC%8A%A4%ED%85%9C%EC%9D%98-%EC%8B%AC%EC%9E%A5-feature-store-%EC%9D%B4%EC%95%BC%EA%B8%B0-1-75ffee8ccacd) |
 | [Netflix](https://netflixtechblog.com/) | [장기 만족도를 위한 추천 설계](https://netflixtechblog.com/recommending-for-long-term-member-satisfaction-at-netflix-ac15cada49ef) (영문) |
 | [채널톡](https://tech.channel.io/kr) | [B2B AI 상담 서비스에서 A/B 테스트 시작하기](https://tech.channel.io/kr/articles/1737122e) |
+| [하이퍼커넥트](https://hyperconnect.github.io/) | [추천 실험 주기를 줄이는 실험 시스템](https://hyperconnect.github.io/2025/08/26/azar-recsys-experiment-framework.html) |
 
 ## 같은 질문으로 두 기업의 글 읽기
 
