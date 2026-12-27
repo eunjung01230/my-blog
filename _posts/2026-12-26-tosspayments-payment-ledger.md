@@ -3,6 +3,7 @@ layout: post
 title: "토스페이먼츠 - 결제를 취소하면 원래 승인 내역을 고쳐도 될까?"
 description: "취소를 UPDATE로 남기면 지금 금액은 맞지만 어떻게 그 금액이 됐는지는 사라진다. 20년 넘은 결제 원장을 새로 만들며 내린 선택과, 그 뒤에 난 장애를 함께 본다."
 date: 2026-12-26 10:45:00 +0900
+sourceDate: [2025-12-01]
 categories: case-studies
 kind: 기업 사례 분석
 learningOrder: 50

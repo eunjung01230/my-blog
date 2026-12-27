@@ -3,6 +3,7 @@ layout: post
 title: "토스페이먼츠 - 정산이 중간에 멈추면 어디서 다시 시작해야 할까?"
 description: "수천만 건을 한 번에 커밋하던 정산을 거래마다 상태를 남기는 구조로 바꿨다. 다시 계산하는 일과 다시 지급하는 일의 위험을 나눠 생각한다."
 date: 2026-12-26 10:46:00 +0900
+sourceDate: [2025-12-11]
 categories: case-studies
 kind: 문제 해결
 learningOrder: 60

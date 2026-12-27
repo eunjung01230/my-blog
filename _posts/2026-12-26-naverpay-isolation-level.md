@@ -3,6 +3,7 @@ layout: post
 title: "네이버페이 × NAVER D2 - 같은 결제 안에서 잔액과 가격을 같은 시점으로 봐야 할까?"
 description: "락을 얻고 다시 읽었는데 예전 잔액이 나왔다. 조회 한 줄이 순서를 바꾼 사례를 따라가고, 원문과 공식 문서가 어긋나 보이는 지점을 MySQL 실행 결과로 확인한다."
 date: 2026-12-26 10:44:00 +0900
+sourceDate: [2025-05-23, 2013-06-22]
 categories: case-studies
 kind: 실습 및 검증
 learningOrder: 40

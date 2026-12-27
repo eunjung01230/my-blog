@@ -3,6 +3,7 @@ layout: post
 title: "뱅크샐러드 - 그럴듯한 가상 거래 내역이면 테스트에 충분할까?"
 description: "LLM이 만든 가계부는 정말 40대 주부의 일주일처럼 보였다. 그럴듯함, 형식, 업무 규칙은 서로 다른 검사라는 점을 가상 거래로 확인한다."
 date: 2026-12-26 10:52:00 +0900
+sourceDate: [2024-11-18]
 categories: case-studies
 kind: 기업 사례 분석
 learningOrder: 120

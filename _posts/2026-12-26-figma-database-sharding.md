@@ -3,6 +3,7 @@ layout: post
 title: "Figma - DB 하나로 버티던 서비스는 언제 나눠야 할까?"
 description: "Figma의 DB는 2020년 이후 약 100배 커졌다. 처음부터 나누지 않은 이유와, 나눌 때 새 DB로 갈아타지 않은 이유를 살펴본다."
 date: 2026-12-26 11:06:00 +0900
+sourceDate: [2024-03-14]
 categories: case-studies
 kind: 설계 및 의사결정
 learningOrder: 45

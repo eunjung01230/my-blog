@@ -90,6 +90,9 @@
     <time class="post-card-date" datetime="{{ card_post.date | date_to_xmlschema }}">
       {{ card_post.date | date: "%Y.%m.%d" }}
     </time>
+    {%- if card_post.sourceDate %}
+    <span class="post-source-date">원문 {% for source_date in card_post.sourceDate %}{{ source_date | date: "%Y.%m.%d" }}{% unless forloop.last %}, {% endunless %}{% endfor %}</span>
+    {%- endif %}
   </div>
 
   <h3 class="post-card-title">

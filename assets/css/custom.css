@@ -2041,6 +2041,13 @@ a.post-pager-item:focus-visible {
   font-variant-numeric: tabular-nums;
 }
 
+/* 분석한 원문의 발행일 (front matter sourceDate) — 목록 카드와 글 상단 */
+.post-source-date {
+  font-size: 13px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
 .post-read-time {
   margin-right: auto;
   font-size: 13px;
@@ -2093,9 +2100,14 @@ a.post-pager-item:focus-visible {
 /* 글 상단 수정 버튼 (edit.html) — 날짜 줄 오른쪽. 모양은 Posts 의 "포스트 추가" 버튼(.page-action)과 같다 */
 .post-meta-row {
   display: flex;
+  flex-wrap: wrap; /* 좁은 화면에서 날짜가 중간에 끊기지 않고 항목째 내려간다 */
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 6px 16px;
+}
+
+.post-meta-row > * {
+  white-space: nowrap;
 }
 
 .post-edit-button {

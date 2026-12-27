@@ -43,6 +43,10 @@ layout: default
       <time class="post-date" datetime="{{ page.date | date_to_xmlschema }}">
         {{ page.date | date: "%Y.%m.%d" }}
       </time>
+      {%- comment -%} 분석한 원문의 발행일 (선택 front matter sourceDate, 목록). Case Studies 글이 쓴다. {%- endcomment -%}
+      {%- if page.sourceDate %}
+      <span class="post-source-date">원문 발행 {% for source_date in page.sourceDate %}{{ source_date | date: "%Y.%m.%d" }}{% unless forloop.last %}, {% endunless %}{% endfor %}</span>
+      {%- endif %}
       {%- comment -%} 읽는 시간: 태그를 뺀 글자 수 ÷ 500 (올림) {%- endcomment -%}
       {%- assign read_chars = content | strip_html | normalize_whitespace | size -%}
       <span class="post-read-time">읽는 데 약 {{ read_chars | divided_by: 500.0 | ceil }}분</span>

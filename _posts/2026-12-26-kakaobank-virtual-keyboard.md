@@ -3,6 +3,7 @@ layout: post
 title: "카카오뱅크 - 키보드가 올라오면 왜 입력창이 사라질까?"
 description: "채팅 화면에서 입력창을 아래에 고정했는데 키보드가 가려 버린다. 화면의 크기가 하나가 아니라는 사실에서 시작하는 이야기다."
 date: 2026-12-26 11:07:00 +0900
+sourceDate: [2026-10-14]
 categories: case-studies
 kind: 기업 사례 분석
 learningOrder: 150

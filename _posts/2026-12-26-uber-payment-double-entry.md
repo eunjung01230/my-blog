@@ -3,6 +3,7 @@ layout: post
 title: "Uber - 결제가 한 번이라는 사실과 돈의 흐름이 맞다는 사실은 어떻게 확인할까?"
 description: "거래 번호가 하나여도 돈은 잘못 나뉠 수 있고, 장부의 합이 맞아도 같은 거래가 두 번 적힐 수 있다. 세 가지 검사가 각각 무엇을 놓치는지 비교한다."
 date: 2026-12-26 10:48:00 +0900
+sourceDate: [2018-12-05]
 categories: case-studies
 kind: 기술 개념 학습
 learningOrder: 80

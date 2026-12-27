@@ -3,6 +3,7 @@ layout: post
 title: "포트원 - 고객이 가상계좌에 입금했는데 쇼핑몰이 응답하지 않으면?"
 description: "입금은 끝났는데 쇼핑몰은 모른다. 5분 동안 멈춘 쇼핑몰을 가정하고 재시도 간격을 직접 계산하면서, 보내는 쪽과 받는 쪽이 할 일을 나눈다."
 date: 2026-12-26 10:47:00 +0900
+sourceDate: [2024-02-28]
 categories: case-studies
 kind: 설계 및 의사결정
 learningOrder: 70

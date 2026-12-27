@@ -3,6 +3,7 @@ layout: post
 title: "우아한형제들 - 창고에서 재고를 옮기는 중에도 취소 버튼을 열어 둘까?"
 description: "취소된 이관요청서에 재고가 할당돼 있었다. 락을 걸고, 기다리게 하고, 다시 병렬로 풀기까지 세 단계를 따라가며 각 단계가 무엇을 포기했는지 살펴본다."
 date: 2026-12-26 10:43:00 +0900
+sourceDate: [2024-05-28]
 categories: case-studies
 kind: 기업 사례 분석
 learningOrder: 30

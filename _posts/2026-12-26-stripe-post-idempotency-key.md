@@ -3,6 +3,7 @@ layout: post
 title: "Stripe - POST 요청도 여러 번 보내도 안전할까?"
 description: "HTTP에서 POST는 멱등하지 않다. Stripe는 POST로 결제를 받으면서 어떻게 재시도를 안전하게 만들었을까?"
 date: 2026-12-26 11:04:00 +0900
+sourceDate: [2017-02-22]
 categories: case-studies
 kind: 꼬리 질문
 learningOrder: 11

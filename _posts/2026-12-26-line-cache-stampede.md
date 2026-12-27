@@ -3,6 +3,7 @@ layout: post
 title: "LINE - 캐시가 끝나는 순간 같은 값을 몇 번이나 다시 만들까?"
 description: "만료를 기다리지 않고 확률적으로 미리 갱신하는 방법이 있다. 남은 시간에 따라 확률이 어떻게 달라지는지 계산하고, 이 방법이 막지 못하는 경우를 찾는다."
 date: 2026-12-26 10:50:00 +0900
+sourceDate: [2018-10-31]
 categories: case-studies
 kind: 기술 개념 학습
 learningOrder: 100

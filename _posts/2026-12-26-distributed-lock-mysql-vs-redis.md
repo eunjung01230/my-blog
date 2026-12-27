@@ -3,6 +3,7 @@ layout: post
 title: "우아한형제들·하이퍼커넥트 - 같은 분산 락인데 왜 만드는 방법이 다를까?"
 description: "한쪽은 이미 쓰던 MySQL로, 한쪽은 Redis로 락을 만들었다. 저장소보다 먼저 봐야 할 것은 각자의 조건이었다."
 date: 2026-12-26 11:03:00 +0900
+sourceDate: [2019-05-30, 2019-11-15]
 categories: case-studies
 kind: 비교 분석
 learningOrder: 32

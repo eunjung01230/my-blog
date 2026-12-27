@@ -3,6 +3,7 @@ layout: post
 title: "올리브영 - 주문에서 상품을 하나씩 처리하면 두 번째 상품이 품절될 때는 어떻게 될까?"
 description: "재고를 잡는 순서가 뒤집히면 왜 서로 기다리게 되는지, 상품별로 커밋하면 무엇을 더 결정해야 하는지 살펴본다."
 date: 2026-12-26 10:42:00 +0900
+sourceDate: [2022-12-13]
 categories: case-studies
 kind: 기업 사례 분석
 learningOrder: 20

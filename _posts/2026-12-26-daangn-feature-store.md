@@ -3,6 +3,7 @@ layout: post
 title: "당근 - 추천 기준을 하나 바꿀 때마다 서비스 전체를 배포해야 할까?"
 description: "최근 검색어를 추천에 넣어 보고 싶었을 뿐인데 거대한 웹앱을 고쳐야 했다. 피처 스토어가 풀어 준 문제와, 그만한 시스템이 필요 없는 조건을 나눈다."
 date: 2026-12-26 10:53:00 +0900
+sourceDate: [2024-08-20]
 categories: case-studies
 kind: 설계 및 의사결정
 learningOrder: 130

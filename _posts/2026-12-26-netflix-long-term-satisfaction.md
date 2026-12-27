@@ -3,6 +3,7 @@ layout: post
 title: "Netflix - 오늘 더 많이 보게 한 추천이 한 달 뒤에도 좋은 추천일까?"
 description: "구독 유지는 가장 중요하지만 추천을 가르치기에는 너무 늦고 흐릿한 신호다. Netflix가 대신 쓸 지표를 고르는 방법과 그 지표가 놓치는 것을 살펴본다."
 date: 2026-12-26 10:54:00 +0900
+sourceDate: [2024-08-29]
 categories: case-studies
 kind: 서비스 분석
 learningOrder: 140

@@ -3,6 +3,7 @@ layout: post
 title: "Meta - 수정이 끝났는데 왜 예전 값이 다시 나타날까?"
 description: "DB는 43, 캐시는 42. 만료 시간이 없으면 이 상태는 저절로 풀리지 않는다. Meta가 불일치를 세고, 30분 안에 원인을 찾게 된 과정을 따라간다."
 date: 2026-12-26 10:51:00 +0900
+sourceDate: [2022-06-08]
 categories: case-studies
 kind: 문제 해결
 learningOrder: 110

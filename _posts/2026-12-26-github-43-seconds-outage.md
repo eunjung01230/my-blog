@@ -3,6 +3,7 @@ layout: post
 title: "GitHub - 43초 끊겼는데 왜 복구에 하루가 걸렸을까?"
 description: "연결은 43초 만에 돌아왔다. 서비스는 24시간 11분 뒤에 돌아왔다. 그 사이에 GitHub가 무엇을 먼저 지켰는지 따라간다."
 date: 2026-12-26 11:05:00 +0900
+sourceDate: [2018-10-30]
 categories: case-studies
 kind: 문제 해결
 learningOrder: 91

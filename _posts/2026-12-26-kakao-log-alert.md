@@ -3,6 +3,7 @@ layout: post
 title: "카카오 - 느려진 요청 한 건 때문에 새벽에 담당자를 깨워야 할까?"
 description: "검출한 문제 가운데 긴급 채팅방까지 간 것은 0.89%였다. 나머지를 놓친 것이 아니라 일부러 기다린 이유를 따라가고, 알림 조건을 직접 나눠 본다."
 date: 2026-12-26 10:49:00 +0900
+sourceDate: [2022-12-19]
 categories: case-studies
 kind: 기업 사례 분석
 learningOrder: 90

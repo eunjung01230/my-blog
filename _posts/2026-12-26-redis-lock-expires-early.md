@@ -3,6 +3,7 @@ layout: post
 title: "Redis - 작업보다 락이 먼저 끝나면 무슨 일이 생길까?"
 description: "락에 유효시간을 두면 서버가 죽어도 풀린다. 그런데 살아 있는 작업의 락까지 풀리면 어떻게 될까?"
 date: 2026-12-26 11:02:00 +0900
+sourceDate: [2016-02-08]
 categories: case-studies
 kind: 꼬리 질문
 learningOrder: 31
