@@ -298,6 +298,22 @@ h1, h2, h3, h4 {
   color: var(--text);
 }
 
+/* 포트폴리오는 눌러 볼 곳으로 눈에 띄도록 버튼처럼 보인다. */
+.site-nav a.site-nav-portfolio {
+  padding: 5px 13px;
+  border: 1.5px solid var(--accent);
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.site-nav a.site-nav-portfolio:hover {
+  background: var(--accent);
+  color: var(--bg);
+}
+
 /* 데스크톱에서 사이드바가 펼쳐져 있으면 브랜드는 사이드바에만 보인다. */
 .sidebar-open-button,
 .site-title {
@@ -3856,6 +3872,10 @@ a.post-pager-item:focus-visible {
     white-space: nowrap;
   }
 
+  .site-nav a.site-nav-portfolio {
+    padding: 4px 9px;
+  }
+
   .hero-headline {
     font-size: 23px;
   }
@@ -3874,6 +3894,15 @@ a.post-pager-item:focus-visible {
 
   .post-title {
     font-size: 21px;
+  }
+
+}
+
+/* 아주 좁은 화면에서 메뉴가 화면 밖으로 넘치지 않게 한다. */
+@media (max-width: 360px) {
+
+  .site-nav {
+    gap: 8px;
   }
 
 }
