@@ -1,0 +1,20 @@
+---
+layout: null
+permalink: /portfolio.json
+sitemap: false
+---
+{%- comment -%}
+  포트폴리오(my-portfolio)가 빌드할 때 읽는 프로젝트 글 목록. 새 프로젝트 글을 올리면 자동으로 들어간다.
+  형식을 바꾸면 my-portfolio 의 src/lib/blog.ts 도 함께 고친다.
+{%- endcomment -%}
+{%- assign entries = site.project_posts | sort: "learningOrder" -%}
+[
+{%- for entry in entries %}
+  {
+    "project": {{ entry.project | jsonify }},
+    "title": {{ entry.title | jsonify }},
+    "url": {{ entry.url | absolute_url | jsonify }},
+    "date": {{ entry.date | date: "%Y.%m.%d" | jsonify }}
+  }{% unless forloop.last %},{% endunless %}
+{%- endfor %}
+]
