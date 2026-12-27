@@ -301,17 +301,18 @@ h1, h2, h3, h4 {
 /* 포트폴리오는 눌러 볼 곳으로 눈에 띄도록 버튼처럼 보인다. */
 .site-nav a.site-nav-portfolio {
   padding: 5px 13px;
-  border: 1.5px solid var(--accent);
+  border: 1.5px solid var(--solid);
   border-radius: 999px;
-  background: var(--accent-soft);
-  color: var(--accent);
+  background: var(--solid);
+  color: var(--solid-text);
   font-weight: 700;
   white-space: nowrap;
 }
 
 .site-nav a.site-nav-portfolio:hover {
-  background: var(--accent);
-  color: var(--bg);
+  border-color: var(--solid-hover);
+  background: var(--solid-hover);
+  color: var(--solid-text);
 }
 
 /* 데스크톱에서 사이드바가 펼쳐져 있으면 브랜드는 사이드바에만 보인다. */
