@@ -23,7 +23,7 @@ pinned: true
 | [Code the Track](https://codethetrack.com/blogs) | 기술 블로그 44곳의 기업별 목록 |
 | [Engineering.fyi](https://www.engineering.fyi/) | 해외 기술 글을 기업·주제·난이도별로 탐색하고 주간 이메일 구독 |
 
-모음 사이트의 블로그 수는 2026년 12월 26일 각 사이트에 표시된 수치다.
+모음 사이트의 블로그 수는 2026년 12월 28일 각 사이트에 표시된 수치다.
 
 ## 산업별 기업 블로그
 
@@ -62,6 +62,7 @@ pinned: true
 | [Uber](https://www.uber.com/blog/engineering/) | 차량 호출·음식 배달 |
 | [쏘카](https://tech.socar.kr/) | 차량 공유 |
 | [캐치테이블](https://medium.com/catchtable) | 식당 예약 |
+| [카카오모빌리티](https://developers.kakaomobility.com/techblogs/) | 택시 호출·내비게이션 |
 
 ### 콘텐츠·미디어
 
@@ -96,6 +97,13 @@ pinned: true
 | [NHN Cloud](https://meetup.nhncloud.com/) | 클라우드 |
 | [Cloudflare](https://blog.cloudflare.com/ko-kr/) | 네트워크·보안 |
 | [GitHub](https://github.blog/engineering/) | 코드 저장소·협업 |
+| [한컴](https://tech.hancom.com/) | 문서 작성 소프트웨어 |
+
+### 헬스케어·의료
+
+| 기업 기술 블로그 | 주요 서비스 |
+| --- | --- |
+| [강남언니](https://blog.gangnamunni.com/blog/tech) | 성형·피부 시술 정보 |
 
 ## 기술 분야별 사례
 
@@ -123,6 +131,7 @@ pinned: true
 | SSG.COM | [쿠폰 1,000만 장 발급 최적화](https://medium.com/ssgtech/1-000%EB%A7%8C-%EC%9E%A5%EC%9D%98-%EC%BF%A0%ED%8F%B0-%EB%B0%9C%EA%B8%89-%EC%8B%9C%EC%8A%A4%ED%85%9C-%EC%B5%9C%EC%A0%81%ED%99%94-%EC%9D%B4%EB%B2%A4%ED%8A%B8-%EB%93%9C%EB%A6%AC%EB%B8%90-%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98%EB%A1%9C-5e3a3cbf0e5b) | 쿠폰 · 이벤트 기반 구조 |
 | 쿠팡 | [공간 색인으로 배송 가능 영역 찾기](https://medium.com/coupang-engineering/%EC%BF%A0%ED%8C%A1-%EB%A1%9C%EC%BC%93%EB%B0%B0%EC%86%A1-%EA%B3%B5%EA%B0%84-%EC%83%89%EC%9D%B8-%EA%B8%B0%EB%B0%98%EC%9D%98-%EB%B0%B0%EC%86%A1-%EC%98%81%EC%97%AD-%EA%B4%80%EB%A6%AC-%EC%8B%9C%EC%8A%A4%ED%85%9C-a59006bc4b6e) | 배송 · 공간 색인 |
 | 인프랩(인프런) | [Jenkins 배치 220개를 Temporal로 옮긴 과정](https://tech.inflab.com/20261009-jenkins-to-temporal/) | 배치 · 워크플로 |
+| 강남언니 | [트랜잭션 아웃박스로 메시지 일관성 확보](https://blog.gangnamunni.com/post/transactional-outbox) | 메시징 · 아웃박스 |
 
 ### 데이터베이스·데이터
 
@@ -145,6 +154,7 @@ pinned: true
 | Meta | [캐시 데이터의 일관성을 관찰하는 방법](https://engineering.fb.com/2022/06/08/core-infra/cache-made-consistent/) (영문) | 캐시 · 일관성 |
 | Cloudflare | [장애 이후의 복원력 개선 계획](https://blog.cloudflare.com/ko-kr/fail-small-resilience-plan) | 장애 대응 · 복원력 |
 | 데브시스터즈 | [Kafka consumer lag 기반 스케일링 설계](https://tech.devsisters.com/posts/kafka-streams-keda-scaling/) | 확장성 · Kafka |
+| 카카오모빌리티 | [길 안내 서버의 응답 크기와 초기 지연 줄이기](https://developers.kakaomobility.com/techblogs/kakao-navi-stability.html) | 직렬화 · 웜업 |
 
 ### 테스트·품질 관리
 
@@ -153,6 +163,7 @@ pinned: true
 | 컬리 | [화면 구조로 회귀 테스트의 빈곳 찾기](https://helloworld.kurly.com/blog/web-e2e-coverage-map) | 회귀 테스트 · AI |
 | flex | [테스트 DB 구성과 실행 환경 격리](https://flex.team/blog/2026/07/23/backend33) | 테스트 DB · 격리 |
 | 뱅크샐러드 | [LLM을 활용한 금융 테스트 데이터 생성](https://corp.banksalad.com/blog/tech/how-banksalad-testdata/) | 테스트 데이터 · LLM |
+| 한컴 | [AI 협업에서 의도를 담는 테스트 코드 작성](https://tech.hancom.com/test-code-in-ai-era/) | 테스트 코드 · AI |
 
 ## 프로덕트·기획 사례
 
